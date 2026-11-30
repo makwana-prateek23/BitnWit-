@@ -1,9 +1,6 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import NeuButton from './ui/NeuButton';
-import NeuInput from './ui/NeuInput';
-import NeuTextarea from './ui/NeuTextarea';
 import { AiOutlineWhatsApp } from 'react-icons/ai';
 
 export default function WhatsAppContactForm() {
@@ -39,35 +36,52 @@ export default function WhatsAppContactForm() {
 
   return (
     <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
-      <NeuInput
-        label="Your Full Name *"
-        name="name"
-        required
-        maxLength={80}
-        placeholder="e.g. Vikramaditya Singhania"
-      />
+      {/* Full Name */}
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
+          Your Full Name *
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          required
+          maxLength={80}
+          placeholder="e.g. Vikramaditya Singhania"
+          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+        />
+      </div>
 
-      <NeuInput
-        label="Email or Phone Number *"
-        name="contact"
-        required
-        maxLength={120}
-        placeholder="e.g. vikram@company.com or +91 98..."
-      />
+      {/* Email or Phone */}
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="contact-info" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
+          Email or Phone Number *
+        </label>
+        <input
+          id="contact-info"
+          name="contact"
+          required
+          maxLength={120}
+          placeholder="e.g. vikram@company.com or +91 98..."
+          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+        />
+      </div>
 
+      {/* Honey pot */}
       <label className="hidden" aria-hidden="true">
         Website <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
 
+      {/* Service Discipline */}
       <div className="flex flex-col gap-1.5 sm:col-span-2">
-        <label className="text-xs font-bold uppercase tracking-wider text-neu-textSec">
+        <label htmlFor="contact-service" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
           Service Discipline *
         </label>
         <select
+          id="contact-service"
           name="service"
           required
           defaultValue=""
-          className="w-full rounded-xl neu-recessed px-4 py-3 text-sm text-neu-text focus:outline-none focus:ring-2 focus:ring-neu-purple"
+          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
         >
           <option value="" disabled>Select a discipline</option>
           <option value="Web Development">Web Development (Next.js / Full-Stack)</option>
@@ -82,14 +96,16 @@ export default function WhatsAppContactForm() {
         </select>
       </div>
 
+      {/* Project Budget */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-bold uppercase tracking-wider text-neu-textSec">
+        <label htmlFor="contact-budget" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
           Project Budget
         </label>
         <select
+          id="contact-budget"
           name="budget"
           defaultValue="Flexible / Discussion"
-          className="w-full rounded-xl neu-recessed px-4 py-3 text-sm text-neu-text focus:outline-none focus:ring-2 focus:ring-neu-purple"
+          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
         >
           <option value="Flexible / Discussion">Flexible / To be estimated</option>
           <option value="₹50,000 - ₹1,50,000">₹50,000 - ₹1,50,000 (Sprint Starter)</option>
@@ -99,14 +115,16 @@ export default function WhatsAppContactForm() {
         </select>
       </div>
 
+      {/* Target Timeline */}
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-bold uppercase tracking-wider text-neu-textSec">
+        <label htmlFor="contact-timeline" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
           Target Timeline
         </label>
         <select
+          id="contact-timeline"
           name="timeline"
           defaultValue="As soon as possible"
-          className="w-full rounded-xl neu-recessed px-4 py-3 text-sm text-neu-text focus:outline-none focus:ring-2 focus:ring-neu-purple"
+          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
         >
           <option value="As soon as possible">Immediate sprint (ASAP)</option>
           <option value="1–2 months">Within 1–2 months</option>
@@ -115,36 +133,40 @@ export default function WhatsAppContactForm() {
         </select>
       </div>
 
-      <NeuTextarea
-        label="Tell Us About The Project *"
-        name="message"
-        rows={4}
-        required
-        minLength={10}
-        maxLength={1500}
-        placeholder="Briefly describe what you are building, the problem you are solving, and any relevant links..."
-        containerClassName="sm:col-span-2"
-      />
+      {/* Project Message */}
+      <div className="flex flex-col gap-1.5 sm:col-span-2">
+        <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
+          Tell Us About The Project *
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={4}
+          required
+          minLength={10}
+          maxLength={1500}
+          placeholder="Briefly describe what you are building, the problem you are solving, and any relevant links..."
+          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors resize-y"
+        />
+      </div>
 
       {error && (
-        <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-bold sm:col-span-2">
+        <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red dark:text-red-400 text-xs font-bold sm:col-span-2">
           {error}
         </div>
       )}
 
       <div className="sm:col-span-2 pt-2">
-        <NeuButton
+        <button
           type="submit"
           disabled={loading}
-          variant="purple"
-          size="lg"
-          icon={<AiOutlineWhatsApp size={18} />}
-          className="w-full justify-center shadow-lg"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] disabled:opacity-60 text-white px-7 py-3.5 text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red cursor-pointer"
         >
-          {loading ? 'Preparing WhatsApp...' : 'Continue on WhatsApp →'}
-        </NeuButton>
+          <AiOutlineWhatsApp size={18} />
+          <span>{loading ? 'Preparing WhatsApp...' : 'Continue on WhatsApp →'}</span>
+        </button>
 
-        <p className="text-center text-xs text-neu-textSec mt-3">
+        <p className="text-center text-xs text-slate-500 dark:text-cream/60 mt-3 max-w-[280px] xs:max-w-xs sm:max-w-none mx-auto pb-4 sm:pb-0 leading-relaxed">
           Your inquiry is securely recorded in our CRM and opened as a prefilled chat with our technical leadership.
         </p>
       </div>

@@ -2,13 +2,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import MascotImage from '../../components/MascotImage';
-import NeuSurface from '../../components/ui/NeuSurface';
-import NeuCard from '../../components/ui/NeuCard';
-import NeuBadge from '../../components/ui/NeuBadge';
-import NeuButton from '../../components/ui/NeuButton';
 import { team } from '../../data/content';
 import { AiOutlineCheckCircle, AiOutlinePhone, AiOutlineArrowRight } from 'react-icons/ai';
 import { LuCompass, LuLayers, LuSparkles, LuGlobe, LuCpu, LuShield } from 'react-icons/lu';
+import RabbitMark from '../../components/RabbitMark';
 
 export const metadata: Metadata = {
   title: 'About Us | BITnWIT',
@@ -45,78 +42,93 @@ const processSteps = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen px-4 py-10 sm:px-8 lg:px-12 2xl:px-16 transition-colors duration-300">
-      <div className="mx-auto w-full max-w-[1720px] space-y-16 2xl:space-y-24">
+    <main className="min-h-screen px-4 py-8 sm:px-6 lg:px-8 2xl:px-12 lg:py-12 pb-28 sm:pb-20 transition-colors duration-200">
+      <div className="mx-auto w-full max-w-7xl space-y-16 lg:space-y-24">
 
         {/* HERO SECTION */}
-        <section className="neu-raised rounded-[2.5rem] 2xl:rounded-[3.5rem] p-8 sm:p-12 lg:p-16 2xl:p-20 grid lg:grid-cols-[1.2fr_.8fr] gap-10 items-center overflow-hidden">
+        <section className="relative overflow-hidden rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 shadow-sm transition-colors duration-200 grid lg:grid-cols-[1.2fr_.8fr] gap-10 items-center">
           <div className="space-y-6">
-            <NeuBadge color="purple" variant="recessed" pulseDot>
-              About BITnWIT Technologies
-            </NeuBadge>
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="font-mono text-[11px] uppercase tracking-wider">About BITnWIT Technologies</span>
+            </div>
 
-            <h1 className="font-display hero-heading text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-neu-text leading-[1.1]">
-              A digital engineering partner built for <span className="text-neu-purple">forward motion.</span>
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-navy dark:text-white leading-[1.08]">
+              A digital engineering partner built for <br />
+              <span className="text-red">forward motion.</span>
             </h1>
 
-            <p className="text-lg lg:text-xl text-neu-textSec leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-700 dark:text-cream/80 leading-relaxed max-w-2xl">
               BITnWIT combines product strategy, design systems, software engineering, and practical AI automation. Headquartered in India and working with founders and growing teams globally, from first concept to launch and scale.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link href="/contact">
-                <NeuButton variant="purple" size="lg">
-                  Work With Us
-                </NeuButton>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-7 py-3.5 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
+              >
+                <span>Work With Us</span>
+                <AiOutlineArrowRight size={14} />
               </Link>
-              <Link href="/work">
-                <NeuButton variant="default" size="lg">
-                  Explore Selected Work
-                </NeuButton>
+
+              <Link
+                href="/work"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+              >
+                <span>Explore Selected Work</span>
               </Link>
             </div>
           </div>
 
           {/* Mascot Showcase Card */}
           <div className="relative">
-            <NeuSurface variant="raised-lg" className="p-8 rounded-[2rem] text-center">
-              <div className="mb-4">
-                <NeuBadge color="yellow" variant="recessed">
-                  Bitty · Mascot &amp; AI Guide
-                </NeuBadge>
+            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/40 dark:bg-white/[0.03] p-6 sm:p-8 text-center shadow-sm space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
+                <span className="w-1.5 h-1.5 rounded-full bg-red" />
+                <span className="font-mono text-xs uppercase tracking-wider">Bitty · Studio Mascot</span>
               </div>
-              <MascotImage
-                src="/mascot-about.jpg"
-                alt="Bitty ideating with tablet and lightbulb"
-                className="max-h-[380px] lg:max-h-[440px] rounded-2xl mx-auto"
-              />
-              <p className="mt-4 text-xs font-semibold text-neu-textSec">
-                "We innovate with purpose, build with precision, and solve with empathy."
+
+              <div className="relative mx-auto max-h-[340px] overflow-hidden rounded-2xl bg-white dark:bg-[#070b19] p-2 border border-navy/10 dark:border-white/10">
+                <Image
+                  src="/mascot-about.jpg"
+                  alt="Bitty ideating with tablet and lightbulb"
+                  width={340}
+                  height={340}
+                  className="mx-auto rounded-xl object-contain max-h-[300px]"
+                />
+              </div>
+
+              <p className="text-xs font-medium text-slate-600 dark:text-cream/70 italic">
+                &ldquo;We innovate with purpose, build with precision, and solve with empathy.&rdquo;
               </p>
-            </NeuSurface>
+            </div>
           </div>
         </section>
 
         {/* OPERATING PRINCIPLES */}
         <section className="space-y-8">
           <div>
-            <NeuBadge color="maroon" variant="recessed">
-              Why Choose BITnWIT
-            </NeuBadge>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl text-neu-text tracking-tight">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Why Choose BITnWIT</span>
+            </div>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl text-navy dark:text-white tracking-tight">
               Small enough to care. Experienced enough to deliver.
             </h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
             {principles.map((item, i) => (
-              <NeuCard key={item.title} variant="raised" className="space-y-3">
-                <span className="font-mono text-xs font-bold text-neu-purple px-2.5 py-1 rounded-md neu-recessed inline-block">
+              <div
+                key={item.title}
+                className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-3 shadow-sm hover:border-navy dark:hover:border-cream/40 transition-colors"
+              >
+                <span className="font-mono text-xs font-bold text-red bg-red/10 dark:bg-red/20 px-2.5 py-1 rounded-md inline-block">
                   0{i + 1}
                 </span>
-                <h3 className="text-xl font-bold text-neu-text">{item.title}</h3>
-                <p className="text-sm sm:text-base leading-relaxed text-neu-textSec">{item.copy}</p>
-              </NeuCard>
+                <h3 className="text-xl font-bold text-navy dark:text-white">{item.title}</h3>
+                <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80">{item.copy}</p>
+              </div>
             ))}
           </div>
         </section>
@@ -124,23 +136,27 @@ export default function AboutPage() {
         {/* HOW WE WORK (METHODOLOGY) */}
         <section className="space-y-8">
           <div>
-            <NeuBadge color="purple" variant="recessed">
-              Our Methodology
-            </NeuBadge>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl text-neu-text tracking-tight">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Our Methodology</span>
+            </div>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl text-navy dark:text-white tracking-tight">
               One transparent process from discovery to outcome.
             </h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((item) => (
-              <NeuCard key={item.step} variant="raised" className="space-y-3">
-                <span className="font-mono text-xs font-bold text-neu-purple px-2.5 py-1 rounded-md neu-recessed inline-block">
+              <div
+                key={item.step}
+                className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-3 shadow-sm"
+              >
+                <span className="font-mono text-xs font-bold text-red bg-red/10 dark:bg-red/20 px-2.5 py-1 rounded-md inline-block">
                   {item.step}
                 </span>
-                <h3 className="text-lg font-bold text-neu-text">{item.title}</h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-neu-textSec">{item.copy}</p>
-              </NeuCard>
+                <h3 className="text-lg font-bold text-navy dark:text-white">{item.title}</h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-cream/80">{item.copy}</p>
+              </div>
             ))}
           </div>
         </section>
@@ -149,76 +165,81 @@ export default function AboutPage() {
         <section className="space-y-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
             <div>
-              <NeuBadge color="yellow" variant="recessed">
-                Engineering Leadership
-              </NeuBadge>
-              <h2 className="mt-3 text-3xl font-bold sm:text-4xl text-neu-text tracking-tight">
+              <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+                <span className="w-1.5 h-1.5 rounded-full bg-red" />
+                <span className="font-mono text-xs uppercase tracking-wider">Engineering Leadership</span>
+              </div>
+              <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl text-navy dark:text-white tracking-tight">
                 The practitioners behind the work.
               </h2>
             </div>
-            <p className="text-sm text-neu-textSec max-w-md">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-cream/70 max-w-md">
               Direct technical collaboration without the dilution of non-technical middlemen.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             {team.map((person) => (
-              <NeuCard key={person.name} variant="raised" className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-                <div className="h-16 w-16 rounded-2xl neu-recessed flex items-center justify-center text-xl font-bold text-neu-purple shrink-0">
+              <div
+                key={person.name}
+                className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center shadow-sm hover:border-navy dark:hover:border-cream/40 transition-colors"
+              >
+                <div className="h-16 w-16 rounded-2xl bg-navy text-white dark:bg-white dark:text-navy flex items-center justify-center text-xl font-bold shrink-0 shadow-2xs">
                   {person.initials}
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-xl font-bold text-neu-text">{person.name}</h3>
-                    <NeuBadge color="purple" variant="recessed">
+                    <h3 className="text-xl font-bold text-navy dark:text-white">{person.name}</h3>
+                    <span className="text-[11px] font-semibold text-red bg-red/10 dark:bg-red/20 px-2 py-0.5 rounded">
                       {person.role}
-                    </NeuBadge>
+                    </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-neu-textSec">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-cream/70">
                     {person.specialties.join(' • ')}
                   </p>
 
                   <a
                     href={`tel:${person.phone.replace(/\s/g, '')}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-neu-text hover:text-neu-purple transition-colors pt-1"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-navy dark:text-cream hover:text-red transition-colors pt-1"
                   >
-                    <AiOutlinePhone size={13} className="text-neu-purple" />
+                    <AiOutlinePhone size={14} className="text-red" />
                     <span>{person.phone}</span>
                   </a>
                 </div>
-              </NeuCard>
+              </div>
             ))}
           </div>
         </section>
 
         {/* PAN-INDIA & GLOBAL REACH */}
-        <section className="neu-raised rounded-[2.5rem] p-8 sm:p-12 lg:p-16 grid lg:grid-cols-2 gap-8 items-center">
+        <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 grid lg:grid-cols-2 gap-8 items-center shadow-sm">
           <div className="space-y-4">
-            <NeuBadge color="green" variant="recessed">
-              Pan-India • Global-Ready
-            </NeuBadge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-neu-text">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Pan-India • Global-Ready</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">
               Great software engineering does not depend on a pin code.
             </h2>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-2xl neu-recessed text-sm sm:text-base leading-relaxed text-neu-textSec space-y-4">
+          <div className="p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 bg-[#FCEBE5]/30 dark:bg-white/[0.03] text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80 space-y-4">
             <p>
               Our remote-first delivery model supports client teams across India and international markets. Clear asynchronous updates, daily communication on private Slack or WhatsApp channels, and weekly milestone staging reviews ensure you are never in the dark.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg neu-raised text-xs font-bold text-neu-text">
-                <AiOutlineCheckCircle className="text-neu-purple" size={14} />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-navy/10 dark:border-white/10 bg-white dark:bg-[#070b19] text-xs font-bold text-navy dark:text-cream shadow-2xs">
+                <AiOutlineCheckCircle className="text-red" size={14} />
                 Async Pull Requests
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg neu-raised text-xs font-bold text-neu-text">
-                <AiOutlineCheckCircle className="text-neu-purple" size={14} />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-navy/10 dark:border-white/10 bg-white dark:bg-[#070b19] text-xs font-bold text-navy dark:text-cream shadow-2xs">
+                <AiOutlineCheckCircle className="text-red" size={14} />
                 Timezone Overlap Hours
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg neu-raised text-xs font-bold text-neu-text">
-                <AiOutlineCheckCircle className="text-neu-purple" size={14} />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-navy/10 dark:border-white/10 bg-white dark:bg-[#070b19] text-xs font-bold text-navy dark:text-cream shadow-2xs">
+                <AiOutlineCheckCircle className="text-red" size={14} />
                 Staging Previews on Vercel
               </span>
             </div>
