@@ -141,8 +141,8 @@ const bentoItems: BentoItem[] = [
     category: 'Growth & SEO',
     description:
       'Server-side telemetry and search architecture designed to convert qualified inbound organic traffic into measurable revenue.',
-    stats: '3.4x',
-    statsLabel: 'Average conversion lift',
+    stats: '100%',
+    statsLabel: 'Indexation & GA4 telemetry',
     tags: ['Schema.org', 'GA4 Server GTM', 'Search Console', 'Technical SEO'],
     icon: <AiOutlineBarChart className="text-2xl text-navy" />,
     colSpan: 'md:col-span-3 lg:col-span-3',

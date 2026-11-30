@@ -29,51 +29,50 @@ export default function NeuButton({
   ...props
 }: NeuButtonProps) {
   const sizeStyles = {
-    sm: 'px-3.5 py-1.5 text-xs font-semibold rounded-xl gap-1.5',
-    md: 'px-5 py-2.5 text-sm font-bold rounded-2xl gap-2',
-    lg: 'px-7 py-3.5 text-base font-bold rounded-2xl gap-2.5',
+    sm: 'px-3 py-1.5 text-xs font-medium rounded-md gap-1.5',
+    md: 'px-4 py-2.5 text-sm font-semibold rounded-lg gap-2',
+    lg: 'px-6 py-3 text-base font-semibold rounded-lg gap-2.5',
   }[size];
 
   const variantStyles = {
     default: active
-      ? 'neu-pressed text-navy'
-      : 'neu-raised text-neu-text hover:text-navy hover:-translate-y-0.5 hover:shadow-neu-raised-lg active:translate-y-0 active:shadow-neu-pressed',
+      ? 'bg-navy/10 text-navy border border-navy/20'
+      : 'bg-white dark:bg-[#010313] text-navy dark:text-cream border border-navy/15 dark:border-cream/15 hover:border-navy/30 hover:bg-navy/5 shadow-sm active:bg-navy/10',
     purple: active
       ? 'bg-[#b30016] text-white shadow-inner'
-      : 'bg-[#E5001C] text-white shadow-md hover:bg-[#c70018] hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:shadow-inner',
+      : 'bg-[#E5001C] text-white hover:bg-[#c70018] shadow-sm active:bg-[#b30016]',
     yellow: active
       ? 'bg-[#152a47] text-white shadow-inner'
-      : 'bg-[#1E3C65] text-white shadow-md hover:bg-[#152a47] hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:shadow-inner',
+      : 'bg-[#1E3C65] text-white hover:bg-[#152a47] shadow-sm active:bg-[#0f1e33]',
     maroon: active
       ? 'bg-[#152a47] text-white shadow-inner'
-      : 'bg-[#1E3C65] text-white shadow-md hover:bg-[#152a47] hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:shadow-inner',
+      : 'bg-[#1E3C65] text-white hover:bg-[#152a47] shadow-sm active:bg-[#0f1e33]',
     danger: active
       ? 'bg-[#b30016] text-white shadow-inner'
-      : 'bg-[#E5001C] text-white shadow-md hover:bg-[#c70018] hover:-translate-y-0.5 active:translate-y-0 active:shadow-inner',
+      : 'bg-[#E5001C] text-white hover:bg-[#c70018] shadow-sm active:bg-[#b30016]',
     ghost: active
-      ? 'neu-pressed text-navy'
-      : 'bg-transparent text-neu-text hover:bg-black/5 dark:hover:bg-white/5 hover:-translate-y-0.5 active:translate-y-0 active:neu-pressed',
+      ? 'bg-navy/10 text-navy'
+      : 'bg-transparent text-navy dark:text-cream hover:bg-navy/5 dark:hover:bg-cream/10 active:bg-navy/10',
   }[variant];
 
   return (
     <button
-      className={`group relative overflow-hidden inline-flex items-center justify-center transition-all duration-200 select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${sizeStyles} ${variantStyles} ${className}`}
+      className={`group relative inline-flex items-center justify-center transition-colors duration-150 select-none disabled:opacity-50 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${sizeStyles} ${variantStyles} ${className}`}
       disabled={disabled || loading}
       {...props}
     >
-
       {loading ? (
         <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
       ) : (
         <>
           {icon && iconPosition === 'left' && (
-            <span className="shrink-0 transition-transform duration-200 group-hover:scale-110">
+            <span className="shrink-0">
               {icon}
             </span>
           )}
           <span className="relative z-10">{children}</span>
           {icon && iconPosition === 'right' && (
-            <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-1">
+            <span className="shrink-0">
               {icon}
             </span>
           )}

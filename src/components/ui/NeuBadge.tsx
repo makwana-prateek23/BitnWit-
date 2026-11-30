@@ -55,17 +55,12 @@ export default function NeuBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-bold uppercase tracking-wider ${sizeStyles} ${variantStyles} ${colorStyles} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md font-medium text-xs border ${sizeStyles} ${variantStyles} ${colorStyles} ${className}`}
     >
       {pulseDot && (
-        <span className="relative flex h-2 w-2">
+        <span className="relative flex h-1.5 w-1.5">
           <span
-            className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-              pulseColor || defaultDotColor
-            }`}
-          />
-          <span
-            className={`relative inline-flex h-2 w-2 rounded-full ${
+            className={`inline-flex h-1.5 w-1.5 rounded-full ${
               pulseColor || defaultDotColor
             }`}
           />

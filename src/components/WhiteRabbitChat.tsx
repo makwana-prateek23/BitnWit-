@@ -268,10 +268,6 @@ export default function WhiteRabbitChat() {
               <p className="text-xs font-bold leading-tight tracking-wide text-white">White Rabbit AI</p>
               <p className="text-[10px] font-medium text-cream/80">Online • Ask anything</p>
             </div>
-            <span className="absolute -top-1.5 -right-1.5 flex h-3.5 w-3.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-75" />
-              <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-red" />
-            </span>
           </button>
         </motion.div>
       )}
