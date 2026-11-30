@@ -23,17 +23,24 @@ export default function HomePage() {
 
         {/* ============================================================= 1. STUDIO HERO */}
         <section className="relative rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 2xl:p-16 grid lg:grid-cols-[1.18fr_.82fr] lg:items-center gap-10 lg:gap-14 overflow-hidden shadow-sm">
-          {/* Subtle architectural ambient aura */}
-          <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-cream/60 dark:bg-navy/20 blur-3xl pointer-events-none" />
+          {/* Architectural drafting grid backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.45] dark:opacity-[0.22]"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 1px 1px, rgba(30, 60, 101, 0.14) 1px, transparent 0)',
+              backgroundSize: '24px 24px'
+            }}
+          />
 
           <Reveal direction="right" className="relative z-10 space-y-6">
-            {/* Live Studio Status Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream shadow-2xs">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="tracking-tight">Available for sprints · Pan-India &amp; Global Remote</span>
+            {/* Editorial Studio Availability Eyebrow */}
+            <div className="inline-flex items-center gap-2.5 text-xs font-mono font-semibold tracking-wide text-navy dark:text-cream/90">
+              <span className="h-2 w-2 rounded-full bg-red" aria-hidden="true" />
+              <span>AVAILABLE FOR SPRINTS</span>
+              <span className="text-navy/30 dark:text-white/25">/</span>
+              <span className="text-slate-600 dark:text-cream/70">PAN-INDIA &amp; GLOBAL REMOTE</span>
             </div>
 
             {/* Confident Headline with Brand Accent */}
@@ -151,6 +158,10 @@ export default function HomePage() {
         {/* ============================================================= 2. WHAT WE DO (CAPABILITY CONSOLE) */}
         <section className="space-y-6">
           <div className="max-w-3xl space-y-3">
+            <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-red uppercase">
+              <span className="h-[2px] w-6 bg-red" aria-hidden="true" />
+              <span>01 / Capabilities</span>
+            </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
               What we do for your business
             </h2>
@@ -166,8 +177,9 @@ export default function HomePage() {
         {/* ============================================================= 3. HOW WE WORK (SPRINT PROCESS) */}
         <section className="space-y-8">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
-              <span className="font-mono text-red font-bold">SPRINT METHODOLOGY</span>
+            <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-red uppercase">
+              <span className="h-[2px] w-6 bg-red" aria-hidden="true" />
+              <span>02 / Sprint Methodology</span>
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
               How we engineer and launch your product
@@ -177,7 +189,13 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 relative">
+          <div className="relative">
+            {/* Desktop horizontal architectural connector line */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-11 left-8 right-8 h-px bg-navy/15 dark:bg-white/15 pointer-events-none"
+            />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 relative">
             {[
               {
                 step: '01',
@@ -214,8 +232,8 @@ export default function HomePage() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-navy/10 dark:border-white/10 pb-3">
-                    <span className="font-mono text-sm font-extrabold tabular-nums text-navy dark:text-cream">
-                      STAGE {s.step}
+                    <span className="font-display text-xl font-extrabold tabular-nums text-navy dark:text-cream group-hover:text-red transition-colors">
+                      {s.step}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/70">
                       <LuClock size={12} className="text-red" />
@@ -242,6 +260,7 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+            </div>
           </div>
         </section>
 
@@ -249,8 +268,9 @@ export default function HomePage() {
         <section className="space-y-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
-                <span className="font-mono text-red font-bold">PORTFOLIO</span>
+              <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-red uppercase">
+                <span className="h-[2px] w-6 bg-red" aria-hidden="true" />
+                <span>03 / Selected Work</span>
               </div>
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
                 Featured work &amp; case studies
@@ -269,59 +289,87 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {/* Real Project 1: ResumeIQ (Live in Production) */}
-            <div className="group rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
-              <div className="space-y-3.5">
+          {/* Asymmetric Bento Grid: Flagship Live Product (2 cols) + 2 Supporting Case Studies */}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-12">
+            {/* Real Project 1: ResumeIQ (Flagship 2-column Bento Card) */}
+            <div className="group md:col-span-2 lg:col-span-12 rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 lg:p-10 grid lg:grid-cols-[1.15fr_.85fr] gap-8 items-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
+              <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Live in Production
+                  <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-navy dark:text-cream">
+                    <span className="w-2 h-2 rounded-full bg-red" />
+                    Flagship · Live in Production
                   </span>
                   <span className="text-xs font-mono tabular-nums text-slate-500">2026</span>
                 </div>
 
-                <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-navy dark:text-white leading-tight">
                   ResumeIQ Workspace
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/80 leading-relaxed">
-                  An intelligent web application that extracts resume text, analyzes job descriptions, and provides live ATS scoring and export.
+                <p className="text-sm sm:text-base text-slate-700 dark:text-cream/80 leading-relaxed">
+                  An intelligent web application that extracts resume text, analyzes job descriptions, and provides live ATS scoring, keyword gap diagnostics, and instant PDF export.
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {['Next.js 14', 'PDF Parser', 'AI Match Engine', 'Vercel'].map((tag) => (
-                    <span key={tag} className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FCEBE5]/60 dark:bg-white/[0.04] text-navy dark:text-cream border border-navy/10 dark:border-white/10">
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {['Next.js 14', 'PDF Parser', 'AI Match Engine', 'Vercel Edge'].map((tag) => (
+                    <span key={tag} className="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FCEBE5]/60 dark:bg-white/[0.04] text-navy dark:text-cream border border-navy/10 dark:border-white/10">
                       {tag}
                     </span>
                   ))}
                 </div>
+
+                <div className="border-t border-navy/10 dark:border-white/10 pt-5 flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-cream/60">Product Engineering</span>
+                  <div className="flex items-center gap-4">
+                    <Link
+                      href="/work/resume-iq"
+                      className="text-xs sm:text-sm font-semibold text-navy dark:text-cream hover:underline"
+                    >
+                      Read Case Study
+                    </Link>
+                    <a
+                      href="https://resume-iq-nine-ruby.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-red hover:bg-[#c70018] text-white px-4 py-2 text-xs sm:text-sm font-semibold transition-colors"
+                    >
+                      <span>Launch Live App</span>
+                      <AiOutlineArrowRight size={13} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              <div className="border-t border-navy/10 dark:border-white/10 pt-4 flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-500 dark:text-cream/60">Product Engineering</span>
-                <div className="flex items-center gap-3">
-                  <Link
-                    href="/work/resume-iq"
-                    className="text-xs font-semibold text-navy dark:text-cream hover:underline"
-                  >
-                    Case study
-                  </Link>
-                  <a
-                    href="https://resume-iq-nine-ruby.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Live App</span>
-                    <AiOutlineArrowRight size={12} className="transition-transform duration-150 group-hover:translate-x-0.5" />
-                  </a>
+              {/* Crafted Product UI Preview Panel (Ink / Cream / Red) */}
+              <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-ink text-white p-5 sm:p-6 space-y-4 shadow-inner">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span className="font-mono text-[11px] text-cream/70">resumeiq.app / diagnostics</span>
+                  <span className="font-mono text-[11px] font-bold text-cream bg-white/10 px-2 py-0.5 rounded">ATS READY</span>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3.5">
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-cream/60">Match Score</p>
+                    <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-white">94<span className="text-red text-base">%</span></p>
+                  </div>
+                  <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3.5">
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-cream/60">Parse Latency</p>
+                    <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-cream">180<span className="text-xs font-mono text-cream/60 ml-1">ms</span></p>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-cream/80">
+                    <span>Keyword Alignment</span>
+                    <span className="tabular-nums">18 / 19 matched</span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div className="h-full w-[94%] rounded-full bg-red" />
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Real Project 2: High-Speed Web Platform */}
-            <div className="group rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
+            <div className="group lg:col-span-6 rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy dark:text-cream">
@@ -361,7 +409,7 @@ export default function HomePage() {
             </div>
 
             {/* Real Project 3: Mobile MVP Prototype */}
-            <div className="group rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
+            <div className="group lg:col-span-6 rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy dark:text-cream">
@@ -405,9 +453,9 @@ export default function HomePage() {
         {/* ============================================================= 5. WHY BITnWIT (CORE COMMITMENTS) */}
         <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-navy dark:bg-[#070b19] text-white p-8 sm:p-12 lg:p-16 space-y-10 shadow-sm relative overflow-hidden">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-cream">
-              <span className="w-1.5 h-1.5 rounded-full bg-red" />
-              <span className="font-mono text-cream font-bold tracking-wider">CORE COMMITMENTS</span>
+            <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-cream uppercase">
+              <span className="h-[2px] w-6 bg-red" aria-hidden="true" />
+              <span>04 / Core Commitments</span>
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
               Why business founders choose BITnWIT
@@ -459,8 +507,10 @@ export default function HomePage() {
         {/* ============================================================= 6. FREQUENTLY ASKED QUESTIONS */}
         <section className="space-y-8 max-w-4xl mx-auto">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
-              <span className="font-mono text-red font-bold">TRANSPARENCY</span>
+            <div className="inline-flex items-center justify-center gap-3 text-xs font-mono font-bold tracking-widest text-red uppercase">
+              <span className="h-[2px] w-6 bg-red" aria-hidden="true" />
+              <span>05 / Transparency</span>
+              <span className="h-[2px] w-6 bg-red" aria-hidden="true" />
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
               Questions you might have
