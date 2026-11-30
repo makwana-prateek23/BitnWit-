@@ -18,21 +18,27 @@ import { projects } from '../data/content';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-8 lg:px-12 2xl:px-16 lg:py-12 transition-colors duration-300">
+    <main className="min-h-screen px-4 py-8 pb-28 sm:px-8 sm:pb-16 lg:px-12 2xl:px-16 lg:py-12 transition-colors duration-300">
       <div className="mx-auto w-full max-w-[1720px] space-y-16 lg:space-y-24 2xl:space-y-32">
 
         {/* ============================================================= 1. STUDIO HERO */}
-        <section className="relative rounded-[2rem] border border-navy/15 bg-white dark:bg-[#070b19] p-8 sm:p-12 lg:p-16 grid lg:grid-cols-[1.18fr_.82fr] lg:items-center gap-10 lg:gap-14 overflow-hidden shadow-sm">
+        <section className="relative rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 2xl:p-16 grid lg:grid-cols-[1.18fr_.82fr] lg:items-center gap-10 lg:gap-14 overflow-hidden shadow-sm">
+          {/* Subtle architectural ambient aura */}
+          <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-cream/60 dark:bg-navy/20 blur-3xl pointer-events-none" />
+
           <Reveal direction="right" className="relative z-10 space-y-6">
             {/* Live Studio Status Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-cream/15 bg-cream/60 dark:bg-navy/30 px-3.5 py-1 text-xs font-medium text-navy dark:text-cream">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>Available for new sprints · Pan-India &amp; Global Remote</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream shadow-2xs">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span className="tracking-tight">Available for sprints · Pan-India &amp; Global Remote</span>
             </div>
 
-            {/* Confident Headline */}
-            <h1 className="font-display hero-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.08] text-navy dark:text-white">
-              Websites, mobile apps, and digital systems built for your business.
+            {/* Confident Headline with Brand Accent */}
+            <h1 className="font-display hero-heading text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl 2xl:text-[4.25rem] leading-[1.08] text-navy dark:text-white">
+              Websites, mobile apps, and <span className="text-red dark:text-[#FF001E]">digital systems</span> built for your business.
             </h1>
 
             {/* Plain-English, Non-Technical Subhead */}
@@ -46,66 +52,97 @@ export default function HomePage() {
                 href="https://wa.me/918949728810?text=Hi%20BITnWit!%20I%20would%20like%20to%20discuss%20a%20project%20for%20my%20business."
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5001C] hover:bg-[#c70018] text-white px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-red hover:bg-[#c70018] text-white px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2"
               >
-                <AiOutlineWhatsApp size={18} />
+                <AiOutlineWhatsApp size={19} />
                 <span>Contact Us on WhatsApp</span>
               </a>
 
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/20 dark:border-cream/20 bg-white dark:bg-[#010313] hover:bg-navy/5 text-navy dark:text-cream px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
               >
                 <span>See What We Do</span>
                 <AiOutlineArrowRight size={14} />
               </Link>
             </div>
 
-            {/* Direct Commitments */}
-            <div className="pt-4 border-t border-navy/10 dark:border-cream/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-cream/70">
-              {['Direct senior engineer access', 'Weekly staging builds', '100% client code ownership'].map((line) => (
+            {/* Verifiable Direct Commitments */}
+            <div className="pt-5 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-cream/80 max-w-[62%] sm:max-w-none">
+              {[
+                'Direct senior engineer access',
+                'Weekly staging builds',
+                '100% client code ownership'
+              ].map((line) => (
                 <span key={line} className="inline-flex items-center gap-2">
-                  <AiOutlineCheckCircle className="text-red shrink-0" />
-                  {line}
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red/10 text-red dark:bg-red/20">
+                    <AiOutlineCheckCircle size={14} className="text-red" />
+                  </span>
+                  <span>{line}</span>
                 </span>
               ))}
             </div>
           </Reveal>
 
-          {/* Hero Visual: Bitty Mascot Guide Card */}
-          <Reveal direction="left" delay={0.1} className="relative z-10">
-            <div className="rounded-2xl border border-navy/15 dark:border-cream/15 bg-cream/40 dark:bg-navy/20 p-6 sm:p-8 text-center relative overflow-hidden shadow-sm">
-              <div className="flex items-center justify-between border-b border-navy/10 dark:border-cream/10 pb-4">
+          {/* Hero Visual: BITnWIT Technical Studio Stage */}
+          <Reveal direction="left" delay={0.1} className="relative z-10 w-full">
+            <div className="relative mx-auto max-w-md lg:max-w-none rounded-2xl border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/40 dark:bg-white/[0.03] p-5 sm:p-7 shadow-sm transition-colors duration-200">
+              
+              {/* Studio Header Bar */}
+              <div className="flex items-center justify-between border-b border-navy/10 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <RabbitMark size={28} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-white shadow-2xs">
+                    <RabbitMark size={20} badge={false} className="text-white" />
+                  </div>
                   <div className="text-left">
-                    <p className="text-xs font-semibold text-navy dark:text-cream">Studio Mascot &amp; Guide</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-navy dark:text-cream">Studio Guide</p>
                     <p className="text-sm font-bold text-navy dark:text-white">Bitty the Rabbit</p>
                   </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-600/20 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  Online
+
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span>Active Guide</span>
                 </div>
               </div>
 
-              {/* Interactive Cursor-Tracking Mascot */}
-              <div className="py-6 relative flex flex-col items-center justify-center">
+              {/* Interactive Cursor-Tracking Mascot on Stage */}
+              <div className="relative py-4 sm:py-6 flex flex-col items-center justify-center">
+                <div className="absolute h-36 w-36 rounded-full bg-navy/5 dark:bg-white/5 blur-2xl pointer-events-none" />
                 <MascotImage
-                  size={230}
-                  className="mx-auto"
+                  size={210}
+                  className="relative z-10 mx-auto"
                 />
               </div>
 
-              {/* Direct Speech Prompt */}
-              <div className="p-4 rounded-xl border border-navy/10 dark:border-cream/10 bg-white dark:bg-[#0a0e21] text-left space-y-2">
+              {/* Architectural Capability Micro-Chips */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pb-4">
+                {[
+                  { label: 'Next.js 14 & React', badge: 'Web' },
+                  { label: 'Flutter / Native', badge: 'Mobile' },
+                  { label: 'LLMs & Automation', badge: 'AI' }
+                ].map((tech) => (
+                  <span
+                    key={tech.label}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-navy/10 dark:border-white/10 bg-white dark:bg-[#070b19] px-2.5 py-1 text-[11px] font-medium text-navy dark:text-cream shadow-2xs"
+                  >
+                    <span className="font-mono text-[9px] font-bold text-red uppercase">{tech.badge}</span>
+                    <span>{tech.label}</span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Direct Speech Prompt with Quick Estimation Trigger */}
+              <div className="rounded-xl border border-navy/10 dark:border-white/10 bg-white dark:bg-[#070b19] p-4 text-left shadow-2xs space-y-2">
                 <p className="text-xs text-slate-700 dark:text-cream/90 leading-relaxed">
                   &ldquo;Need an honest timeline and estimate for your website, mobile app, or AI idea? Ask me or chat directly with our team.&rdquo;
                 </p>
-                <TalkToRabbitButton className="text-xs font-bold text-navy hover:underline inline-flex items-center gap-1 dark:text-cream">
-                  <span>Ask Bitty a question</span>
-                  <AiOutlineArrowRight size={12} />
-                </TalkToRabbitButton>
+                <div className="pt-2 border-t border-navy/10 dark:border-white/10 flex items-center justify-between">
+                  <TalkToRabbitButton className="inline-flex items-center gap-1.5 text-xs font-bold text-red hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red">
+                    <span>Ask Bitty a question</span>
+                    <AiOutlineArrowRight size={12} />
+                  </TalkToRabbitButton>
+                </div>
               </div>
             </div>
           </Reveal>
