@@ -122,7 +122,7 @@ export default function AdminMediaPage() {
   return (
     <div className="space-y-6">
       {/* Upload Zone & Header */}
-      <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-base font-bold text-[#1E3C65] font-display">
@@ -220,7 +220,7 @@ export default function AdminMediaPage() {
             return (
               <div
                 key={file.id}
-                className="bg-white rounded-2xl border border-purple-100/70 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-navy/10 dark:border-cream/10 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group"
               >
                 {/* Media Preview Box */}
                 <div className="relative h-32 w-full bg-[#FCEBE5] flex items-center justify-center p-2 overflow-hidden border-b border-slate-100">

@@ -223,7 +223,7 @@ export default function AdminLeadsPage() {
   return (
     <div className="space-y-6">
       {/* Top Controls Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -301,7 +301,7 @@ export default function AdminLeadsPage() {
           onAction={() => setShowCreateModal(true)}
         />
       ) : (
-        <div className="bg-white rounded-3xl border border-purple-100/70 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
@@ -366,7 +366,7 @@ export default function AdminLeadsPage() {
 
                       <td className="py-3.5 px-4 text-slate-700">
                         {lead.assignedTeamMember ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-900 bg-purple-50 px-2 py-0.5 rounded-lg border border-purple-100">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-900 bg-purple-50 px-2 py-0.5 rounded-lg border border-navy/10 dark:border-cream/10">
                             <FiUser className="w-3 h-3 text-purple-600" />
                             {lead.assignedTeamMember}
                           </span>
@@ -446,7 +446,7 @@ export default function AdminLeadsPage() {
             {/* Drawer Body */}
             <div className="p-6 space-y-6 flex-1">
               {/* Status and Assignment Quick Controls */}
-              <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-purple-50/50 border border-purple-100">
+              <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-purple-50/50 border border-navy/10 dark:border-cream/10">
                 <div>
                   <label className="block text-[11px] font-semibold text-[#1E3C65] mb-1">
                     Pipeline Status
@@ -558,7 +558,7 @@ export default function AdminLeadsPage() {
                     selectedLead.notes.map((note) => (
                       <div
                         key={note.id}
-                        className="p-3 rounded-xl bg-purple-50/60 border border-purple-100 text-xs space-y-1"
+                        className="p-3 rounded-xl bg-purple-50/60 border border-navy/10 dark:border-cream/10 text-xs space-y-1"
                       >
                         <div className="flex items-center justify-between text-[10px] text-purple-700 font-semibold">
                           <span>{note.authorName}</span>

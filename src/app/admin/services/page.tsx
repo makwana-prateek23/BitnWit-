@@ -165,7 +165,7 @@ export default function AdminServicesPage() {
   return (
     <div className="space-y-6">
       {/* Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-[#1E3C65] font-display">
             Active Agency Services ({services.length})
@@ -200,7 +200,7 @@ export default function AdminServicesPage() {
               key={srv.id}
               className={`bg-white rounded-3xl border transition-all overflow-hidden flex flex-col justify-between ${
                 srv.isPublished
-                  ? 'border-purple-100/80 shadow-sm hover:shadow-md'
+                  ? 'border-navy/10 dark:border-cream/10 shadow-sm hover:shadow-md'
                   : 'border-slate-200 bg-slate-50/50 opacity-75'
               }`}
             >
@@ -259,7 +259,7 @@ export default function AdminServicesPage() {
                       {srv.deliverables.slice(0, 3).map((item, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-900 border border-purple-100 text-[10px] font-medium"
+                          className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-900 border border-navy/10 dark:border-cream/10 text-[10px] font-medium"
                         >
                           {item}
                         </span>

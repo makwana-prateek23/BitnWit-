@@ -167,7 +167,7 @@ export default function AdminBlogsPage() {
   return (
     <div className="space-y-6">
       {/* Controls Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-3 max-w-xl">
           <div className="relative flex-1">
             <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -211,7 +211,7 @@ export default function AdminBlogsPage() {
           onAction={openCreateModal}
         />
       ) : (
-        <div className="bg-white rounded-3xl border border-purple-100/70 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
@@ -237,7 +237,7 @@ export default function AdminBlogsPage() {
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <span className="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-900 font-semibold text-[10px] border border-purple-100">
+                      <span className="inline-block px-2 py-0.5 rounded-md bg-purple-50 text-purple-900 font-semibold text-[10px] border border-navy/10 dark:border-cream/10">
                         {post.category}
                       </span>
                     </td>

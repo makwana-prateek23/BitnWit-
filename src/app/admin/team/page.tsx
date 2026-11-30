@@ -159,7 +159,7 @@ export default function AdminTeamPage() {
   return (
     <div className="space-y-6">
       {/* Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-[#1E3C65] font-display">
             Staff & Team Management ({members.length} Members)
@@ -192,7 +192,7 @@ export default function AdminTeamPage() {
           {members.map((m) => (
             <div
               key={m.id}
-              className="bg-white rounded-3xl border border-purple-100/70 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between"
+              className="bg-white rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between"
             >
               <div>
                 {/* Profile Header */}

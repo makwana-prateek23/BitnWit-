@@ -64,7 +64,7 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-200">
       {/* Overview Header */}
-      <div className="bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <h2 className="text-base font-bold text-[#1E3C65] font-display">
           Inquiry Telemetry & Conversion Analytics
         </h2>
@@ -75,7 +75,7 @@ export default function AdminAnalyticsPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-purple-100/70 shadow-sm">
+        <div className="bg-white p-5 rounded-2xl border border-navy/10 dark:border-cream/10 shadow-sm">
           <span className="text-xs font-semibold text-[#4A586E]">Total Leads Received</span>
           <div className="text-2xl sm:text-3xl font-bold text-[#1E3C65] mt-2 font-display">
             {metrics.totalLeads}
@@ -83,7 +83,7 @@ export default function AdminAnalyticsPage() {
           <p className="text-[11px] text-slate-500 mt-1">Direct inquiries logged</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-purple-100/70 shadow-sm">
+        <div className="bg-white p-5 rounded-2xl border border-navy/10 dark:border-cream/10 shadow-sm">
           <span className="text-xs font-semibold text-[#4A586E]">This Month Inflow</span>
           <div className="text-2xl sm:text-3xl font-bold text-[#E5001C] mt-2 font-display">
             {metrics.thisMonthCount}
@@ -91,7 +91,7 @@ export default function AdminAnalyticsPage() {
           <p className="text-[11px] text-slate-500 mt-1">Calendar month submissions</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-purple-100/70 shadow-sm">
+        <div className="bg-white p-5 rounded-2xl border border-navy/10 dark:border-cream/10 shadow-sm">
           <span className="text-xs font-semibold text-[#4A586E]">Deals Converted</span>
           <div className="text-2xl sm:text-3xl font-bold text-emerald-600 mt-2 font-display">
             {metrics.convertedCount}
@@ -99,7 +99,7 @@ export default function AdminAnalyticsPage() {
           <p className="text-[11px] text-slate-500 mt-1">Signed client projects</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-purple-100/70 shadow-sm">
+        <div className="bg-white p-5 rounded-2xl border border-navy/10 dark:border-cream/10 shadow-sm">
           <span className="text-xs font-semibold text-[#4A586E]">Inquiry Conversion Rate</span>
           <div className="text-2xl sm:text-3xl font-bold text-[#1E3C65] mt-2 font-display">
             {metrics.conversionRate}%
@@ -110,7 +110,7 @@ export default function AdminAnalyticsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Most Requested Services */}
-        <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+        <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
               <h3 className="text-sm font-bold text-[#1E3C65] font-display">
@@ -147,7 +147,7 @@ export default function AdminAnalyticsPage() {
         </div>
 
         {/* Contact Channel Preferences */}
-        <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+        <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
               <h3 className="text-sm font-bold text-[#1E3C65] font-display">
@@ -182,7 +182,7 @@ export default function AdminAnalyticsPage() {
       </div>
 
       {/* Google Analytics 4 & Tag Manager Integration Guide */}
-      <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+      <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
         <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
           <FiCode className="w-4 h-4 text-[#1E3C65]" />
           <h3 className="text-sm font-bold text-[#1E3C65] font-display">
@@ -195,7 +195,7 @@ export default function AdminAnalyticsPage() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-purple-50/60 border border-purple-100 space-y-2">
+          <div className="p-4 rounded-2xl bg-purple-50/60 border border-navy/10 dark:border-cream/10 space-y-2">
             <h4 className="font-bold text-[#1E3C65] flex items-center gap-1.5">
               <span className="w-5 h-5 rounded-full bg-[#1E3C65] text-white flex items-center justify-center text-[10px]">1</span>
               Add Environment Variable in Vercel

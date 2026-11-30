@@ -150,7 +150,7 @@ export default function AdminSeoPage() {
   return (
     <div className="space-y-6">
       {/* Top Controls Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-[#1E3C65] font-display">
             Search Engine & Social Metadata
@@ -201,7 +201,7 @@ export default function AdminSeoPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Input Form */}
         <form onSubmit={handleSave} className="space-y-4">
-          <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+          <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Core Search Engine Tags
             </h3>
@@ -282,7 +282,7 @@ export default function AdminSeoPage() {
           </div>
 
           {/* Social Graph Configuration */}
-          <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+          <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Open Graph & Social Share Preview
             </h3>
@@ -328,7 +328,7 @@ export default function AdminSeoPage() {
         {/* Right: Live SERP & Social Previews */}
         <div className="space-y-6">
           {/* Google Search Snippet Simulation */}
-          <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm">
+          <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
             <div className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-wider text-slate-400">
               <FiSearch className="w-3.5 h-3.5" />
               <span>Google Desktop SERP Simulation</span>
@@ -360,7 +360,7 @@ export default function AdminSeoPage() {
           </div>
 
           {/* Social Sharing Card Simulation */}
-          <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm">
+          <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
             <div className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-wider text-slate-400">
               <FiShare2 className="w-3.5 h-3.5" />
               <span>LinkedIn / Twitter Social Card Simulation</span>

@@ -13,7 +13,6 @@ import {
   FiCheckCircle,
 } from 'react-icons/fi';
 import NeuThemeToggle from '../ui/NeuThemeToggle';
-import NeuBadge from '../ui/NeuBadge';
 
 interface HeaderProps {
   onOpenMobile: () => void;
@@ -104,24 +103,24 @@ export default function AdminHeader({
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-neu-surface/90 backdrop-blur-md border-b border-neu-border px-4 sm:px-8 py-3.5 transition-colors duration-300">
+    <header className="sticky top-0 z-20 bg-white/90 dark:bg-ink/90 backdrop-blur-md border-b border-navy/10 dark:border-cream/10 px-4 sm:px-8 py-3.5 transition-colors duration-300">
       <div className="flex items-center justify-between gap-4 max-w-7xl mx-auto w-full">
         {/* Left Side: Mobile Toggle & Page Title */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobile}
-            className="md:hidden flex h-10 w-10 items-center justify-center rounded-xl neu-raised text-neu-text transition hover:text-neu-purple"
+            className="md:hidden flex h-10 w-10 items-center justify-center rounded-xl bg-navy/5 dark:bg-cream/10 text-navy dark:text-cream transition hover:text-red"
             aria-label="Open sidebar navigation"
           >
             <FiMenu size={20} />
           </button>
 
           <div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-neu-text tracking-tight">
+            <h1 className="text-lg sm:text-xl font-extrabold text-navy dark:text-cream tracking-tight">
               {pageInfo.title}
             </h1>
-            <p className="hidden sm:block text-xs text-neu-textSec">
+            <p className="hidden sm:block text-xs text-slate-500 dark:text-slate-400">
               {pageInfo.subtitle}
             </p>
           </div>
@@ -132,8 +131,8 @@ export default function AdminHeader({
           <NeuThemeToggle />
 
           {/* Date Chip */}
-          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl neu-recessed text-xs font-semibold text-neu-textSec">
-            <FiCalendar size={13} className="text-neu-purple" />
+          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream/50 dark:bg-navy/30 border border-navy/10 dark:border-cream/10 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <FiCalendar size={13} className="text-red" />
             <span>{currentDate || 'Today'}</span>
           </div>
 
@@ -141,7 +140,7 @@ export default function AdminHeader({
           {newLeadsCount > 0 && (
             <Link
               href="/admin/leads"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl neu-recessed text-xs font-bold text-red hover:neu-raised transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red/10 border border-red/20 text-xs font-bold text-red hover:bg-red/15 transition-all font-mono"
             >
               <FiBell size={13} className="animate-bounce" />
               <span>{newLeadsCount} New</span>
@@ -151,16 +150,16 @@ export default function AdminHeader({
           {/* Admin Profile Pill */}
           <Link
             href="/admin/profile"
-            className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-2xl neu-raised hover:neu-raised-lg transition-all"
+            className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-2xl bg-white dark:bg-navy/30 border border-navy/10 dark:border-cream/10 hover:border-red/40 transition-all shadow-sm"
           >
-            <div className="h-7 w-7 rounded-xl neu-recessed flex items-center justify-center text-neu-purple font-bold text-xs">
+            <div className="h-7 w-7 rounded-xl bg-cream/70 dark:bg-cream/10 flex items-center justify-center text-red font-bold text-xs font-mono">
               {(adminUser?.name || 'Admin').slice(0, 2).toUpperCase()}
             </div>
             <div className="hidden sm:block text-left">
-              <span className="block text-xs font-bold text-neu-text leading-tight">
+              <span className="block text-xs font-bold text-navy dark:text-cream leading-tight">
                 {adminUser?.name || 'Administrator'}
               </span>
-              <span className="block text-[10px] font-mono text-neu-purple">
+              <span className="block text-[10px] font-mono text-red">
                 {adminUser?.role === 'SUPER_ADMIN' ? 'Super Admin' : 'Admin'}
               </span>
             </div>

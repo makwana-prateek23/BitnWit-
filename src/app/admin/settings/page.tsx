@@ -73,7 +73,7 @@ export default function AdminSettingsPage() {
   return (
     <form onSubmit={handleSave} className="space-y-8 animate-in fade-in duration-200">
       {/* Top Banner with Save Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-[#1E3C65] font-display">
             Global Website Configuration
@@ -104,7 +104,7 @@ export default function AdminSettingsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Company Identity Card */}
-        <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+        <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
             <FiGlobe className="w-4 h-4 text-[#1E3C65]" />
             <h3 className="text-sm font-bold text-[#1E3C65] font-display">
@@ -153,7 +153,7 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* Contact Coordinates */}
-        <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+        <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
             <FiPhone className="w-4 h-4 text-[#1E3C65]" />
             <h3 className="text-sm font-bold text-[#1E3C65] font-display">
@@ -227,7 +227,7 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* Social Channels */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-4">
+        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
             <FiShare2 className="w-4 h-4 text-[#1E3C65]" />
             <h3 className="text-sm font-bold text-[#1E3C65] font-display">

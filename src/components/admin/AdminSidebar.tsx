@@ -20,7 +20,6 @@ import {
   FiExternalLink,
   FiX,
 } from 'react-icons/fi';
-import NeuBadge from '../ui/NeuBadge';
 
 interface SidebarProps {
   mobileOpen?: boolean;
@@ -63,11 +62,11 @@ export default function AdminSidebar({
   };
 
   const content = (
-    <div className="flex flex-col h-full bg-neu-surface border-r border-neu-border text-neu-text transition-colors duration-300">
+    <div className="flex flex-col h-full bg-white dark:bg-ink border-r border-navy/10 dark:border-cream/10 text-navy dark:text-cream transition-colors duration-300">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-6 py-5 border-b border-neu-border">
+      <div className="flex items-center justify-between px-6 py-5 border-b border-navy/10 dark:border-cream/10">
         <Link href="/admin" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded-xl overflow-hidden neu-raised p-1 flex items-center justify-center shrink-0">
+          <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-cream/70 dark:bg-navy/50 border border-navy/10 dark:border-cream/10 p-1 flex items-center justify-center shrink-0 shadow-sm">
             <Image
               src="/bitty-mascot.png"
               alt="Bitty — Mascot"
@@ -77,10 +76,10 @@ export default function AdminSidebar({
             />
           </div>
           <div>
-            <span className="font-extrabold text-base tracking-tight text-neu-text group-hover:text-neu-purple transition-colors">
+            <span className="font-extrabold text-base tracking-tight text-navy dark:text-cream group-hover:text-red transition-colors">
               BITnWIT
             </span>
-            <span className="block text-[10px] uppercase font-bold tracking-widest text-neu-purple">
+            <span className="block text-[10px] uppercase font-mono font-bold tracking-widest text-red">
               Admin Console
             </span>
           </div>
@@ -90,7 +89,7 @@ export default function AdminSidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="md:hidden p-2 rounded-lg neu-raised text-neu-textSec hover:text-neu-text"
+            className="md:hidden p-2 rounded-lg bg-navy/5 dark:bg-cream/10 text-slate-600 dark:text-slate-300 hover:text-navy dark:hover:text-cream transition-colors"
             aria-label="Close menu"
           >
             <FiX size={18} />
@@ -99,7 +98,7 @@ export default function AdminSidebar({
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Admin Sections">
+      <nav className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1" aria-label="Admin Sections">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -110,19 +109,19 @@ export default function AdminSidebar({
               key={item.href}
               href={item.href}
               onClick={onCloseMobile}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 select-none ${
+              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 select-none ${
                 isActive
-                  ? 'neu-pressed text-neu-purple shadow-inner font-extrabold'
-                  : 'text-neu-textSec hover:text-neu-text hover:neu-raised'
+                  ? 'bg-navy/5 dark:bg-cream/10 text-red dark:text-red font-bold border-l-2 border-red pl-2.5 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-cream hover:bg-navy/[0.03] dark:hover:bg-cream/[0.05] border-l-2 border-transparent pl-2.5'
               }`}
             >
-              <div className="flex items-center gap-3">
-                <Icon size={16} className={isActive ? 'text-neu-purple' : 'text-neu-textSec'} />
+              <div className="flex items-center gap-2.5">
+                <Icon size={16} className={isActive ? 'text-red' : 'text-slate-400 dark:text-slate-500'} />
                 <span>{item.label}</span>
               </div>
 
               {showBadge && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red text-[10px] font-extrabold text-white shadow-sm">
+                <span className="flex h-5 min-w-[20px] px-1.5 items-center justify-center rounded-full bg-red text-[10px] font-mono font-extrabold text-white shadow-sm">
                   {newLeadsCount}
                 </span>
               )}
@@ -132,23 +131,23 @@ export default function AdminSidebar({
       </nav>
 
       {/* Sidebar Footer */}
-      <div className="p-4 border-t border-neu-border space-y-2">
+      <div className="p-3.5 border-t border-navy/10 dark:border-cream/10 space-y-1.5">
         <Link
           href="/"
           target="_blank"
-          className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-neu-textSec hover:text-neu-text hover:neu-raised transition-all"
+          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-navy dark:hover:text-cream hover:bg-navy/[0.03] dark:hover:bg-cream/[0.05] transition-all"
         >
           <span className="flex items-center gap-2">
             <FiExternalLink size={14} />
             <span>View Live Website</span>
           </span>
-          <span className="text-[10px] uppercase font-bold text-neu-purple">PROD</span>
+          <span className="text-[10px] uppercase font-mono font-bold text-red">PROD</span>
         </Link>
 
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-red-500 hover:bg-red-500/10 transition-colors"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-red hover:bg-red/10 transition-colors"
         >
           <FiLogOut size={14} />
           <span>Sign Out</span>

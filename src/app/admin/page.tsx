@@ -17,10 +17,6 @@ import {
   FiActivity,
 } from 'react-icons/fi';
 import AdminLoadingScreen from '@/components/admin/AdminLoadingScreen';
-import NeuSurface from '@/components/ui/NeuSurface';
-import NeuTiltCard from '@/components/ui/NeuTiltCard';
-import NeuButton from '@/components/ui/NeuButton';
-import NeuBadge from '@/components/ui/NeuBadge';
 
 interface OverviewData {
   stats: {
@@ -57,16 +53,6 @@ interface OverviewData {
     createdAt: string;
   }>;
 }
-
-const statusBadgeColor: Record<string, 'yellow' | 'purple' | 'green' | 'maroon' | 'default'> = {
-  NEW: 'yellow',
-  CONTACTED: 'purple',
-  QUALIFIED: 'purple',
-  PROPOSAL_SENT: 'yellow',
-  NEGOTIATION: 'purple',
-  CONVERTED: 'green',
-  LOST: 'default',
-};
 
 export default function AdminOverviewPage() {
   const [data, setData] = useState<OverviewData | null>(null);
@@ -108,42 +94,42 @@ export default function AdminOverviewPage() {
       value: stats.totalLeads,
       icon: FiUsers,
       sub: 'Direct client inquiries',
-      color: 'text-neu-purple',
+      color: 'text-navy dark:text-cream',
     },
     {
       label: 'New Inquiries',
       value: stats.newLeads,
       icon: FiInbox,
       sub: 'Pending initial outreach',
-      color: 'text-neu-yellow',
+      color: 'text-red',
     },
     {
       label: 'Active Projects',
       value: stats.activeProjects,
       icon: FiActivity,
       sub: 'In development sprint',
-      color: 'text-emerald-500',
+      color: 'text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Delivered',
       value: stats.completedProjects,
       icon: FiCheckCircle,
       sub: 'Completed milestones',
-      color: 'text-blue-500',
+      color: 'text-navy dark:text-cream',
     },
     {
       label: 'Articles',
       value: stats.publishedBlogs,
       icon: FiFileText,
       sub: 'Published insights',
-      color: 'text-violet-500',
+      color: 'text-navy dark:text-cream',
     },
     {
       label: 'Services',
       value: stats.totalServices,
       icon: FiLayers,
       sub: 'Active disciplines',
-      color: 'text-amber-500',
+      color: 'text-navy dark:text-cream',
     },
   ];
 
@@ -154,128 +140,121 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
-      {/* 1. Top Section / Welcome Banner in Raised Neumorphic Container */}
-      <NeuSurface
-        variant="raised-lg"
-        className="p-6 sm:p-8 rounded-3xl relative overflow-hidden bg-gradient-to-r from-neu-surface via-neu-surface to-neu-surfaceSec border border-neu-border"
-      >
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-neu-purple/15 via-transparent to-transparent pointer-events-none" />
-
+      {/* 1. Top Section / Welcome Banner */}
+      <div className="p-6 sm:p-8 rounded-3xl relative overflow-hidden bg-white dark:bg-navy/20 border border-navy/10 dark:border-cream/10 shadow-sm">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <NeuBadge color="yellow" variant="recessed">
-              Operations Center
-            </NeuBadge>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-neu-text tracking-tight">
-              Welcome to BITnWIT Command
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/70 dark:bg-navy/40 border border-navy/10 dark:border-cream/10 text-[10px] font-mono uppercase tracking-widest text-red font-bold">
+              OPERATIONS CENTER
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy dark:text-cream tracking-tight font-display">
+              BITnWIT Command Center
             </h2>
-            <p className="text-sm text-neu-textSec max-w-xl leading-relaxed">
-              Monitor incoming client inquiries, update project portfolios, and keep services aligned with business growth.
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+              Monitor incoming client inquiries, update project portfolios, and keep services aligned with company delivery standards.
             </p>
           </div>
 
           {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/admin/leads?action=new">
-              <NeuButton variant="purple" size="sm" icon={<FiPlus size={16} />}>
-                Add Lead
-              </NeuButton>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/admin/leads?action=new"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-white bg-red hover:bg-[#c70018] shadow-md shadow-red/20 transition-all"
+            >
+              <FiPlus size={15} />
+              <span>Add Lead</span>
             </Link>
-            <Link href="/admin/projects?action=new">
-              <NeuButton variant="default" size="sm" icon={<FiPlus size={16} />}>
-                Add Project
-              </NeuButton>
+            <Link
+              href="/admin/projects?action=new"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-navy dark:text-cream bg-cream/50 dark:bg-navy/40 hover:bg-cream dark:hover:bg-navy/60 transition-all border border-navy/10 dark:border-cream/10"
+            >
+              <FiPlus size={15} />
+              <span>Add Project</span>
             </Link>
-            <Link href="/admin/blogs?action=new">
-              <NeuButton variant="default" size="sm" icon={<FiPlus size={16} />}>
-                New Blog
-              </NeuButton>
+            <Link
+              href="/admin/blogs?action=new"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-navy dark:text-cream bg-cream/50 dark:bg-navy/40 hover:bg-cream dark:hover:bg-navy/60 transition-all border border-navy/10 dark:border-cream/10"
+            >
+              <FiPlus size={15} />
+              <span>New Article</span>
             </Link>
           </div>
         </div>
-      </NeuSurface>
+      </div>
 
-      {/* 2. Core Statistics Grid with 3D Cursor Tilt Cards */}
+      {/* 2. Core Statistics Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
         {statItems.map((item) => (
-          <NeuTiltCard
+          <div
             key={item.label}
-            maxTilt={6}
-            scale={1.03}
-            elevation="raised"
-            className="p-5 flex flex-col justify-between cursor-default group"
+            className="rounded-3xl bg-white dark:bg-navy/20 border border-navy/10 dark:border-cream/10 p-5 flex flex-col justify-between shadow-sm hover:border-red/40 hover:shadow-md transition-all duration-200 group"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-neu-textSec">{item.label}</span>
-              <div className={`p-2 rounded-xl neu-recessed ${item.color} group-hover:scale-110 transition-transform duration-200`}>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{item.label}</span>
+              <div className="p-2 rounded-xl bg-cream/60 dark:bg-navy/40 text-navy dark:text-cream border border-navy/10 dark:border-cream/10 group-hover:scale-105 group-hover:text-red transition-all">
                 <item.icon className="w-4 h-4" />
               </div>
             </div>
-            <div className={`text-2xl sm:text-3xl font-extrabold text-neu-text tracking-tight group-hover:${item.color} transition-colors`}>
+            <div className="text-2xl sm:text-3xl font-mono font-extrabold text-navy dark:text-cream tracking-tight group-hover:text-red transition-colors">
               {item.value}
             </div>
-            <div className="mt-1 text-[11px] text-neu-textSec/80">{item.sub}</div>
-          </NeuTiltCard>
+            <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{item.sub}</div>
+          </div>
         ))}
       </div>
 
       {/* 3. Visual Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Monthly Leads Bar Chart in Raised Surface */}
-        <NeuTiltCard
-          maxTilt={3}
-          scale={1.01}
-          elevation="raised"
-          className="lg:col-span-2 p-6 sm:p-8 flex flex-col justify-between"
-        >
+        {/* Monthly Leads Bar Chart */}
+        <div className="lg:col-span-2 rounded-3xl bg-white dark:bg-navy/20 border border-navy/10 dark:border-cream/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-neu-text">
+              <h3 className="text-base sm:text-lg font-bold text-navy dark:text-cream font-display">
                 Inquiry Inflow (Past 6 Months)
               </h3>
-              <p className="text-xs text-neu-textSec mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Verified inbound leads received through website and CRM
               </p>
             </div>
-            <div className="p-2.5 rounded-xl neu-recessed text-neu-purple">
+            <div className="p-2.5 rounded-xl bg-cream/70 dark:bg-navy/40 border border-navy/10 dark:border-cream/10 text-red">
               <FiTrendingUp className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="h-56 flex items-end justify-between gap-4 pt-4 border-b border-neu-border px-2">
+          <div className="h-56 flex items-end justify-between gap-4 pt-4 border-b border-navy/10 dark:border-cream/10 px-2">
             {data?.monthlyLeads.map((item, idx) => {
               const heightPercent = Math.max(12, Math.round((item.count / maxMonthCount) * 100));
+              const isLast = idx === (data.monthlyLeads.length - 1);
               return (
                 <div key={idx} className="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
-                  <span className="text-xs font-bold text-neu-purple opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs font-mono font-bold text-red opacity-0 group-hover:opacity-100 transition-opacity">
                     {item.count}
                   </span>
                   <div
                     style={{ height: `${heightPercent}%` }}
-                    className="w-full max-w-[48px] rounded-t-xl bg-gradient-to-t from-neu-purple to-purple-400 group-hover:from-neu-purple group-hover:to-neu-yellow transition-all duration-300 shadow-md"
+                    className={`w-full max-w-[44px] rounded-t-xl transition-all duration-300 ${
+                      isLast
+                        ? 'bg-red'
+                        : 'bg-navy/80 dark:bg-cream/40 group-hover:bg-red'
+                    }`}
                   />
-                  <span className="text-[11px] font-semibold text-neu-textSec mt-2 truncate w-full text-center">
+                  <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 mt-2 truncate w-full text-center">
                     {item.month}
                   </span>
                 </div>
               );
             })}
           </div>
-        </NeuTiltCard>
+        </div>
 
         {/* Lead Status Distribution Pipeline */}
-        <NeuTiltCard
-          maxTilt={4}
-          scale={1.015}
-          elevation="raised"
-          className="p-6 sm:p-8 flex flex-col justify-between"
-        >
+        <div className="rounded-3xl bg-white dark:bg-navy/20 border border-navy/10 dark:border-cream/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-base sm:text-lg font-bold text-neu-text">
+              <h3 className="text-base sm:text-lg font-bold text-navy dark:text-cream font-display">
                 Pipeline Stages
               </h3>
-              <span className="text-xs font-mono font-bold text-neu-purple px-2 py-0.5 rounded neu-recessed">
+              <span className="text-xs font-mono font-bold text-red px-2 py-0.5 rounded bg-cream/70 dark:bg-navy/40 border border-navy/10 dark:border-cream/10">
                 {stats.totalLeads} Total
               </span>
             </div>
@@ -288,22 +267,22 @@ export default function AdminOverviewPage() {
                 return (
                   <div key={status} className="space-y-1.5 group">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-neu-text capitalize">
+                      <span className="font-semibold text-navy dark:text-cream capitalize">
                         {status.replace('_', ' ').toLowerCase()}
                       </span>
-                      <span className="font-mono text-neu-textSec">
+                      <span className="font-mono text-slate-500 dark:text-slate-400">
                         {count} ({percent}%)
                       </span>
                     </div>
-                    <div className="w-full h-2.5 rounded-full neu-recessed overflow-hidden p-0.5">
+                    <div className="w-full h-2 rounded-full bg-cream/70 dark:bg-navy/50 overflow-hidden">
                       <div
                         style={{ width: `${percent}%` }}
                         className={`h-full rounded-full transition-all duration-500 ${
                           status === 'CONVERTED'
                             ? 'bg-emerald-500'
                             : status === 'NEW'
-                            ? 'bg-neu-yellow'
-                            : 'bg-neu-purple'
+                            ? 'bg-red'
+                            : 'bg-navy dark:bg-cream/70'
                         }`}
                       />
                     </div>
@@ -315,33 +294,30 @@ export default function AdminOverviewPage() {
 
           <Link
             href="/admin/leads"
-            className="mt-6 pt-4 border-t border-neu-border flex items-center justify-between text-xs font-bold text-neu-purple hover:underline"
+            className="mt-6 pt-4 border-t border-navy/10 dark:border-cream/10 flex items-center justify-between text-xs font-mono font-bold text-red hover:underline"
           >
             <span>Open Leads CRM</span>
             <FiArrowRight className="w-4 h-4" />
           </Link>
-        </NeuTiltCard>
+        </div>
       </div>
 
-      {/* 4. Recent Inquiries & Projects Split */}
+      {/* 4. Recent Inquiries & Audit Trail Split */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Latest Leads Table in Raised Container */}
-        <NeuSurface
-          variant="raised"
-          className="lg:col-span-2 p-6 sm:p-8 rounded-3xl space-y-4"
-        >
+        {/* Latest Leads Table */}
+        <div className="lg:col-span-2 rounded-3xl bg-white dark:bg-navy/20 border border-navy/10 dark:border-cream/10 p-6 sm:p-8 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-neu-text">
+              <h3 className="text-base sm:text-lg font-bold text-navy dark:text-cream font-display">
                 Latest Client Inquiries
               </h3>
-              <p className="text-xs text-neu-textSec mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Newest form submissions awaiting communication
               </p>
             </div>
             <Link
               href="/admin/leads"
-              className="text-xs font-bold text-neu-purple hover:underline inline-flex items-center gap-1"
+              className="text-xs font-mono font-bold text-red hover:underline inline-flex items-center gap-1"
             >
               <span>View All</span>
               <FiArrowRight className="w-3.5 h-3.5" />
@@ -352,7 +328,7 @@ export default function AdminOverviewPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-neu-border text-neu-textSec font-semibold uppercase tracking-wider">
+                  <tr className="border-b border-navy/10 dark:border-cream/10 text-slate-500 dark:text-slate-400 font-mono text-[11px] uppercase tracking-wider">
                     <th className="py-2.5 px-3">Client</th>
                     <th className="py-2.5 px-3">Service</th>
                     <th className="py-2.5 px-3">Date</th>
@@ -360,35 +336,43 @@ export default function AdminOverviewPage() {
                     <th className="py-2.5 px-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neu-border/50">
+                <tbody className="divide-y divide-navy/5 dark:divide-cream/5">
                   {data.recentLeads.map((lead) => {
-                    const badgeColor = statusBadgeColor[lead.status] || 'yellow';
                     const dateFormatted = new Date(lead.dateReceived).toLocaleDateString(
                       'en-IN',
                       { day: 'numeric', month: 'short' }
                     );
 
+                    let statusClass = 'bg-navy/10 text-navy dark:bg-cream/10 dark:text-cream border-navy/20 dark:border-cream/20';
+                    if (lead.status === 'NEW') {
+                      statusClass = 'bg-red/10 text-red border-red/20';
+                    } else if (lead.status === 'CONVERTED') {
+                      statusClass = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800';
+                    } else if (lead.status === 'LOST') {
+                      statusClass = 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700';
+                    }
+
                     return (
-                      <tr key={lead.id} className="hover:bg-neu-surfaceSec/60 transition-colors">
+                      <tr key={lead.id} className="hover:bg-cream/30 dark:hover:bg-navy/30 transition-colors">
                         <td className="py-3 px-3">
-                          <div className="font-bold text-neu-text">{lead.fullName}</div>
-                          <div className="text-[11px] text-neu-textSec">{lead.email}</div>
+                          <div className="font-bold text-navy dark:text-cream">{lead.fullName}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400">{lead.email}</div>
                         </td>
-                        <td className="py-3 px-3 font-medium text-neu-text">
+                        <td className="py-3 px-3 font-medium text-navy dark:text-cream">
                           {lead.interestedService}
                         </td>
-                        <td className="py-3 px-3 text-neu-textSec whitespace-nowrap">
+                        <td className="py-3 px-3 text-slate-500 dark:text-slate-400 whitespace-nowrap font-mono text-[11px]">
                           {dateFormatted}
                         </td>
                         <td className="py-3 px-3">
-                          <NeuBadge color={badgeColor} variant="raised" size="sm">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${statusClass}`}>
                             {lead.status.replace('_', ' ')}
-                          </NeuBadge>
+                          </span>
                         </td>
                         <td className="py-3 px-3 text-right">
                           <Link
                             href={`/admin/leads?id=${lead.id}`}
-                            className="font-bold text-neu-purple hover:underline"
+                            className="font-mono text-xs font-bold text-red hover:underline"
                           >
                             Manage
                           </Link>
@@ -400,28 +384,25 @@ export default function AdminOverviewPage() {
               </table>
             </div>
           ) : (
-            <div className="py-10 text-center text-xs text-neu-textSec">
+            <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
               No recent inquiries recorded yet.
             </div>
           )}
-        </NeuSurface>
+        </div>
 
-        {/* Recent Audit & System Activity in Raised Container */}
-        <NeuSurface
-          variant="raised"
-          className="p-6 sm:p-8 rounded-3xl flex flex-col justify-between"
-        >
+        {/* Recent Audit & System Activity */}
+        <div className="rounded-3xl bg-white dark:bg-navy/20 border border-navy/10 dark:border-cream/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base sm:text-lg font-bold text-neu-text">
+              <h3 className="text-base sm:text-lg font-bold text-navy dark:text-cream font-display">
                 Audit Trail
               </h3>
-              <div className="p-2 rounded-xl neu-recessed text-neu-purple">
+              <div className="p-2 rounded-xl bg-cream/70 dark:bg-navy/40 border border-navy/10 dark:border-cream/10 text-red">
                 <FiClock className="w-4 h-4" />
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {data?.recentActivity && data.recentActivity.length > 0 ? (
                 data.recentActivity.map((log) => {
                   const time = new Date(log.createdAt).toLocaleTimeString([], {
@@ -430,37 +411,37 @@ export default function AdminOverviewPage() {
                   });
 
                   return (
-                    <div key={log.id} className="flex items-start gap-3 text-xs p-2.5 rounded-xl neu-recessed">
-                      <div className="w-2 h-2 rounded-full bg-neu-purple mt-1.5 shrink-0" />
+                    <div key={log.id} className="flex items-start gap-2.5 text-xs p-2.5 rounded-xl bg-cream/40 dark:bg-navy/30 border border-navy/10 dark:border-cream/10">
+                      <div className="w-2 h-2 rounded-full bg-red mt-1.5 shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold text-neu-text truncate">
+                        <div className="font-bold text-navy dark:text-cream truncate">
                           {log.userName} •{' '}
-                          <span className="font-mono text-[10px] text-neu-purple">
+                          <span className="font-mono text-[10px] text-red uppercase">
                             {log.action}
                           </span>
                         </div>
-                        <div className="text-[11px] text-neu-textSec truncate">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                           {log.details}
                         </div>
                       </div>
-                      <div className="text-[10px] font-mono text-neu-textSec/70 shrink-0">
+                      <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">
                         {time}
                       </div>
                     </div>
                   );
                 })
               ) : (
-                <div className="py-8 text-center text-xs text-neu-textSec">
+                <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
                   No activity recorded yet.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-neu-border text-[11px] text-neu-textSec text-center">
+          <div className="mt-6 pt-4 border-t border-navy/10 dark:border-cream/10 text-[11px] font-mono text-slate-500 dark:text-slate-400 text-center">
             All administrative actions are cryptographically logged.
           </div>
-        </NeuSurface>
+        </div>
       </div>
     </div>
   );

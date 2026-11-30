@@ -187,7 +187,7 @@ export default function AdminProjectsPage() {
   return (
     <div className="space-y-6">
       {/* Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <div>
             <h2 className="text-base font-bold text-[#1E3C65] font-display">
@@ -235,7 +235,7 @@ export default function AdminProjectsPage() {
           {filteredProjects.map((proj) => (
             <div
               key={proj.id}
-              className="bg-white rounded-3xl border border-purple-100/70 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group"
+              className="bg-white rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group"
             >
               {/* Image & Badges */}
               <div>

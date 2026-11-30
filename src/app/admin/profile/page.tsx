@@ -138,7 +138,7 @@ export default function AdminProfilePage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-200">
       {/* Top Banner */}
-      <div className="bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <h2 className="text-base font-bold text-[#1E3C65] font-display">
           Administrative Account & Security
         </h2>
@@ -149,7 +149,7 @@ export default function AdminProfilePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Profile Card */}
-        <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-6">
+        <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-6">
           <div className="flex items-center gap-4">
             <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1E3C65] to-[#1E3C65] p-1 flex items-center justify-center shadow-md">
               <Image
@@ -167,7 +167,7 @@ export default function AdminProfilePage() {
               </h3>
               <p className="text-xs text-slate-500 font-mono">{profile?.email}</p>
               <div className="mt-1 flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-[#1E3C65] border border-purple-100">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-[#1E3C65] border border-navy/10 dark:border-cream/10">
                   {profile?.role}
                 </span>
                 <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
@@ -249,7 +249,7 @@ export default function AdminProfilePage() {
         </div>
 
         {/* Password Security Card */}
-        <div className="bg-white p-6 rounded-3xl border border-purple-100/70 shadow-sm space-y-6">
+        <div className="bg-white p-6 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm space-y-6">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
             <FiKey className="w-4 h-4 text-[#1E3C65]" />
             <h3 className="text-sm font-bold text-[#1E3C65] font-display">

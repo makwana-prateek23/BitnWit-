@@ -152,7 +152,7 @@ export default function AdminTestimonialsPage() {
   return (
     <div className="space-y-6">
       {/* Controls Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-purple-100/70 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-[#1E3C65] font-display">
             Client Reviews & Testimonials ({testimonials.length})
@@ -185,7 +185,7 @@ export default function AdminTestimonialsPage() {
           {testimonials.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-3xl border border-purple-100/70 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between"
+              className="bg-white rounded-3xl border border-navy/10 dark:border-cream/10 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between"
             >
               <div>
                 {/* Rating Stars & Badges */}
@@ -203,7 +203,7 @@ export default function AdminTestimonialsPage() {
 
                   <div className="flex items-center gap-1.5">
                     {item.isFeaturedOnHomepage && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-[#1E3C65] border border-purple-100">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-[#1E3C65] border border-navy/10 dark:border-cream/10">
                         Homepage
                       </span>
                     )}
