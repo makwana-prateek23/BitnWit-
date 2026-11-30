@@ -11,12 +11,13 @@ import {
   LuCheck,
   LuArrowRight,
   LuClock,
-  LuSparkles
+  LuLayers
 } from 'react-icons/lu';
 import { AiOutlineWhatsApp } from 'react-icons/ai';
 
 interface Capability {
   id: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
   name: string;
   shortTag: string;
   headline: string;
@@ -32,8 +33,9 @@ interface Capability {
 const capabilities: Capability[] = [
   {
     id: 'web',
+    icon: LuGlobe,
     name: 'Web Platforms',
-    shortTag: 'Fast & SEO-Ready',
+    shortTag: 'Fast & SEO',
     headline: 'High-speed websites built to turn visitors into paying customers.',
     summary:
       'We design and code clean, ultra-fast web platforms using Next.js and TypeScript. No bloated page builders, no slow plugins. Your pages load in under a second and look sharp on every phone and screen.',
@@ -51,6 +53,7 @@ const capabilities: Capability[] = [
   },
   {
     id: 'app',
+    icon: LuSmartphone,
     name: 'Mobile Apps',
     shortTag: 'iOS & Android',
     headline: 'Fluid mobile applications people enjoy using every day.',
@@ -70,8 +73,9 @@ const capabilities: Capability[] = [
   },
   {
     id: 'ai',
+    icon: LuCpu,
     name: 'Applied AI',
-    shortTag: 'Smart Automation',
+    shortTag: 'AI & Automate',
     headline: 'Practical AI tools that save hours of manual work every week.',
     summary:
       'We build custom AI assistants that know your business inside and out. From answering repetitive customer questions 24/7 to searching internal company documents and automating repetitive back-office tasks.',
@@ -88,9 +92,30 @@ const capabilities: Capability[] = [
     whatsappMessage: 'Hi BITnWit! I want to explore how practical AI can automate work in my business.'
   },
   {
+    id: 'design',
+    icon: LuLayers,
+    name: 'UI/UX & Growth',
+    shortTag: 'UI/UX Design',
+    headline: 'Intuitive product designs that make complex software simple to use.',
+    summary:
+      'We map user journeys, craft clickable prototypes in Figma, and build scalable design systems. Every layout, button, and interaction is engineered to maximize usability and customer retention.',
+    audience: 'Startups preparing for launch or existing platforms needing a professional, modern redesign.',
+    timeline: '1 to 3 weeks',
+    stack: ['Figma', 'Interactive Prototypes', 'Design Systems', 'User Testing', 'WCAG 2.2 AA'],
+    deliverables: [
+      'Clickable mobile & desktop prototypes you can test on your phone',
+      'Complete component design system with reusable UI tokens',
+      'User flow mapping and conversion funnel optimization',
+      'Developer handoff with precise spacing, typography, and states'
+    ],
+    href: '/services/ui-ux-design',
+    whatsappMessage: 'Hi BITnWit! I want to discuss UI/UX product design and design systems.'
+  },
+  {
     id: 'backend',
-    name: 'Custom APIs & Systems',
-    shortTag: 'Scalable Backends',
+    icon: LuServer,
+    name: 'Custom APIs',
+    shortTag: 'APIs & Data',
     headline: 'Reliable backend software tailored to your exact business rules.',
     summary:
       'When off-the-shelf software cannot fit your operations, we build custom databases, internal dashboards, and automated integrations between your CRM, billing, and inventory systems.',
@@ -113,36 +138,43 @@ export default function StudioCapabilityConsole() {
   const activeCap = capabilities.find((c) => c.id === activeId) || capabilities[0];
 
   return (
-    <div className="w-full rounded-3xl border border-navy/15 bg-white dark:bg-[#070b19] p-4 sm:p-6 lg:p-8 shadow-sm">
-      {/* Top Discipline Switcher Tabs */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 p-1.5 rounded-2xl bg-cream/60 dark:bg-navy/20 border border-navy/10 dark:border-cream/10">
+    <div className="w-full rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-4 sm:p-6 lg:p-8 shadow-sm transition-colors duration-200">
+      {/* Top Discipline Switcher Tabs (5 Pillars) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 p-1.5 rounded-2xl bg-[#FCEBE5]/50 dark:bg-white/[0.03] border border-navy/10 dark:border-white/10">
         {capabilities.map((cap) => {
           const isActive = cap.id === activeId;
+          const Icon = cap.icon;
           return (
             <button
               key={cap.id}
               type="button"
               onClick={() => setActiveId(cap.id)}
-              className={`relative flex flex-col items-start p-3 sm:p-4 rounded-xl text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-navy ${
+              className={`relative flex flex-col items-start p-3 sm:p-3.5 rounded-xl text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-cream ${
                 isActive
                   ? 'bg-navy text-white shadow-md'
-                  : 'text-navy dark:text-cream hover:bg-white/60 dark:hover:bg-navy/40'
+                  : 'text-navy dark:text-cream hover:bg-white/80 dark:hover:bg-white/10'
               }`}
             >
-              <span
-                className={`text-[10px] font-semibold uppercase tracking-wider ${
-                  isActive ? 'text-cream/80' : 'text-slate-500 dark:text-cream/60'
-                }`}
-              >
-                {cap.shortTag}
-              </span>
-              <span className="mt-1 text-sm sm:text-base font-bold leading-tight">
+              <div className="flex items-center gap-1.5 w-full">
+                <Icon
+                  size={14}
+                  className={isActive ? 'text-cream' : 'text-slate-500 dark:text-cream/70'}
+                />
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-wider truncate ${
+                    isActive ? 'text-cream/90' : 'text-slate-500 dark:text-cream/60'
+                  }`}
+                >
+                  {cap.shortTag}
+                </span>
+              </div>
+              <span className="mt-1 text-xs sm:text-sm font-bold leading-tight">
                 {cap.name}
               </span>
               {isActive && (
                 <motion.div
                   layoutId="active-indicator"
-                  className="absolute bottom-1.5 left-4 right-4 h-0.5 bg-red rounded-full"
+                  className="absolute bottom-1.5 left-3 right-3 h-0.5 bg-red rounded-full"
                 />
               )}
             </button>
@@ -157,37 +189,37 @@ export default function StudioCapabilityConsole() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center"
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+          className="mt-6 lg:mt-8 grid gap-6 lg:grid-cols-12 lg:items-center"
         >
           {/* Left Column: Plain-English Description & Scope */}
-          <div className="lg:col-span-7 space-y-5">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-navy dark:text-white leading-tight">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy dark:text-white leading-tight">
               {activeCap.headline}
             </h3>
 
-            <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-cream/80">
+            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80">
               {activeCap.summary}
             </p>
 
             {/* Audience Context */}
-            <div className="rounded-xl border border-navy/10 dark:border-cream/10 bg-cream/30 dark:bg-navy/10 p-4">
-              <span className="text-xs font-bold text-navy dark:text-cream">Best for:</span>
-              <p className="mt-1 text-sm text-slate-700 dark:text-cream/90 font-medium">
+            <div className="rounded-xl border border-navy/10 dark:border-white/10 bg-[#FCEBE5]/40 dark:bg-white/[0.03] p-3.5 sm:p-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-navy dark:text-cream">Best for:</span>
+              <p className="mt-1 text-xs sm:text-sm text-slate-700 dark:text-cream/90 font-medium leading-relaxed">
                 {activeCap.audience}
               </p>
             </div>
 
             {/* Tech Stack Pills */}
-            <div className="pt-2">
+            <div className="pt-1">
               <span className="text-xs font-semibold text-slate-500 dark:text-cream/60">
                 Core technologies:
               </span>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap gap-1.5 sm:gap-2">
                 {activeCap.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 rounded-md text-xs font-medium border border-navy/15 dark:border-cream/15 bg-white dark:bg-[#0a0e21] text-navy dark:text-cream"
+                    className="px-2.5 py-1 rounded-lg text-xs font-medium border border-navy/10 dark:border-white/10 bg-white dark:bg-[#070b19] text-navy dark:text-cream shadow-2xs"
                   >
                     {tech}
                   </span>
@@ -197,19 +229,19 @@ export default function StudioCapabilityConsole() {
           </div>
 
           {/* Right Column: Verified Deliverables & Action Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-navy/15 dark:border-cream/15 bg-cream/40 dark:bg-navy/30 p-6 sm:p-7 space-y-6">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/40 dark:bg-white/[0.03] p-5 sm:p-6 space-y-5 shadow-xs">
             <div>
-              <div className="flex items-center justify-between border-b border-navy/10 dark:border-cream/10 pb-3">
-                <span className="text-xs font-bold text-navy dark:text-cream">
+              <div className="flex items-center justify-between border-b border-navy/10 dark:border-white/10 pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-navy dark:text-cream">
                   What you receive
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/70">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/80">
                   <LuClock size={13} className="text-red" />
                   {activeCap.timeline}
                 </span>
               </div>
 
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-4 space-y-2.5">
                 {activeCap.deliverables.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-cream">
                     <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-navy text-white text-[10px]">
@@ -222,12 +254,12 @@ export default function StudioCapabilityConsole() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-2">
               <a
                 href={`https://wa.me/918949728810?text=${encodeURIComponent(activeCap.whatsappMessage)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#E5001C] hover:bg-[#c70018] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c70018] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
               >
                 <AiOutlineWhatsApp size={16} />
                 <span>Discuss on WhatsApp</span>
@@ -235,7 +267,7 @@ export default function StudioCapabilityConsole() {
 
               <Link
                 href={activeCap.href}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-navy/20 dark:border-cream/20 bg-white dark:bg-[#010313] hover:bg-navy/5 text-navy dark:text-cream px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-[#070b19] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
               >
                 <span>Full details</span>
                 <LuArrowRight size={13} />
