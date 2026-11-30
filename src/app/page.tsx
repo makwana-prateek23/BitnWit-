@@ -68,11 +68,11 @@ export default function HomePage() {
             </div>
 
             {/* Verifiable Direct Commitments */}
-            <div className="pt-5 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-cream/80 max-w-[62%] sm:max-w-none">
+            <div className="pt-5 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-cream/80 max-w-[160px] sm:max-w-none">
               {[
-                'Direct senior engineer access',
+                'Direct senior access',
                 'Weekly staging builds',
-                '100% client code ownership'
+                '100% code ownership'
               ].map((line) => (
                 <span key={line} className="inline-flex items-center gap-2">
                   <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red/10 text-red dark:bg-red/20">
@@ -249,17 +249,20 @@ export default function HomePage() {
         <section className="space-y-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
+                <span className="font-mono text-red font-bold">PORTFOLIO</span>
+              </div>
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
-                Our work
+                Featured work &amp; case studies
               </h2>
               <p className="text-base text-slate-700 dark:text-cream/80">
-                Real software engineered for performance, utility, and business results.
+                Real software engineered for performance, utility, and measurable business results.
               </p>
             </div>
 
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:underline dark:text-cream"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:text-red transition-colors dark:text-cream"
             >
               <span>View all projects</span>
               <AiOutlineArrowRight size={13} />
@@ -267,9 +270,9 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {/* Real Project: ResumeIQ (Live in Production) */}
-            <div className="rounded-2xl border border-navy/15 dark:border-cream/15 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm">
-              <div className="space-y-3">
+            {/* Real Project 1: ResumeIQ (Live in Production) */}
+            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-colors duration-200">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -277,84 +280,123 @@ export default function HomePage() {
                   </span>
                   <span className="text-xs font-mono text-slate-500">2026</span>
                 </div>
-                <h3 className="text-xl font-bold text-navy dark:text-white">
+
+                <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
                   ResumeIQ Workspace
                 </h3>
+
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/80 leading-relaxed">
                   An intelligent web application that extracts resume text, analyzes job descriptions, and provides live ATS scoring and export.
                 </p>
+
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {['Next.js 14', 'PDF Parser', 'AI Match Engine', 'Vercel'].map((tag) => (
-                    <span key={tag} className="px-2 py-0.5 rounded text-[11px] font-medium bg-cream/60 dark:bg-navy/30 text-navy dark:text-cream">
+                    <span key={tag} className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FCEBE5]/60 dark:bg-white/[0.04] text-navy dark:text-cream border border-navy/10 dark:border-white/10">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="border-t border-navy/10 dark:border-cream/10 pt-4 flex items-center justify-between">
+              <div className="border-t border-navy/10 dark:border-white/10 pt-4 flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-500 dark:text-cream/60">Product Engineering</span>
-                <a
-                  href="https://resume-iq-nine-ruby.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/work/resume-iq"
+                    className="text-xs font-semibold text-navy dark:text-cream hover:underline"
+                  >
+                    Case study
+                  </Link>
+                  <a
+                    href="https://resume-iq-nine-ruby.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Live App</span>
+                    <AiOutlineArrowRight size={12} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Real Project 2: High-Speed Web Platform */}
+            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-colors duration-200">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy dark:text-cream">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red" />
+                    Marketing &amp; Conversion
+                  </span>
+                  <span className="text-xs font-mono text-slate-500">2026</span>
+                </div>
+
+                <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
+                  High-Speed Service Platform
+                </h3>
+
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/80 leading-relaxed">
+                  A modern marketing website engineered to turn complex services into a simple, confident customer journey with sub-second page loads.
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {['Next.js', 'Tailwind CSS', 'Technical SEO', 'Analytics'].map((tag) => (
+                    <span key={tag} className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FCEBE5]/60 dark:bg-white/[0.04] text-navy dark:text-cream border border-navy/10 dark:border-white/10">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-navy/10 dark:border-white/10 pt-4 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-500 dark:text-cream/60">Web Development</span>
+                <Link
+                  href="/work/service-website"
                   className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
                 >
-                  <span>Open Live App</span>
+                  <span>Read Case Study</span>
                   <AiOutlineArrowRight size={12} />
-                </a>
+                </Link>
               </div>
             </div>
 
-            {/* Transparent Placeholder Card 1 */}
-            <div className="rounded-2xl border-dashed border-2 border-navy/20 dark:border-cream/20 bg-cream/20 dark:bg-navy/10 p-6 sm:p-7 flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
+            {/* Real Project 3: Mobile MVP Prototype */}
+            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-colors duration-200">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                    <span className="w-1.5 h-1.5 rounded-full bg-navy/40" />
-                    Client Case Study
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy dark:text-cream">
+                    <span className="w-1.5 h-1.5 rounded-full bg-navy dark:bg-cream" />
+                    Mobile Application
                   </span>
-                  <span className="text-xs font-mono text-slate-400">In Review</span>
+                  <span className="text-xs font-mono text-slate-500">2026</span>
                 </div>
-                <h3 className="text-xl font-bold text-navy dark:text-white">
-                  High-Speed Web Platform
+
+                <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
+                  Cross-Platform App Concept
                 </h3>
+
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/80 leading-relaxed">
-                  Fast Next.js website built for an established service company. Full metrics, analytics, and client feedback will be published here upon clearance.
+                  A mobile-first prototype designed to test and validate a product idea with real users on iOS and Android before full backend investment.
                 </p>
-              </div>
 
-              <div className="border-t border-navy/10 dark:border-cream/10 pt-4">
-                <span className="text-[11px] font-mono text-slate-500">
-                  {/* TODO: Add real client name, metrics, and quotes once approved */}
-                  TODO: Client clearance pending publication
-                </span>
-              </div>
-            </div>
-
-            {/* Transparent Placeholder Card 2 */}
-            <div className="rounded-2xl border-dashed border-2 border-navy/20 dark:border-cream/20 bg-cream/20 dark:bg-navy/10 p-6 sm:p-7 flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                    <span className="w-1.5 h-1.5 rounded-full bg-navy/40" />
-                    Mobile App Sprint
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">In Review</span>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {['Flutter', 'Prototyping', 'User Flows', 'iOS & Android'].map((tag) => (
+                    <span key={tag} className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FCEBE5]/60 dark:bg-white/[0.04] text-navy dark:text-cream border border-navy/10 dark:border-white/10">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-                <h3 className="text-xl font-bold text-navy dark:text-white">
-                  Cross-Platform Mobile App
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/80 leading-relaxed">
-                  iOS and Android application with offline caching and real-time push notifications. Case study details will be published here upon release.
-                </p>
               </div>
 
-              <div className="border-t border-navy/10 dark:border-cream/10 pt-4">
-                <span className="text-[11px] font-mono text-slate-500">
-                  {/* TODO: Add real app store screenshots and client quotes once approved */}
-                  TODO: Client clearance pending publication
-                </span>
+              <div className="border-t border-navy/10 dark:border-white/10 pt-4 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-500 dark:text-cream/60">Product Design</span>
+                <Link
+                  href="/work/app-concept"
+                  className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Read Case Study</span>
+                  <AiOutlineArrowRight size={12} />
+                </Link>
               </div>
             </div>
           </div>
@@ -364,7 +406,8 @@ export default function HomePage() {
         <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-navy dark:bg-[#070b19] text-white p-8 sm:p-12 lg:p-16 space-y-10 shadow-sm relative overflow-hidden">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-cream">
-              <span className="font-mono text-red font-bold">CORE COMMITMENTS</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-cream font-bold tracking-wider">CORE COMMITMENTS</span>
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
               Why business founders choose BITnWIT
@@ -416,38 +459,43 @@ export default function HomePage() {
         {/* ============================================================= 6. FREQUENTLY ASKED QUESTIONS */}
         <section className="space-y-8 max-w-4xl mx-auto">
           <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="font-mono text-red font-bold">TRANSPARENCY</span>
+            </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
               Questions you might have
             </h2>
             <p className="text-base text-slate-700 dark:text-cream/80">
-              Clear, straightforward answers without agency fluff.
+              Clear, straightforward answers about sprints, pricing, code ownership, and timelines.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-navy/15 dark:border-cream/15 bg-white dark:bg-[#070b19] p-6 sm:p-8 shadow-sm">
+          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 shadow-sm transition-colors duration-200">
             <ServicesFaqAccordion />
           </div>
         </section>
 
-        {/* ============================================================= 7. FINAL CONTACT SECTION */}
-        <section className="rounded-3xl border border-navy/15 dark:border-cream/15 bg-cream/50 dark:bg-navy/20 p-8 sm:p-12 lg:p-16 text-center space-y-6">
-          <div className="max-w-2xl mx-auto space-y-4">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white dark:bg-[#010313] border border-navy/10 shadow-sm">
+        {/* ============================================================= 7. FINAL CONTACT DECK */}
+        <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/50 dark:bg-white/[0.03] p-8 sm:p-12 lg:p-16 text-center space-y-6 shadow-sm transition-colors duration-200">
+          <div className="max-w-2xl mx-auto space-y-5">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white dark:bg-[#070b19] border border-navy/10 dark:border-white/10 shadow-xs">
               <Image
                 src="/icon.png"
                 alt="White Rabbit mascot"
-                width={48}
-                height={48}
+                width={40}
+                height={40}
+                priority
+                unoptimized
                 className="h-10 w-10 object-contain"
               />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy dark:text-white">
-              Ready to talk about your project?
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy dark:text-white leading-tight">
+              Ready to engineer your next release?
             </h2>
 
             <p className="text-base sm:text-lg text-slate-700 dark:text-cream/80 leading-relaxed">
-              Send us a message on WhatsApp or email us your requirements. We review every message personally and respond within 24 hours.
+              Send your project brief directly to WhatsApp or use our inquiry form. You collaborate directly with senior engineers, receiving an actionable written plan within 24 hours.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
@@ -455,7 +503,7 @@ export default function HomePage() {
                 href="https://wa.me/918949728810?text=Hi%20BITnWit!%20I%20would%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5001C] hover:bg-[#c70018] text-white px-7 py-3.5 text-base font-semibold transition-colors shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-red hover:bg-[#c70018] text-white px-7 py-3.5 text-base font-semibold transition-colors duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2"
               >
                 <AiOutlineWhatsApp size={20} />
                 <span>Chat on WhatsApp (+91 89497 28810)</span>
@@ -463,22 +511,22 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-cream/20 bg-white dark:bg-[#010313] hover:bg-navy/5 text-navy dark:text-cream px-7 py-3.5 text-base font-semibold transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-[#070b19] hover:bg-navy/5 dark:hover:bg-white/10 text-navy dark:text-cream px-7 py-3.5 text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
               >
                 <AiOutlineMail size={18} />
                 <span>Send Project Form</span>
               </Link>
             </div>
 
-            <div className="pt-6 border-t border-navy/10 dark:border-cream/10 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-600 dark:text-cream/70">
+            <div className="pt-6 border-t border-navy/10 dark:border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-700 dark:text-cream/80">
               <span className="inline-flex items-center gap-1.5">
-                <LuCheck className="text-emerald-600" /> Direct Senior Engineer Response
+                <LuCheck className="text-emerald-600 dark:text-emerald-400" /> Direct Senior Engineer Response
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <LuCheck className="text-emerald-600" /> 24-Hour Reply Time
+                <LuCheck className="text-emerald-600 dark:text-emerald-400" /> 24-Hour Reply Time
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <LuCheck className="text-emerald-600" /> Free Architectural Scope
+                <LuCheck className="text-emerald-600 dark:text-emerald-400" /> Free Architectural Scope
               </span>
             </div>
           </div>
