@@ -14,6 +14,8 @@ import Reveal from '../components/Reveal';
 import TalkToRabbitButton from '../components/TalkToRabbitButton';
 import StudioCapabilityConsole from '../components/StudioCapabilityConsole';
 import ServicesFaqAccordion from '../components/ServicesFaqAccordion';
+import WordReveal from '../components/WordReveal';
+import ServicesMarquee from '../components/ServicesMarquee';
 import { projects } from '../data/content';
 
 export default function HomePage() {
@@ -43,9 +45,12 @@ export default function HomePage() {
               <span className="text-slate-600 dark:text-cream/70">PAN-INDIA &amp; GLOBAL REMOTE</span>
             </div>
 
-            {/* Confident Headline with Brand Accent */}
+            {/* Confident Headline with Word-by-Word Motion Reveal */}
             <h1 className="font-display hero-heading text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl 2xl:text-[4.25rem] leading-[1.08] text-navy dark:text-white">
-              Websites, mobile apps, and <span className="text-red dark:text-[#FF001E]">digital systems</span> built for your business.
+              <WordReveal
+                text="Websites, mobile apps, and digital systems built for your business."
+                accentWord="digital"
+              />
             </h1>
 
             {/* Plain-English, Non-Technical Subhead */}
@@ -154,6 +159,9 @@ export default function HomePage() {
             </div>
           </Reveal>
         </section>
+
+        {/* Live Infinite Services Marquee Strip */}
+        <ServicesMarquee />
 
         {/* ============================================================= 2. WHAT WE DO (CAPABILITY CONSOLE) */}
         <section className="space-y-6">

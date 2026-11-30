@@ -4,11 +4,11 @@
   /* ================================================================= */
   /* BITnWIT Master Palette (Strict 5 Colors)                          */
   /* ================================================================= */
-  --color-ink: #010313;
-  --color-cream: #FCEBE5;
-  --color-navy: #1E3C65;
-  --color-red: #E5001C;
-  --color-red-accent: #FF001E;
+  --color-ink: #0B0B0C;
+  --color-cream: #F4EEE1;
+  --color-navy: #14213D;
+  --color-red: #D7263D;
+  --color-red-accent: #E5001C;
   --color-white: #FFFFFF;
 
   /* ================================================================= */
@@ -226,6 +226,11 @@ h1.hero-heading {
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
+}
+
+.font-serif,
+.font-editorial {
+  font-family: var(--font-serif), 'Fraunces', Georgia, serif;
 }
 
 /* Page headings: Plus Jakarta Sans, weight 700 */
