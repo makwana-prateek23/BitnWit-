@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
@@ -10,8 +10,7 @@ import {
   AiOutlineReload,
   AiOutlineSend,
   AiOutlineWhatsApp,
-  AiOutlinePhone,
-  AiOutlineMail
+  AiOutlinePhone
 } from 'react-icons/ai';
 
 interface Message {
@@ -168,16 +167,28 @@ export default function WhiteRabbitChat() {
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const triggerButtonRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const scrollToBottom = () => {
+  const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  }, []);
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
       scrollToBottom();
     }
-  }, [messages, isOpen, isMinimized]);
+  }, [messages, isOpen, isMinimized, scrollToBottom]);
+
+  // Focus management when opening chat
+  useEffect(() => {
+    if (isOpen && !isMinimized) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 200);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, isMinimized]);
 
   // Listen for global custom event to open the chat from any "Talk to White Rabbit" button
   useEffect(() => {
@@ -189,6 +200,21 @@ export default function WhiteRabbitChat() {
     window.addEventListener('open-white-rabbit-chat', handleOpen);
     return () => window.removeEventListener('open-white-rabbit-chat', handleOpen);
   }, []);
+
+  // Keyboard navigation: Escape key closes the chat
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+        triggerButtonRef.current?.focus();
+      }
+    };
+
+    if (isOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   const handleSend = (textToSend?: string) => {
     const text = (textToSend || input).trim();
@@ -243,30 +269,37 @@ export default function WhiteRabbitChat() {
       {/* ------------------------------------------------------------- FLOATING TRIGGER */}
       {!isOpen && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
           className="fixed bottom-6 right-6 z-50 flex items-center"
         >
           <button
+            ref={triggerButtonRef}
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Open White Rabbit AI Assistant"
-            className="group relative flex items-center gap-3 rounded-full border border-navy/30 bg-navy py-2.5 pl-3 pr-5 text-white shadow-2xl shadow-black/30 transition-all duration-300 hover:scale-105 hover:bg-[#152a47] focus:outline-none focus:ring-4 focus:ring-navy/30"
+            className="group relative flex items-center gap-3 rounded-full border border-navy/20 dark:border-white/15 bg-navy text-white px-3.5 py-2.5 shadow-xl transition-all duration-200 hover:bg-[#152a47] hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink"
           >
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/60 bg-white shadow-md">
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/10 backdrop-blur-xs">
               <Image
                 src="/icon.png"
                 alt="White Rabbit mascot"
-                width={36}
-                height={36}
-                className="h-8 w-8 object-contain"
+                width={32}
+                height={32}
+                priority
+                unoptimized
+                className="h-7 w-7 object-contain"
               />
-              <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+              <span
+                className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-navy bg-emerald-500"
+                aria-hidden="true"
+              />
             </span>
-            <div className="text-left">
-              <p className="text-xs font-bold leading-tight tracking-wide text-white">White Rabbit AI</p>
-              <p className="text-[10px] font-medium text-cream/80">Online • Ask anything</p>
+            <div className="text-left pr-1.5">
+              <p className="text-xs font-semibold leading-tight text-white tracking-tight">White Rabbit AI</p>
+              <p className="text-[10px] font-medium text-cream/70">Online • Studio Guide</p>
             </div>
           </button>
         </motion.div>
@@ -276,40 +309,55 @@ export default function WhiteRabbitChat() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className={`fixed z-50 overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-2xl shadow-ink/20 transition-all duration-300 ${
+            role="dialog"
+            aria-label="White Rabbit AI Assistant"
+            aria-modal="true"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className={`fixed z-50 overflow-hidden rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#060a17] shadow-2xl transition-all duration-200 ${
               isMinimized
                 ? 'bottom-6 right-6 h-16 w-80'
-                : 'bottom-4 right-4 h-[590px] max-h-[92vh] w-[92vw] sm:bottom-6 sm:right-6 sm:h-[620px] sm:w-[410px]'
+                : 'bottom-4 right-4 h-[590px] max-h-[90vh] w-[calc(100vw-2rem)] sm:bottom-6 sm:right-6 sm:h-[620px] sm:w-[410px]'
             }`}
           >
             {/* Header */}
-            <div className="flex h-16 items-center justify-between border-b border-white/10 bg-navy px-4 text-white">
+            <div className="flex h-16 items-center justify-between border-b border-navy/20 dark:border-white/10 bg-navy px-4 text-white">
               <div
-                className="flex cursor-pointer items-center gap-3"
+                role="button"
+                tabIndex={0}
+                className="flex cursor-pointer items-center gap-3 focus:outline-none"
                 onClick={() => isMinimized && setIsMinimized(false)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    if (isMinimized) setIsMinimized(false);
+                  }
+                }}
               >
-                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-white shadow-inner">
+                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/10">
                   <Image
                     src="/icon.png"
                     alt="White Rabbit mascot"
-                    width={36}
-                    height={36}
-                    className="h-8 w-8 object-contain"
+                    width={32}
+                    height={32}
+                    priority
+                    unoptimized
+                    className="h-7 w-7 object-contain"
                   />
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border border-white bg-emerald-400" />
+                  <span
+                    className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-navy bg-emerald-400"
+                    aria-hidden="true"
+                  />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-1.5">
+                  <h3 className="text-sm font-semibold tracking-tight text-white flex items-center gap-2">
                     White Rabbit AI
-                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-cream uppercase tracking-wider">
+                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-medium text-cream tracking-wide">
                       Guide
                     </span>
                   </h3>
-                  <p className="text-[11px] text-cream/80">BITnWIT Interactive Assistant</p>
+                  <p className="text-[11px] text-cream/70">BITnWIT Technical Assistant</p>
                 </div>
               </div>
 
@@ -319,7 +367,7 @@ export default function WhiteRabbitChat() {
                   onClick={resetChat}
                   title="Reset conversation"
                   aria-label="Reset conversation"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-cream/80 transition hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-cream/70 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
                 >
                   <AiOutlineReload size={14} />
                 </button>
@@ -328,16 +376,19 @@ export default function WhiteRabbitChat() {
                   onClick={() => setIsMinimized((v) => !v)}
                   title={isMinimized ? 'Expand' : 'Minimize'}
                   aria-label={isMinimized ? 'Expand chat' : 'Minimize chat'}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-cream/80 transition hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-cream/70 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
                 >
                   <AiOutlineMinus size={14} />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    setIsOpen(false);
+                    triggerButtonRef.current?.focus();
+                  }}
                   title="Close chat"
                   aria-label="Close chat"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-cream/80 transition hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-cream/70 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
                 >
                   <AiOutlineClose size={16} />
                 </button>
@@ -346,31 +397,34 @@ export default function WhiteRabbitChat() {
 
             {/* Body */}
             {!isMinimized && (
-              <div className="flex h-[calc(100%-4rem)] flex-col bg-slate-50/50">
+              <div className="flex h-[calc(100%-4rem)] flex-col bg-slate-50/60 dark:bg-[#030611]">
                 {/* Messages stream */}
-                <div className="flex-1 space-y-4 overflow-y-auto p-4 text-sm scroll-smooth">
+                <div
+                  className="flex-1 space-y-4 overflow-y-auto p-4 text-sm scroll-smooth"
+                  aria-live="polite"
+                >
                   {messages.map((msg) => (
                     <div
                       key={msg.id}
                       className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                     >
                       <div
-                        className={`max-w-[85%] rounded-2xl p-3.5 shadow-sm leading-relaxed ${
+                        className={`max-w-[85%] rounded-2xl p-3.5 text-[13.5px] leading-relaxed shadow-xs ${
                           msg.sender === 'user'
                             ? 'rounded-tr-xs bg-navy text-white'
-                            : 'rounded-tl-xs border border-slate-200/80 bg-white text-ink'
+                            : 'rounded-tl-xs border border-navy/10 dark:border-white/10 bg-[#FCEBE5]/50 dark:bg-white/[0.04] text-ink dark:text-cream'
                         }`}
                       >
-                        <p className="whitespace-pre-line text-[13.5px]">{msg.text}</p>
+                        <p className="whitespace-pre-line">{msg.text}</p>
 
                         {/* Action link if available */}
                         {msg.action && (
-                          <div className="mt-3 pt-2.5 border-t border-slate-100">
+                          <div className="mt-3 pt-2.5 border-t border-navy/10 dark:border-white/10">
                             <a
                               href={msg.action.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#20ba59]"
+                              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                               <AiOutlineWhatsApp size={16} />
                               {msg.action.label}
@@ -379,17 +433,17 @@ export default function WhiteRabbitChat() {
                         )}
                       </div>
 
-                      <span className="mt-1 px-1 text-[10px] text-slate-400">{msg.timestamp}</span>
+                      <span className="mt-1 px-1 text-[10px] text-slate-400 dark:text-slate-500">{msg.timestamp}</span>
 
                       {/* Suggestion Chips */}
                       {msg.suggestions && msg.suggestions.length > 0 && (
-                        <div className="mt-2.5 flex flex-wrap gap-1.5 max-w-[90%]">
+                        <div className="mt-2 flex flex-wrap gap-1.5 max-w-[90%]">
                           {msg.suggestions.map((suggestion) => (
                             <button
                               key={suggestion}
                               type="button"
                               onClick={() => handleSend(suggestion)}
-                              className="rounded-full border border-navy/20 bg-white px-3 py-1 text-xs font-semibold text-navy shadow-xs transition hover:border-navy hover:bg-cream/40 active:scale-95 text-left"
+                              className="rounded-full border border-navy/20 dark:border-white/15 bg-white dark:bg-white/5 px-3 py-1 text-xs font-medium text-navy dark:text-cream shadow-2xs transition-colors duration-150 hover:border-navy dark:hover:border-cream hover:bg-cream/40 dark:hover:bg-white/10 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-navy"
                             >
                               {suggestion}
                             </button>
@@ -401,11 +455,11 @@ export default function WhiteRabbitChat() {
 
                   {/* Typing Indicator */}
                   {isTyping && (
-                    <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-xs border border-slate-200 bg-white px-4 py-3 shadow-sm w-fit">
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-navy [animation-delay:-0.3s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-navy [animation-delay:-0.15s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-navy" />
-                      <span className="ml-1 text-xs text-slate-400">White Rabbit is typing…</span>
+                    <div className="flex items-center gap-2 rounded-2xl rounded-tl-xs border border-navy/10 dark:border-white/10 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-4 py-3 shadow-xs w-fit">
+                      <span className="h-1.5 w-1.5 rounded-full bg-navy dark:bg-cream animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-navy dark:bg-cream animate-pulse [animation-delay:200ms]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-navy dark:bg-cream animate-pulse [animation-delay:400ms]" />
+                      <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">White Rabbit is replying…</span>
                     </div>
                   )}
 
@@ -413,20 +467,20 @@ export default function WhiteRabbitChat() {
                 </div>
 
                 {/* Quick Handoff Banner */}
-                <div className="flex items-center justify-between border-t border-slate-200/80 bg-white px-3.5 py-2 text-xs text-slate-500">
-                  <span className="font-medium text-slate-600">Need immediate help?</span>
+                <div className="flex items-center justify-between border-t border-navy/10 dark:border-white/10 bg-white dark:bg-[#060a17] px-3.5 py-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-medium text-slate-600 dark:text-slate-300">Need immediate help?</span>
                   <div className="flex items-center gap-3">
                     <a
                       href="https://wa.me/918949728810"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1 font-semibold text-emerald-600 hover:text-emerald-700"
+                      className="flex items-center gap-1 font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
                     >
                       <AiOutlineWhatsApp size={13} /> WhatsApp
                     </a>
                     <a
                       href="tel:+918949728810"
-                      className="flex items-center gap-1 font-semibold text-navy hover:underline"
+                      className="flex items-center gap-1 font-semibold text-navy dark:text-cream hover:underline"
                     >
                       <AiOutlinePhone size={13} /> Call
                     </a>
@@ -439,21 +493,22 @@ export default function WhiteRabbitChat() {
                     e.preventDefault();
                     handleSend();
                   }}
-                  className="border-t border-slate-200 bg-white p-2.5 sm:p-3"
+                  className="border-t border-navy/10 dark:border-white/10 bg-white dark:bg-[#060a17] p-2.5 sm:p-3"
                 >
                   <div className="relative flex items-center">
                     <input
+                      ref={inputRef}
                       type="text"
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       placeholder="Ask White Rabbit about services, timelines, pricing…"
-                      className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-4 pr-11 text-xs sm:text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-navy focus:bg-white focus:ring-2 focus:ring-navy/20"
+                      className="w-full rounded-xl border border-navy/15 dark:border-white/15 bg-slate-50 dark:bg-white/5 py-2.5 pl-4 pr-11 text-xs sm:text-sm text-ink dark:text-white outline-none transition-colors duration-150 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-navy dark:focus:border-cream focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-navy dark:focus:ring-cream"
                     />
                     <button
                       type="submit"
                       disabled={!input.trim()}
                       aria-label="Send message"
-                      className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-xl bg-red text-white transition hover:bg-[#c70018] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-red text-white transition-colors duration-150 hover:bg-[#c70018] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
                     >
                       <AiOutlineSend size={14} />
                     </button>
@@ -467,3 +522,4 @@ export default function WhiteRabbitChat() {
     </>
   );
 }
+
