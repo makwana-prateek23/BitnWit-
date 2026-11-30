@@ -163,59 +163,81 @@ export default function HomePage() {
           <StudioCapabilityConsole />
         </section>
 
-        {/* ============================================================= 3. HOW WE WORK (4 SIMPLE STEPS) */}
+        {/* ============================================================= 3. HOW WE WORK (SPRINT PROCESS) */}
         <section className="space-y-8">
           <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/15 bg-[#FCEBE5]/50 dark:bg-white/[0.04] px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="font-mono text-red font-bold">SPRINT METHODOLOGY</span>
+            </div>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-navy dark:text-white">
-              How we work with you
+              How we engineer and launch your product
             </h2>
             <p className="text-base sm:text-lg text-slate-700 dark:text-cream/80 leading-relaxed">
-              No technical jargon or mystery delays. Every project follows four clear, transparent steps so you are always in total control.
+              No technical jargon or mystery delays. Every sprint follows four transparent stages with weekly reviewable deliverables so you stay in total control.
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 relative">
             {[
               {
-                step: 'Step 1',
-                title: 'Talk & Understand',
-                time: 'Day 1 to 3',
-                copy: 'We discuss your business, your customers, and what you want to achieve. We give you a written plan with fixed costs and no surprises.'
+                step: '01',
+                title: 'Discovery & Scope',
+                time: 'Day 1–3',
+                deliverable: 'Fixed Sprint Proposal',
+                copy: 'We analyze your business goals, target users, and technical requirements. You receive a written scope document with fixed costs, timeline, and zero hidden fees.'
               },
               {
-                step: 'Step 2',
-                title: 'Plan & Wireframe',
-                time: 'Week 1 to 2',
-                copy: 'We design clickable screen prototypes so you can tap through the exact user flow on your phone before a single line of code is written.'
+                step: '02',
+                title: 'Prototypes & Journeys',
+                time: 'Week 1–2',
+                deliverable: 'Clickable Figma Prototype',
+                copy: 'We design the interactive user experience and mobile flows. You tap through clickable prototypes on your actual phone before any code is written.'
               },
               {
-                step: 'Step 3',
-                title: 'Build & Stage',
-                time: 'Week 2 to 4',
-                copy: 'Our senior engineers code your product in focused sprints. You receive private weekly staging links to test real progress.'
+                step: '03',
+                title: 'Sprint Development',
+                time: 'Week 2–4',
+                deliverable: 'Weekly Staging Preview',
+                copy: 'Senior engineers code your application in lean, focused sprints. You receive private staging preview links each week to test live functionality.'
               },
               {
-                step: 'Step 4',
-                title: 'Launch & Support',
+                step: '04',
+                title: 'Deployment & Handover',
                 time: 'Week 4+',
-                copy: 'We deploy to production, connect your domain and analytics, and hand over 100% of all code and credentials with a 30-day warranty.'
+                deliverable: '100% Code & IP Transfer',
+                copy: 'We deploy to production on your domains, verify speed and SEO, and transfer complete source code, repository access, and credentials with 30-day warranty.'
               }
-            ].map((s, idx) => (
+            ].map((s) => (
               <div
                 key={s.step}
-                className="rounded-2xl border border-navy/15 dark:border-cream/15 bg-white dark:bg-[#070b19] p-6 space-y-3 shadow-sm flex flex-col justify-between"
+                className="group relative rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-4 shadow-sm flex flex-col justify-between transition-colors duration-200"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-cream/60">
-                    <span className="font-mono font-bold text-navy dark:text-cream">{s.step}</span>
-                    <span className="inline-flex items-center gap-1 text-red">
-                      <LuClock size={12} />
+                  <div className="flex items-center justify-between border-b border-navy/10 dark:border-white/10 pb-3">
+                    <span className="font-mono text-sm font-extrabold text-navy dark:text-cream">
+                      STAGE {s.step}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/70">
+                      <LuClock size={12} className="text-red" />
                       {s.time}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-navy dark:text-white">{s.title}</h3>
+
+                  <h3 className="text-lg font-bold text-navy dark:text-white leading-snug">
+                    {s.title}
+                  </h3>
+
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/80 leading-relaxed">
                     {s.copy}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-navy/10 dark:border-white/10">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-cream/60">
+                    Deliverable:
+                  </span>
+                  <p className="mt-0.5 text-xs font-semibold text-red dark:text-[#FF001E]">
+                    {s.deliverable}
                   </p>
                 </div>
               </div>
@@ -338,14 +360,17 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ============================================================= 5. WHY BITnWIT (PLAIN REASONS) */}
-        <section className="rounded-3xl border border-navy/15 bg-navy text-white p-8 sm:p-12 lg:p-16 space-y-10">
+        {/* ============================================================= 5. WHY BITnWIT (CORE COMMITMENTS) */}
+        <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-navy dark:bg-[#070b19] text-white p-8 sm:p-12 lg:p-16 space-y-10 shadow-sm relative overflow-hidden">
           <div className="max-w-2xl space-y-3">
-            <h2 className="text-3xl font-extrabold sm:text-4xl text-white">
-              Why business owners choose BITnWit
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-cream">
+              <span className="font-mono text-red font-bold">CORE COMMITMENTS</span>
+            </div>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+              Why business founders choose BITnWIT
             </h2>
             <p className="text-base text-cream/80 leading-relaxed">
-              We started BITnWit to offer an honest alternative to bloated agencies and unreliable freelancers.
+              We started BITnWIT to provide an honest, high-performance alternative to bloated agency overhead and unreliable freelance churn.
             </p>
           </div>
 
@@ -353,27 +378,36 @@ export default function HomePage() {
             {[
               {
                 title: 'Direct Senior Access',
-                copy: 'You speak directly with the engineers and designers building your project. No account managers playing telephone.'
+                tag: 'Leadership',
+                copy: 'You collaborate directly with senior technical leadership (Sandeep & Prateek). Zero account managers or junior pass-through.'
               },
               {
                 title: 'Fixed Sprint Pricing',
-                copy: 'We agree on the exact scope and price before starting. You never get surprise hourly bills.'
+                tag: 'Predictability',
+                copy: 'Every sprint begins with agreed milestones, transparent deliverables, and locked pricing. You never receive surprise hourly invoices.'
               },
               {
                 title: '100% Code Ownership',
-                copy: 'You own every line of code, design file, and database schema from day one. Zero lock-in.'
+                tag: 'IP Transfer',
+                copy: 'You own every line of code, design file, and database schema from day one. Full repository transfer with zero vendor lock-in.'
               },
               {
-                title: 'Sub-Second Speed',
-                copy: 'We build with clean, modern code that loads instantly on mobile and ranks higher on Google.'
+                title: 'Production Speed',
+                tag: 'Engineering',
+                copy: 'We build with clean Next.js 14 and mobile architectures engineered for sub-second loading, high conversion, and Google Core Web Vitals.'
               }
             ].map((diff) => (
-              <div key={diff.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-2.5">
-                <div className="h-2 w-8 bg-red rounded-full" />
-                <h3 className="text-lg font-bold text-white">{diff.title}</h3>
-                <p className="text-xs sm:text-sm text-cream/70 leading-relaxed">
-                  {diff.copy}
-                </p>
+              <div key={diff.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-3 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="h-1.5 w-7 bg-red rounded-full" />
+                    <span className="font-mono text-[10px] font-bold text-cream/60 uppercase tracking-wider">{diff.tag}</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white">{diff.title}</h3>
+                  <p className="text-xs sm:text-sm text-cream/70 leading-relaxed">
+                    {diff.copy}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
