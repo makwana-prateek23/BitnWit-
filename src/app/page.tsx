@@ -60,10 +60,10 @@ export default function HomePage() {
 
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-6 py-3.5 text-sm sm:text-base font-semibold transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
               >
                 <span>See What We Do</span>
-                <AiOutlineArrowRight size={14} />
+                <AiOutlineArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
             </div>
 
@@ -210,11 +210,11 @@ export default function HomePage() {
             ].map((s) => (
               <div
                 key={s.step}
-                className="group relative rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-4 shadow-sm flex flex-col justify-between transition-colors duration-200"
+                className="group relative rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-4 shadow-sm flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-navy/10 dark:border-white/10 pb-3">
-                    <span className="font-mono text-sm font-extrabold text-navy dark:text-cream">
+                    <span className="font-mono text-sm font-extrabold tabular-nums text-navy dark:text-cream">
                       STAGE {s.step}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/70">
@@ -262,23 +262,23 @@ export default function HomePage() {
 
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:text-red transition-colors dark:text-cream"
+              className="group inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:text-red transition-colors dark:text-cream"
             >
               <span>View all projects</span>
-              <AiOutlineArrowRight size={13} />
+              <AiOutlineArrowRight size={13} className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
             {/* Real Project 1: ResumeIQ (Live in Production) */}
-            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-colors duration-200">
+            <div className="group rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     Live in Production
                   </span>
-                  <span className="text-xs font-mono text-slate-500">2026</span>
+                  <span className="text-xs font-mono tabular-nums text-slate-500">2026</span>
                 </div>
 
                 <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
@@ -314,21 +314,21 @@ export default function HomePage() {
                     className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
                   >
                     <span>Live App</span>
-                    <AiOutlineArrowRight size={12} />
+                    <AiOutlineArrowRight size={12} className="transition-transform duration-150 group-hover:translate-x-0.5" />
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Real Project 2: High-Speed Web Platform */}
-            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-colors duration-200">
+            <div className="group rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy dark:text-cream">
                     <span className="w-1.5 h-1.5 rounded-full bg-red" />
                     Marketing &amp; Conversion
                   </span>
-                  <span className="text-xs font-mono text-slate-500">2026</span>
+                  <span className="text-xs font-mono tabular-nums text-slate-500">2026</span>
                 </div>
 
                 <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
@@ -355,20 +355,20 @@ export default function HomePage() {
                   className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
                 >
                   <span>Read Case Study</span>
-                  <AiOutlineArrowRight size={12} />
+                  <AiOutlineArrowRight size={12} className="transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>
 
             {/* Real Project 3: Mobile MVP Prototype */}
-            <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-colors duration-200">
+            <div className="group rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 dark:hover:border-white/25 hover:shadow-md">
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy dark:text-cream">
                     <span className="w-1.5 h-1.5 rounded-full bg-navy dark:bg-cream" />
                     Mobile Application
                   </span>
-                  <span className="text-xs font-mono text-slate-500">2026</span>
+                  <span className="text-xs font-mono tabular-nums text-slate-500">2026</span>
                 </div>
 
                 <h3 className="text-xl font-bold text-navy dark:text-white leading-tight">
@@ -395,7 +395,7 @@ export default function HomePage() {
                   className="text-xs font-bold text-red hover:underline inline-flex items-center gap-1"
                 >
                   <span>Read Case Study</span>
-                  <AiOutlineArrowRight size={12} />
+                  <AiOutlineArrowRight size={12} className="transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>

@@ -135,21 +135,44 @@ const capabilities: Capability[] = [
 
 export default function StudioCapabilityConsole() {
   const [activeId, setActiveId] = useState<string>('web');
-  const activeCap = capabilities.find((c) => c.id === activeId) || capabilities[0];
+  const activeIndex = capabilities.findIndex((c) => c.id === activeId);
+  const activeCap = capabilities[activeIndex >= 0 ? activeIndex : 0];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = capabilities[(index + 1) % capabilities.length];
+      setActiveId(next.id);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = capabilities[(index - 1 + capabilities.length) % capabilities.length];
+      setActiveId(prev.id);
+    }
+  };
 
   return (
     <div className="w-full rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-4 sm:p-6 lg:p-8 shadow-sm transition-colors duration-200">
       {/* Top Discipline Switcher Tabs (5 Pillars) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 p-1.5 rounded-2xl bg-[#FCEBE5]/50 dark:bg-white/[0.03] border border-navy/10 dark:border-white/10">
-        {capabilities.map((cap) => {
+      <div
+        role="tablist"
+        aria-label="Engineering capabilities"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 p-1.5 rounded-2xl bg-[#FCEBE5]/50 dark:bg-white/[0.03] border border-navy/10 dark:border-white/10"
+      >
+        {capabilities.map((cap, index) => {
           const isActive = cap.id === activeId;
           const Icon = cap.icon;
           return (
             <button
               key={cap.id}
+              id={`cap-tab-${cap.id}`}
+              role="tab"
+              aria-selected={isActive}
+              aria-controls={`cap-panel-${cap.id}`}
+              tabIndex={isActive ? 0 : -1}
               type="button"
               onClick={() => setActiveId(cap.id)}
-              className={`relative flex flex-col items-start p-3 sm:p-3.5 rounded-xl text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-cream ${
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
+              className={`relative flex flex-col items-start p-3 sm:p-3.5 rounded-xl text-left transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy dark:focus-visible:ring-cream ${
                 isActive
                   ? 'bg-navy text-white shadow-md'
                   : 'text-navy dark:text-cream hover:bg-white/80 dark:hover:bg-white/10'
@@ -186,6 +209,9 @@ export default function StudioCapabilityConsole() {
       <AnimatePresence mode="wait">
         <motion.div
           key={activeCap.id}
+          id={`cap-panel-${activeCap.id}`}
+          role="tabpanel"
+          aria-labelledby={`cap-tab-${activeCap.id}`}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
@@ -267,10 +293,10 @@ export default function StudioCapabilityConsole() {
 
               <Link
                 href={activeCap.href}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-[#070b19] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-[#070b19] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
               >
                 <span>Full details</span>
-                <LuArrowRight size={13} />
+                <LuArrowRight size={13} className="transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>

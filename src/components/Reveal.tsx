@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 interface RevealProps {
@@ -12,22 +12,25 @@ interface RevealProps {
 }
 
 const offsets: Record<NonNullable<RevealProps['direction']>, { x?: number; y?: number }> = {
-  up: { y: 28 },
-  down: { y: -28 },
-  left: { x: 28 },
-  right: { x: -28 },
+  up: { y: 14 },
+  down: { y: -14 },
+  left: { x: 14 },
+  right: { x: -14 },
   none: {}
 };
 
 export default function Reveal({ children, className = '', delay = 0, direction = 'up', as = 'div' }: RevealProps) {
-  const offset = offsets[direction];
+  const prefersReducedMotion = useReducedMotion();
+  const offset = prefersReducedMotion ? {} : offsets[direction];
   const variants: Variants = {
-    hidden: { opacity: 0, ...offset },
+    hidden: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, ...offset },
     visible: {
       opacity: 1,
       x: 0,
       y: 0,
-      transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }
+      transition: prefersReducedMotion
+        ? { duration: 0 }
+        : { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }
     }
   };
 
