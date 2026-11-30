@@ -19,7 +19,19 @@ module.exports = {
         signal: '#E5001C',
         cloud: '#FCEBE5',
         line: 'rgba(30, 60, 101, 0.14)',
-        // Neumorphism Palette Tokens
+        surface: {
+          base: 'var(--surface-base)',
+          card: 'var(--surface-card)',
+          tint: 'var(--surface-card-tint)',
+          muted: 'var(--surface-muted)',
+          elevated: 'var(--surface-elevated)'
+        },
+        studioBorder: {
+          subtle: 'var(--border-subtle)',
+          strong: 'var(--border-strong)',
+          focus: 'var(--border-focus)'
+        },
+        // Neumorphism Palette Tokens (Backward Compatibility)
         neu: {
           bg: 'var(--neu-bg)',
           surface: 'var(--neu-surface)',

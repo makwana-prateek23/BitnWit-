@@ -1,5 +1,9 @@
 :root {
   color-scheme: light;
+  
+  /* ================================================================= */
+  /* BITnWIT Master Palette (Strict 5 Colors)                          */
+  /* ================================================================= */
   --color-ink: #010313;
   --color-cream: #FCEBE5;
   --color-navy: #1E3C65;
@@ -7,29 +11,51 @@
   --color-red-accent: #FF001E;
   --color-white: #FFFFFF;
 
-  /* Legacy tokens mapped strictly to palette */
-  --color-blue: #1E3C65;
-  --color-purple: #1E3C65;
-  --color-cloud: #FCEBE5;
-  --color-line: rgba(30, 60, 101, 0.14);
+  /* ================================================================= */
+  /* Stage 1 Semantic Surface & Content Tokens (Light Ground: #FCEBE5) */
+  /* ================================================================= */
+  --surface-base: #FCEBE5;          /* Warm cream page background */
+  --surface-card: #FFFFFF;          /* Elevated crisp white card */
+  --surface-card-tint: rgba(252, 235, 229, 0.45); /* Subtle inner tint */
+  --surface-muted: #F5DFD8;         /* Recessed surface */
+  --surface-elevated: #FFFFFF;      /* Popovers, dropdowns, dialogs */
+  --surface-contrast: #1E3C65;      /* High-contrast structural band */
+  
+  --text-primary: #010313;          /* High-legibility near-black body/headings */
+  --text-secondary: #1E3C65;        /* Studio navy for headers & links */
+  --text-muted: rgba(30, 60, 101, 0.72); /* Subtle secondary body text */
+  --text-inverse: #FFFFFF;          /* Text on Navy / Red */
 
-  /* Master Clean Surface Tokens (Light: Cream Background #FCEBE5) */
-  --neu-bg: #FCEBE5;
-  --neu-surface: #FCEBE5;
-  --neu-surface-sec: #F5DFD8;
-  --neu-text: #010313;
-  --neu-text-sec: #1E3C65;
-  --neu-accent-purple: #1E3C65;
-  --neu-accent-maroon: #1E3C65;
-  --neu-accent-yellow: #E5001C;
-  --neu-border: rgba(30, 60, 101, 0.12);
+  --border-subtle: rgba(30, 60, 101, 0.12); /* 1px hairline border */
+  --border-strong: rgba(30, 60, 101, 0.24); /* Hover / active border */
+  --border-focus: #1E3C65;                 /* WCAG visible focus indicator */
+
+  --shadow-sm: 0 1px 2px rgba(30, 60, 101, 0.04);
+  --shadow-md: 0 1px 3px rgba(30, 60, 101, 0.05), 0 4px 12px rgba(30, 60, 101, 0.03);
+  --shadow-lg: 0 8px 24px rgba(30, 60, 101, 0.08);
+
+  /* Legacy Backward-Compatibility Mapping */
+  --color-blue: var(--color-navy);
+  --color-purple: var(--color-navy);
+  --color-cloud: var(--color-cream);
+  --color-line: var(--border-subtle);
+
+  --neu-bg: var(--surface-base);
+  --neu-surface: var(--surface-card);
+  --neu-surface-sec: var(--surface-card-tint);
+  --neu-text: var(--text-primary);
+  --neu-text-sec: var(--text-secondary);
+  --neu-accent-purple: var(--color-navy);
+  --neu-accent-maroon: var(--color-navy);
+  --neu-accent-yellow: var(--color-red);
+  --neu-border: var(--border-subtle);
   --neu-border-subtle: rgba(30, 60, 101, 0.06);
 
-  --neu-shadow-raised: 0 1px 3px rgba(30, 60, 101, 0.05), 0 4px 12px rgba(30, 60, 101, 0.03);
-  --neu-shadow-raised-sm: 0 1px 2px rgba(30, 60, 101, 0.04);
-  --neu-shadow-raised-lg: 0 8px 24px rgba(30, 60, 101, 0.08);
-  --neu-shadow-pressed: inset 0 1px 3px rgba(30, 60, 101, 0.08);
-  --neu-shadow-recessed: inset 0 1px 2px rgba(30, 60, 101, 0.06);
+  --neu-shadow-raised: var(--shadow-md);
+  --neu-shadow-raised-sm: var(--shadow-sm);
+  --neu-shadow-raised-lg: var(--shadow-lg);
+  --neu-shadow-pressed: inset 0 1px 2px rgba(30, 60, 101, 0.06);
+  --neu-shadow-recessed: inset 0 1px 2px rgba(30, 60, 101, 0.04);
 
   /* Responsive Fluid Type Scales using CSS clamp() */
   --text-hero: clamp(2.35rem, 5.2vw + 0.8rem, 4.5rem);
@@ -38,38 +64,56 @@
   --text-h2: clamp(1.45rem, 2.2vw + 0.5rem, 2.35rem);
   --text-h3: clamp(1.2rem, 1.4vw + 0.35rem, 1.65rem);
   --text-h4: clamp(1.05rem, 0.8vw + 0.3rem, 1.25rem);
-  --text-body: clamp(0.925rem, 0.35vw + 0.825rem, 1.0625rem);
+  --text-body: clamp(0.95rem, 0.35vw + 0.85rem, 1.0625rem);
   --text-body-sm: clamp(0.8125rem, 0.2vw + 0.75rem, 0.875rem);
 }
 
 .dark {
   color-scheme: dark;
-  --color-ink: #010313;
-  --color-cream: #FCEBE5;
-  --color-navy: #1E3C65;
-  --color-red: #E5001C;
-  --color-red-accent: #FF001E;
-  --color-white: #FFFFFF;
+
+  /* ================================================================= */
+  /* Stage 1 Semantic Surface & Content Tokens (Dark Ground: #010313)  */
+  /* ================================================================= */
+  --surface-base: #010313;          /* Deep ink page background */
+  --surface-card: #070B19;          /* High-precision dark card surface */
+  --surface-card-tint: rgba(30, 60, 101, 0.25); /* Subtle navy card tint */
+  --surface-muted: #0D1326;         /* Recessed dark surface */
+  --surface-elevated: #0C122B;      /* Dialogs & elevated layers */
+  --surface-contrast: #070B19;      /* Structural contrast surface */
+
+  --text-primary: #FFFFFF;          /* High-legibility white body/headings */
+  --text-secondary: #FCEBE5;        /* Warm cream for accents & headers */
+  --text-muted: rgba(252, 235, 229, 0.72); /* Subtle secondary prose */
+  --text-inverse: #010313;          /* Inverted text */
+
+  --border-subtle: rgba(252, 235, 229, 0.12); /* 1px hairline border on dark */
+  --border-strong: rgba(252, 235, 229, 0.26); /* Hover border on dark */
+  --border-focus: #E5001C;                   /* Red focus outline on dark */
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.5);
+
+  /* Legacy Backward-Compatibility Mapping */
   --color-cloud: #010313;
-  --color-line: rgba(252, 235, 229, 0.12);
+  --color-line: var(--border-subtle);
 
-  /* Master Clean Surface Tokens (Dark: Ink Background #010313) */
-  --neu-bg: #010313;
-  --neu-surface: #0a0e21;
-  --neu-surface-sec: #121833;
-  --neu-text: #FFFFFF;
-  --neu-text-sec: #FCEBE5;
-  --neu-accent-purple: #FCEBE5;
-  --neu-accent-maroon: #1E3C65;
-  --neu-accent-yellow: #E5001C;
-  --neu-border: rgba(252, 235, 229, 0.10);
-  --neu-border-subtle: rgba(252, 235, 229, 0.05);
+  --neu-bg: var(--surface-base);
+  --neu-surface: var(--surface-card);
+  --neu-surface-sec: var(--surface-card-tint);
+  --neu-text: var(--text-primary);
+  --neu-text-sec: var(--text-secondary);
+  --neu-accent-purple: var(--color-cream);
+  --neu-accent-maroon: var(--color-navy);
+  --neu-accent-yellow: var(--color-red);
+  --neu-border: var(--border-subtle);
+  --neu-border-subtle: rgba(252, 235, 229, 0.06);
 
-  --neu-shadow-raised: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
-  --neu-shadow-raised-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --neu-shadow-raised-lg: 0 8px 28px rgba(0, 0, 0, 0.5);
-  --neu-shadow-pressed: inset 0 1px 3px rgba(0, 0, 0, 0.5);
-  --neu-shadow-recessed: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  --neu-shadow-raised: var(--shadow-md);
+  --neu-shadow-raised-sm: var(--shadow-sm);
+  --neu-shadow-raised-lg: var(--shadow-lg);
+  --neu-shadow-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  --neu-shadow-recessed: inset 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 @tailwind base;
@@ -308,28 +352,82 @@ label {
 }
 
 ::selection {
-  background: rgba(30, 60, 101, 0.2);
-  color: #010313;
+  background: var(--color-navy);
+  color: var(--color-cream);
 }
 .dark ::selection {
-  background: rgba(229, 0, 28, 0.3);
+  background: var(--color-red);
   color: #FFFFFF;
 }
 
+input,
+textarea {
+  caret-color: var(--color-red);
+}
+
+.tabular-nums,
+[data-tabular] {
+  font-variant-numeric: tabular-nums;
+}
+
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(30, 60, 101, 0.3);
+  background: rgba(30, 60, 101, 0.25);
   border-radius: 999px;
-  border: 2px solid var(--neu-bg);
+  border: 2px solid var(--surface-base);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(252, 235, 229, 0.2);
+  border-radius: 999px;
+  border: 2px solid var(--surface-base);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-navy);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-red);
+}
+
+/* ================================================================= */
+/* Master Studio & Surface Utility Classes                           */
+/* ================================================================= */
+
+.studio-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.studio-card:hover {
+  border-color: var(--border-strong);
+}
+
+.studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card-tint);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.studio-band-navy {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 /* ================================================================= */
