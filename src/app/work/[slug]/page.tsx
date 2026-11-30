@@ -3,11 +3,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findProject, projects } from '../../../data/content';
-import NeuSurface from '../../../components/ui/NeuSurface';
-import NeuCard from '../../../components/ui/NeuCard';
-import NeuBadge from '../../../components/ui/NeuBadge';
-import NeuButton from '../../../components/ui/NeuButton';
-import { LuCheck, LuArrowRight, LuExternalLink, LuLayers, LuTarget } from 'react-icons/lu';
+import { LuCheck, LuExternalLink, LuArrowLeft } from 'react-icons/lu';
+import { FiAlertCircle } from 'react-icons/fi';
+import { AiOutlineWhatsApp, AiOutlineArrowRight } from 'react-icons/ai';
+import RabbitMark from '../../../components/RabbitMark';
 
 export const dynamicParams = false;
 
@@ -35,26 +34,36 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
   const project = findProject(params.slug);
   if (!project) notFound();
 
+  const whatsappHref = `https://wa.me/918949728810?text=${encodeURIComponent(
+    `Hi BITnWIT! I was reviewing your case study on "${project.title}" and would like to build something similar.`
+  )}`;
+
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-8 lg:px-12 2xl:px-16 lg:py-12 transition-colors duration-300">
-      <article className="mx-auto w-full max-w-[1720px] space-y-12 2xl:space-y-16">
+    <main className="min-h-screen px-4 py-8 sm:px-6 lg:px-8 2xl:px-12 lg:py-12 pb-28 sm:pb-20 transition-colors duration-200">
+      <article className="mx-auto w-full max-w-7xl space-y-12 lg:space-y-16">
 
         {/* HEADER SECTION */}
-        <section className="neu-raised rounded-[2.5rem] 2xl:rounded-[3.5rem] p-8 sm:p-12 2xl:p-16 space-y-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <NeuBadge color="purple" variant="recessed">
-              {project.category} · {project.year}
-            </NeuBadge>
-            <Link href="/work" className="text-xs font-bold text-neu-purple hover:underline">
-              Back to All Case Studies
+        <section className="relative overflow-hidden rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 space-y-6 shadow-sm transition-colors duration-200">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/70 hover:text-red transition-colors"
+            >
+              <LuArrowLeft size={14} />
+              <span>Back to All Case Studies</span>
             </Link>
+
+            <span className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-[11px] uppercase tracking-wider">{project.category} · {project.year}</span>
+            </span>
           </div>
 
-          <h1 className="font-display hero-heading max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl 2xl:text-6xl text-neu-text leading-[1.1]">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl text-navy dark:text-white leading-[1.1] max-w-5xl">
             {project.title}
           </h1>
 
-          <p className="max-w-4xl text-lg 2xl:text-xl leading-relaxed text-neu-textSec">
+          <p className="max-w-4xl text-base sm:text-lg text-slate-700 dark:text-cream/80 leading-relaxed">
             {project.summary}
           </p>
 
@@ -62,7 +71,7 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
             {project.services.map((item) => (
               <span
                 key={item}
-                className="neu-recessed rounded-xl px-3.5 py-1.5 text-xs font-bold text-neu-text"
+                className="px-3 py-1 rounded-lg text-xs font-semibold bg-navy/5 dark:bg-white/5 text-navy dark:text-cream border border-navy/10 dark:border-white/10"
               >
                 {item}
               </span>
@@ -70,19 +79,23 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
           </div>
 
           {'liveUrl' in project && project.liveUrl && (
-            <div className="pt-3">
-              <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                <NeuButton variant="purple" size="md" icon={<LuExternalLink size={16} />}>
-                  View Live Application
-                </NeuButton>
+            <div className="pt-2">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-6 py-3 text-sm font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
+              >
+                <span>Launch Live Application</span>
+                <LuExternalLink size={15} />
               </a>
             </div>
           )}
         </section>
 
-        {/* VISUAL SHOWCASE IN RAISED PLATE */}
-        <NeuSurface variant="raised-lg" className="overflow-hidden rounded-[2.5rem] 2xl:rounded-[3.5rem] p-3 sm:p-5">
-          <div className="relative aspect-[21/9] sm:aspect-[16/7] w-full overflow-hidden rounded-[2rem] bg-neu-surfaceSec">
+        {/* VISUAL SHOWCASE */}
+        <div className="overflow-hidden rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-3 sm:p-4 shadow-sm">
+          <div className="relative aspect-[16/8] sm:aspect-[16/7] w-full overflow-hidden rounded-2xl bg-navy/5 dark:bg-white/5">
             <Image
               src={project.image}
               alt={project.imageAlt}
@@ -92,65 +105,96 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
               sizes="100vw"
             />
           </div>
-        </NeuSurface>
+        </div>
 
         {/* THE CHALLENGE & THE SOLUTION */}
         <section className="grid gap-8 md:grid-cols-2">
-          <NeuCard variant="raised" className="space-y-4 border-l-4 border-red-500">
-            <NeuBadge color="maroon" variant="recessed">
-              The Challenge
-            </NeuBadge>
-            <h2 className="text-2xl font-bold text-neu-text">The Operational Bottleneck</h2>
-            <p className="text-base sm:text-lg leading-relaxed text-neu-textSec">
+          {/* Challenge */}
+          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-4 shadow-sm border-l-4 border-l-red">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-red/10 text-red flex items-center justify-center">
+                <FiAlertCircle size={20} />
+              </div>
+              <div>
+                <span className="text-xs uppercase font-mono font-bold text-red tracking-wider">The Operational Bottleneck</span>
+                <h2 className="text-2xl font-bold text-navy dark:text-white">The Challenge</h2>
+              </div>
+            </div>
+            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80 pt-1">
               {project.challenge}
             </p>
-          </NeuCard>
+          </div>
 
-          <NeuCard variant="raised" className="space-y-4 border-l-4 border-emerald-500">
-            <NeuBadge color="green" variant="recessed">
-              The Solution
-            </NeuBadge>
-            <h2 className="text-2xl font-bold text-neu-text">The Architecture Deployed</h2>
-            <p className="text-base sm:text-lg leading-relaxed text-neu-textSec">
+          {/* Solution */}
+          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-4 shadow-sm border-l-4 border-l-emerald-500">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <LuCheck size={20} />
+              </div>
+              <div>
+                <span className="text-xs uppercase font-mono font-bold text-emerald-600 dark:text-emerald-400 tracking-wider">The Architecture Deployed</span>
+                <h2 className="text-2xl font-bold text-navy dark:text-white">The Solution</h2>
+              </div>
+            </div>
+            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80 pt-1">
               {project.solution}
             </p>
-          </NeuCard>
+          </div>
         </section>
 
         {/* RESULTS & OUTCOMES */}
-        <section className="neu-raised rounded-[2.5rem] 2xl:rounded-[3.5rem] p-8 sm:p-12 2xl:p-16 space-y-8">
+        <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 space-y-8 shadow-sm transition-colors duration-200">
           <div>
-            <NeuBadge color="yellow" variant="recessed">
-              Impact &amp; Metrics
-            </NeuBadge>
-            <h2 className="mt-2 text-3xl 2xl:text-4xl font-bold text-neu-text">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Impact &amp; Metrics</span>
+            </div>
+            <h2 className="mt-2 text-3xl font-extrabold text-navy dark:text-white tracking-tight">
               What Changed Post-Deployment
             </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {project.results.map((result, i) => (
-              <div key={result} className="rounded-2xl neu-recessed p-6 space-y-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+            {project.results.map((result) => (
+              <div
+                key={result}
+                className="rounded-2xl border border-navy/10 dark:border-white/10 bg-[#FCEBE5]/30 dark:bg-white/[0.03] p-6 space-y-3"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
                   <LuCheck size={16} />
                 </span>
-                <p className="text-sm sm:text-base font-semibold leading-relaxed text-neu-text">
+                <p className="text-sm sm:text-base font-semibold leading-relaxed text-navy dark:text-white">
                   {result}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 flex flex-wrap items-center gap-4">
-            <Link href="/contact">
-              <NeuButton variant="purple" size="lg">
-                Build Something Similar
-              </NeuButton>
+          <div className="pt-6 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 max-w-[280px] xs:max-w-xs sm:max-w-none">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-7 py-3.5 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
+            >
+              <span>Build Something Similar</span>
+              <AiOutlineArrowRight size={14} />
             </Link>
-            <Link href="/work">
-              <NeuButton variant="default" size="lg">
-                Browse More Work
-              </NeuButton>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-7 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+            >
+              <AiOutlineWhatsApp size={18} className="text-emerald-500" />
+              <span>Discuss on WhatsApp</span>
+            </a>
+
+            <Link
+              href="/work"
+              className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-cream/70 hover:text-red transition-colors sm:ml-auto"
+            >
+              <span>Browse All Systems</span>
+              <AiOutlineArrowRight size={13} />
             </Link>
           </div>
         </section>
