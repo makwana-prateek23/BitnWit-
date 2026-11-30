@@ -35,44 +35,47 @@ export default function ServicesHeroMockup() {
         </div>
 
         {/* Tab Controls */}
-        <div className="flex border-b border-navy/15 bg-white px-3 text-xs font-semibold">
+        <div className="flex border-b border-navy/15 bg-white dark:bg-[#070b19] px-2 sm:px-3 text-xs font-semibold overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab('architecture')}
-            className={`flex items-center gap-2 border-b-2 px-4 py-3 transition-colors ${
+            className={`flex items-center gap-1.5 sm:gap-2 border-b-2 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors shrink-0 ${
               activeTab === 'architecture'
-                ? 'border-navy text-navy'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-navy dark:border-cream text-navy dark:text-cream'
+                : 'border-transparent text-slate-600 dark:text-cream/60 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <LuCode size={14} className={activeTab === 'architecture' ? 'text-navy' : 'text-slate-400'} />
-            <span>Architecture Spec</span>
+            <LuCode size={14} className={activeTab === 'architecture' ? 'text-navy dark:text-cream' : 'text-slate-400'} />
+            <span className="hidden sm:inline">Architecture Spec</span>
+            <span className="sm:hidden">Architecture</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('metrics')}
-            className={`flex items-center gap-2 border-b-2 px-4 py-3 transition-colors ${
+            className={`flex items-center gap-1.5 sm:gap-2 border-b-2 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors shrink-0 ${
               activeTab === 'metrics'
-                ? 'border-navy text-navy'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-navy dark:border-cream text-navy dark:text-cream'
+                : 'border-transparent text-slate-600 dark:text-cream/60 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <LuActivity size={14} className={activeTab === 'metrics' ? 'text-navy' : 'text-slate-400'} />
-            <span>Performance Audit</span>
+            <LuActivity size={14} className={activeTab === 'metrics' ? 'text-navy dark:text-cream' : 'text-slate-400'} />
+            <span className="hidden sm:inline">Performance Audit</span>
+            <span className="sm:hidden">Audit</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('deliverables')}
-            className={`flex items-center gap-2 border-b-2 px-4 py-3 transition-colors ${
+            className={`flex items-center gap-1.5 sm:gap-2 border-b-2 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors shrink-0 ${
               activeTab === 'deliverables'
-                ? 'border-navy text-navy'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-navy dark:border-cream text-navy dark:text-cream'
+                : 'border-transparent text-slate-600 dark:text-cream/60 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <LuLayers size={14} className={activeTab === 'deliverables' ? 'text-navy' : 'text-slate-400'} />
-            <span>Delivery Pipeline</span>
+            <LuLayers size={14} className={activeTab === 'deliverables' ? 'text-navy dark:text-cream' : 'text-slate-400'} />
+            <span className="hidden sm:inline">Delivery Pipeline</span>
+            <span className="sm:hidden">Pipeline</span>
           </button>
         </div>
 

@@ -3,23 +3,18 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findService, services } from '../../../data/content';
-import NeuSurface from '../../../components/ui/NeuSurface';
-import NeuCard from '../../../components/ui/NeuCard';
-import NeuBadge from '../../../components/ui/NeuBadge';
-import NeuButton from '../../../components/ui/NeuButton';
 import TalkToRabbitButton from '../../../components/TalkToRabbitButton';
+import RabbitMark from '../../../components/RabbitMark';
 import {
   LuCheck,
   LuSparkles,
   LuArrowRight,
   LuLightbulb,
-  LuLayers,
   LuClock,
-  LuTarget,
   LuX
 } from 'react-icons/lu';
 import { FiAlertCircle } from 'react-icons/fi';
-import { AiOutlineWhatsApp } from 'react-icons/ai';
+import { AiOutlineWhatsApp, AiOutlineArrowRight, AiOutlineCheckCircle } from 'react-icons/ai';
 
 export const dynamicParams = false;
 
@@ -159,44 +154,44 @@ const serviceExtras: Record<string, ServiceDetailExtras> = {
         answer: 'We work with growing companies starting from ₹30,000 to ₹3,00,000+ monthly ad spend, focusing on quick validation before aggressive scaling.'
       },
       {
-        question: 'How do we track which ads actually drove closed sales?',
-        answer: 'We configure server-side conversion tracking (CAPI) and UTM attribution parameters synced directly into your CRM or Google Analytics.'
+        question: 'How do you measure marketing attribution accurately?',
+        answer: 'We implement server-side Conversion APIs (CAPI) and GA4 custom events to track sales accurately despite iOS privacy restrictions.'
       }
     ]
   },
   'ui-ux-design': {
     problems: [
-      'Cluttered, confusing user interfaces driving potential buyers away from your product.',
-      'Developers guessing visual layouts due to lack of production-ready design tokens.',
-      'Inaccessible color contrasts and inconsistent design patterns reducing brand credibility.'
+      'Confusing user flows causing prospect drop-offs before sign-up or checkout.',
+      'Cluttered, non-standard visual layouts that look dated and fail to inspire customer trust.',
+      'Handoff friction where developers build something different from the design mockup.'
     ],
     solutions: [
-      'Customer journey mapping and high-fidelity clickable prototypes in Figma.',
-      'Comprehensive Neumorphic and modern design systems with reusable components and tokens.',
-      'WCAG AA accessible typography and contrast ratios for reliable multi-device usage.'
+      'User journey mapping and low-fidelity wireframing tested with real scenarios.',
+      'Pixel-perfect Figma prototypes with complete design tokens, components, and auto-layout.',
+      'Comprehensive developer specifications ensuring 1:1 fidelity in the coded release.'
     ],
-    techStack: ['Figma', 'FigJam', 'Interactive Prototypes', 'Design Tokens', 'Tailwind Config', 'User Testing'],
+    techStack: ['Figma', 'Interactive Prototypes', 'Design Systems', 'WCAG 2.2 AA', 'User Testing'],
     turnaround: '2–4 weeks',
     faqs: [
       {
-        question: 'Do we get editable Figma source files?',
-        answer: 'Yes! You receive complete ownership of all organized Figma files, style guides, auto-layout components, and vector assets.'
+        question: 'What design files do we receive at the end of the sprint?',
+        answer: 'You receive complete edit access to organized Figma files with components, typography scales, color variables, icons, and interactive click-through prototypes.'
       },
       {
-        question: 'Can our existing development team easily implement your designs?',
-        answer: 'Absolutely. We provide design specs annotated with CSS variables, Tailwind classes, and responsive breakpoint rules for effortless handoff.'
+        question: 'Do you follow accessibility standards like WCAG AA?',
+        answer: 'Always. We verify 4.5:1 minimum contrast ratios, touch target sizes (≥44px), readable typography hierarchy, and semantic keyboard navigation.'
       },
       {
-        question: 'Do you create interactive prototypes we can show to investors or test with users?',
-        answer: 'Yes. We build realistic, clickable Figma prototypes that look and feel like a live application for stakeholder and customer validation.'
+        question: 'Can you design design systems for our in-house developers?',
+        answer: 'Yes. We build reusable, tokenized component libraries that map directly to Tailwind CSS or React components for frictionless development.'
       }
     ]
   },
   'seo-analytics': {
     problems: [
-      'Competitors outranking your site on high-intent commercial keywords.',
-      'Hidden technical crawl errors, broken canonical tags, and missing structured data.',
-      'Analytics dashboards misconfigured and showing duplicate or inaccurate traffic numbers.'
+      'Invisible Google search presence for high-intent customer search queries.',
+      'Broken technical crawl paths, missing schema markup, and slow mobile loading speeds.',
+      'No reliable conversion tracking, making it impossible to know which marketing channels drive sales.'
     ],
     solutions: [
       'Comprehensive technical SEO architecture and Schema.org rich snippet integration.',
@@ -311,52 +306,61 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
     ]
   };
 
+  const whatsappHref = `https://wa.me/918949728810?text=${encodeURIComponent(
+    `Hi BITnWIT! I am interested in discussing your ${service.title} sprint.`
+  )}`;
+
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-8 lg:px-12 2xl:px-16 lg:py-12 transition-colors duration-300">
-      <div className="mx-auto w-full max-w-[1720px] space-y-16 lg:space-y-24">
+    <main className="min-h-screen px-4 py-8 sm:px-6 lg:px-8 2xl:px-12 lg:py-12 pb-28 sm:pb-20 transition-colors duration-200">
+      <div className="mx-auto w-full max-w-7xl space-y-16 lg:space-y-24">
 
         {/* 1. HERO SECTION */}
-        <section className="neu-raised rounded-[2.5rem] 2xl:rounded-[3.5rem] p-8 sm:p-12 lg:p-16 2xl:p-20 overflow-hidden grid lg:grid-cols-2 gap-10 items-center">
+        <section className="relative overflow-hidden rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 shadow-sm transition-colors duration-200 grid lg:grid-cols-2 gap-10 items-center">
           <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-2">
-              <NeuBadge color="purple" variant="recessed">
-                {service.eyebrow}
-              </NeuBadge>
-              <NeuBadge color="yellow" variant="raised">
-                {extras.turnaround} Sprint
-              </NeuBadge>
+              <span className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+                <span className="w-1.5 h-1.5 rounded-full bg-red" />
+                <span className="font-mono text-[11px] uppercase tracking-wider">{service.eyebrow}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 dark:border-white/10 bg-navy/5 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-navy dark:text-cream">
+                <LuClock size={12} />
+                <span>{extras.turnaround} Sprint</span>
+              </span>
             </div>
 
-            <h1 className="font-display hero-heading text-4xl font-bold tracking-tight sm:text-5xl 2xl:text-6xl text-neu-text leading-[1.1]">
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-navy dark:text-white leading-[1.08]">
               {service.title}
             </h1>
 
-            <p className="text-lg 2xl:text-xl text-neu-textSec leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-700 dark:text-cream/80 leading-relaxed">
               {service.description}
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link href="/contact">
-                <NeuButton variant="purple" size="lg">
-                  Start This Sprint
-                </NeuButton>
-              </Link>
-              <a
-                href={`https://wa.me/918949728810?text=${encodeURIComponent(`Hi BITnWIT! I am interested in your ${service.title} sprint.`)}`}
-                target="_blank"
-                rel="noreferrer"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-6 py-3.5 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
               >
-                <NeuButton variant="default" size="lg" icon={<AiOutlineWhatsApp size={18} className="text-emerald-500" />}>
-                  Discuss on WhatsApp
-                </NeuButton>
+                <span>Start This Sprint</span>
+                <AiOutlineArrowRight size={14} />
+              </Link>
+
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+              >
+                <AiOutlineWhatsApp size={18} className="text-emerald-500" />
+                <span>Discuss on WhatsApp</span>
               </a>
             </div>
           </div>
 
-          {/* Hero Visual in Raised Surface */}
+          {/* Hero Visual */}
           <div className="relative">
-            <NeuSurface variant="raised-lg" className="overflow-hidden rounded-[2rem] aspect-[4/3] relative">
+            <div className="relative overflow-hidden rounded-2xl border border-navy/15 dark:border-white/10 aspect-[4/3] bg-navy/5 dark:bg-white/5 shadow-sm">
               <Image
                 src={service.image}
                 alt={service.imageAlt}
@@ -365,79 +369,91 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                 className="object-cover"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
-            </NeuSurface>
+            </div>
           </div>
         </section>
 
-        {/* 2. PROBLEMS WE SOLVE & OUR SOLUTIONS */}
+        {/* 2. PROBLEMS WE SOLVE & OUR ARCHITECTURAL SOLUTIONS */}
         <section className="grid gap-8 lg:grid-cols-2">
           {/* Problems */}
-          <NeuCard variant="raised" tilt className="space-y-5">
+          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-5 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl neu-recessed flex items-center justify-center text-red-500">
+              <div className="h-10 w-10 rounded-xl bg-red/10 text-red flex items-center justify-center">
                 <FiAlertCircle size={20} />
               </div>
               <div>
-                <span className="text-xs uppercase font-bold text-red-500 tracking-wider">The Bottlenecks</span>
-                <h2 className="text-2xl font-bold text-neu-text">Problems We Solve</h2>
+                <span className="text-xs uppercase font-mono font-bold text-red tracking-wider">The Bottlenecks</span>
+                <h2 className="text-2xl font-bold text-navy dark:text-white">Problems We Solve</h2>
               </div>
             </div>
 
-            <ul className="space-y-3.5 pt-2">
+            <ul className="space-y-3 pt-2">
               {extras.problems.map((prob, i) => (
-                <li key={i} className="flex items-start gap-3 p-4 rounded-xl neu-recessed text-sm text-neu-text leading-relaxed">
-                  <LuX size={15} className="text-red-500 shrink-0 mt-0.5" />
+                <li
+                  key={i}
+                  className="flex items-start gap-3 p-4 rounded-xl border border-red-500/15 bg-red-500/5 text-xs sm:text-sm text-slate-700 dark:text-cream/90 leading-relaxed"
+                >
+                  <LuX size={15} className="text-red shrink-0 mt-0.5" />
                   <span>{prob}</span>
                 </li>
               ))}
             </ul>
-          </NeuCard>
+          </div>
 
           {/* Solutions */}
-          <NeuCard variant="raised" tilt className="space-y-5">
+          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-5 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl neu-recessed flex items-center justify-center text-emerald-500">
+              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 <LuLightbulb size={20} />
               </div>
               <div>
-                <span className="text-xs uppercase font-bold text-emerald-500 tracking-wider">Our Architectural Approach</span>
-                <h2 className="text-2xl font-bold text-neu-text">The Solution We Build</h2>
+                <span className="text-xs uppercase font-mono font-bold text-emerald-600 dark:text-emerald-400 tracking-wider">
+                  Our Architectural Approach
+                </span>
+                <h2 className="text-2xl font-bold text-navy dark:text-white">The Solution We Build</h2>
               </div>
             </div>
 
-            <ul className="space-y-3.5 pt-2">
+            <ul className="space-y-3 pt-2">
               {extras.solutions.map((sol, i) => (
-                <li key={i} className="flex items-start gap-3 p-4 rounded-xl neu-recessed text-sm text-neu-text leading-relaxed">
-                  <LuCheck size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                <li
+                  key={i}
+                  className="flex items-start gap-3 p-4 rounded-xl border border-emerald-500/15 bg-emerald-500/5 text-xs sm:text-sm text-slate-700 dark:text-cream/90 leading-relaxed"
+                >
+                  <LuCheck size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <span>{sol}</span>
                 </li>
               ))}
             </ul>
-          </NeuCard>
+          </div>
         </section>
 
-        {/* 3. KEY DELIVERABLES & FEATURES */}
+        {/* 3. KEY DELIVERABLES & WHAT YOU RECEIVE */}
         <section className="space-y-8">
           <div>
-            <NeuBadge color="purple" variant="recessed">
-              Scope &amp; Artifacts
-            </NeuBadge>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl text-neu-text tracking-tight">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Scope &amp; Artifacts</span>
+            </div>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl text-navy dark:text-white tracking-tight">
               Sprint Deliverables &amp; What You Receive
             </h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {service.deliverables.map((item, idx) => (
-              <NeuCard key={item} variant="raised" tilt className="space-y-3">
-                <span className="font-mono text-xs font-bold text-neu-purple px-2 py-0.5 rounded neu-recessed inline-block">
+              <div
+                key={item}
+                className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-3 shadow-sm hover:border-navy dark:hover:border-cream/40 transition-colors"
+              >
+                <span className="font-mono text-xs font-bold text-red bg-red/10 dark:bg-red/20 px-2 py-0.5 rounded inline-block">
                   0{idx + 1}
                 </span>
-                <h3 className="text-base font-bold text-neu-text">{item}</h3>
-                <p className="text-xs text-neu-textSec leading-relaxed">
+                <h3 className="text-base font-bold text-navy dark:text-white">{item}</h3>
+                <p className="text-xs text-slate-700 dark:text-cream/70 leading-relaxed">
                   Fully verified and tested to production standards with documentation and complete handover.
                 </p>
-              </NeuCard>
+              </div>
             ))}
           </div>
         </section>
@@ -445,47 +461,54 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         {/* 4. TECHNOLOGY STACK */}
         <section className="space-y-6">
           <div className="max-w-xl">
-            <NeuBadge color="yellow" variant="recessed">
-              Tech Stack
-            </NeuBadge>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-neu-text">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Tech Stack</span>
+            </div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-navy dark:text-white">
               Technologies &amp; Libraries Used
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {extras.techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-4 py-2.5 rounded-xl neu-raised text-xs font-bold text-neu-text inline-flex items-center gap-2"
+                className="px-4 py-2 rounded-xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] text-xs font-bold text-navy dark:text-cream inline-flex items-center gap-2 shadow-2xs"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-neu-purple" />
+                <span className="h-1.5 w-1.5 rounded-full bg-red" />
                 <span>{tech}</span>
               </span>
             ))}
           </div>
         </section>
 
-        {/* 5. DEVELOPMENT PROCESS */}
+        {/* 5. DEVELOPMENT PROCESS / SPRINT FLOW */}
         <section className="space-y-8">
           <div>
-            <NeuBadge color="maroon" variant="recessed">
-              Sprint Flow
-            </NeuBadge>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl text-neu-text tracking-tight">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Sprint Flow</span>
+            </div>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl text-navy dark:text-white tracking-tight">
               How This Sprint Progresses
             </h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-3">
             {service.process.map((step, i) => (
-              <NeuCard key={step.title} variant="raised" tilt className="space-y-3">
-                <div className="h-10 w-10 rounded-xl neu-recessed flex items-center justify-center font-mono font-bold text-neu-purple text-xs">
+              <div
+                key={step.title}
+                className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-3 shadow-sm"
+              >
+                <div className="h-9 w-9 rounded-xl bg-red/10 text-red flex items-center justify-center font-mono font-bold text-xs">
                   0{i + 1}
                 </div>
-                <h3 className="text-lg font-bold text-neu-text">{step.title}</h3>
-                <p className="text-sm text-neu-textSec leading-relaxed">{step.description}</p>
-              </NeuCard>
+                <h3 className="text-lg font-bold text-navy dark:text-white">{step.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-cream/70 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
             ))}
           </div>
         </section>
@@ -493,55 +516,71 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
         {/* 6. DEDICATED SERVICE FAQS */}
         <section className="space-y-8">
           <div>
-            <NeuBadge color="purple" variant="recessed">
-              Got Questions?
-            </NeuBadge>
-            <h2 className="mt-3 text-3xl font-bold text-neu-text tracking-tight">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
+              <span className="w-1.5 h-1.5 rounded-full bg-red" />
+              <span className="font-mono text-xs uppercase tracking-wider">Got Questions?</span>
+            </div>
+            <h2 className="mt-2 text-3xl font-extrabold text-navy dark:text-white tracking-tight">
               Frequently Asked Questions About {service.title}
             </h2>
           </div>
 
-          <div className="space-y-4 max-w-4xl">
+          <div className="space-y-3.5 max-w-4xl">
             {extras.faqs.map((faq, i) => (
-              <NeuCard key={i} variant="raised" tilt className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-neu-text flex items-center gap-2.5">
-                  <span className="text-neu-purple font-mono text-xs">Q{i + 1}.</span>
+              <div
+                key={i}
+                className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 space-y-2 shadow-xs"
+              >
+                <h3 className="text-base sm:text-lg font-bold text-navy dark:text-white flex items-center gap-2.5">
+                  <span className="text-red font-mono text-xs">Q{i + 1}.</span>
                   <span>{faq.question}</span>
                 </h3>
-                <p className="text-sm text-neu-textSec leading-relaxed pl-6 pt-1 border-t border-neu-border">
+                <p className="text-sm text-slate-700 dark:text-cream/80 leading-relaxed pl-6 pt-2 border-t border-navy/10 dark:border-white/10">
                   {faq.answer}
                 </p>
-              </NeuCard>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* 7. SPRINT ENQUIRY CTA */}
-        <section className="neu-raised-lg rounded-[2.5rem] p-8 sm:p-14 text-center max-w-4xl mx-auto space-y-6">
-          <NeuBadge color="green" variant="recessed" pulseDot>
-            Sprint Kickoff
-          </NeuBadge>
+        {/* 7. SPRINT ENQUIRY CTA DECK */}
+        <section className="rounded-3xl border border-navy/20 dark:border-white/10 bg-navy dark:bg-[#070b19] text-white p-8 sm:p-14 text-center max-w-4xl mx-auto space-y-6 shadow-sm relative overflow-hidden">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-cream">
+            <div className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-navy">
+              <RabbitMark size={10} badge={false} className="text-navy" />
+            </div>
+            <span className="font-mono uppercase tracking-wider">Sprint Kickoff</span>
+          </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold text-neu-text tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Ready to start your {service.title} project?
           </h2>
 
-          <p className="text-base text-neu-textSec max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-cream/80 max-w-2xl mx-auto leading-relaxed">
             Reach out with your goals and timeline. We will review your requirements and provide an initial architectural proposal within 24 hours.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link href="/contact">
-              <NeuButton variant="purple" size="lg">
-                Submit Project Brief
-              </NeuButton>
+            <Link
+              href="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-7 py-3.5 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
+            >
+              <span>Submit Project Brief</span>
+              <AiOutlineArrowRight size={14} />
             </Link>
 
-            <TalkToRabbitButton className="inline-flex">
-              <NeuButton variant="default" size="lg" icon={<LuSparkles size={16} />}>
-                Ask Bitty For Pricing
-              </NeuButton>
+            <TalkToRabbitButton className="w-full sm:w-auto">
+              <span className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white px-7 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <LuSparkles size={16} className="text-cream" />
+                <span>Ask Bitty For Pricing</span>
+              </span>
             </TalkToRabbitButton>
+          </div>
+
+          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-medium text-cream/70">
+            <span>✓ Fixed Sprint Pricing</span>
+            <span>✓ 100% Code &amp; IP Transfer</span>
+            <span>✓ Senior Engineer Handover</span>
           </div>
         </section>
 
