@@ -80,7 +80,7 @@ export default function HomePage() {
             </div>
 
             {/* Verifiable Direct Commitments */}
-            <div className="pt-5 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-cream/80 max-w-[220px] sm:max-w-none">
+            <div className="pt-5 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-cream/80 max-w-[185px] sm:max-w-none">
               {[
                 'Direct senior access',
                 'Weekly staging builds',
