@@ -181,9 +181,9 @@ export default function HomePage() {
     <main className="min-h-screen overflow-x-clip transition-colors duration-300">
       {/* ============================================================= 1. BORDERLESS STUDIO HERO */}
       <AnimatedRays className="border-b border-[#14213D]/14 dark:border-white/12">
-        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 pt-10 sm:pt-16 lg:pt-20 pb-14 lg:pb-20">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 pt-8 sm:pt-12 lg:pt-14 pb-12 lg:pb-16">
           {/* Top Studio Availability & Leadership Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#14213D]/12 dark:border-white/12">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#14213D]/12 dark:border-white/12">
             <div className="inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-wider text-[#14213D] dark:text-[#F4EEE1]">
               <span className="h-2 w-2 rounded-full bg-[#D7263D]" aria-hidden="true" />
               <AsciiGlitchRipple text="AVAILABLE FOR SPRINTS" />
@@ -258,18 +258,18 @@ export default function HomePage() {
             </div>
 
             {/* Open Floating Mascot Stage (No Boxed Card) */}
-            <Reveal direction="left" delay={0.12} className="relative flex flex-col items-center justify-center">
-              <div className="relative flex items-center justify-center py-4">
+            <Reveal direction="left" delay={0.12} className="relative flex flex-col items-center justify-center lg:pr-8">
+              <div className="relative flex items-center justify-center py-2">
                 {/* Architectural concentric blueprint rings */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute h-72 w-72 sm:h-80 sm:w-80 rounded-full border border-dashed border-[#14213D]/15 dark:border-white/15"
+                  className="pointer-events-none absolute h-64 w-64 sm:h-72 sm:w-72 rounded-full border border-dashed border-[#14213D]/15 dark:border-white/15"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute h-52 w-52 sm:h-60 sm:w-60 rounded-full border border-[#D7263D]/25"
+                  className="pointer-events-none absolute h-48 w-48 sm:h-52 sm:w-52 rounded-full border border-[#D7263D]/25"
                 />
-                <MascotImage size={240} className="relative z-10" />
+                <MascotImage size={205} className="relative z-10" />
               </div>
 
               <div className="mt-4 flex flex-col items-center text-center gap-3 max-w-xs">

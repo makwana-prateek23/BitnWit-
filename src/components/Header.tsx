@@ -82,7 +82,7 @@ export default function Header() {
           : 'bg-[#F4EEE1]/70 dark:bg-[#0B0B0C]/70 backdrop-blur-sm border-[#14213D]/10 dark:border-white/10'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 sm:px-8 lg:px-12 py-3.5">
+      <div className="relative z-50 mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 sm:px-8 lg:px-12 py-3.5">
         {/* Brand Logo */}
         <Logo />
 
