@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -8,11 +8,11 @@ import {
   AiFillGithub,
   AiFillInstagram,
   AiFillLinkedin,
-  AiOutlineWhatsApp,
-  AiOutlineArrowRight
+  AiOutlineWhatsApp
 } from 'react-icons/ai';
 import { LuArrowUp, LuCopy, LuCheck, LuSparkles } from 'react-icons/lu';
 import TalkToRabbitButton from './TalkToRabbitButton';
+import { LineHoverLink } from './vengeance/LineHoverLink';
 
 const engineeringServices = [
   { label: 'Web Development', href: '/services/web-development' },
@@ -42,11 +42,16 @@ const socials = [
   { icon: AiFillGithub, href: 'https://github.com/Sandeep1-dev', label: 'GitHub' }
 ];
 
+/**
+ * Vengeance UI — AnimatedFooter
+ * Full-bleed dark editorial footer with cursor-lit oversized display wordmark and LineHoverLink nav.
+ */
 export default function Footer() {
   const [copied, setCopied] = useState(false);
+  const [wordSpot, setWordSpot] = useState({ x: 50, y: 50, active: false });
+  const wordRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  // Hide footer on administrative console routes
   if (pathname?.startsWith('/admin')) {
     return null;
   }
@@ -61,16 +66,29 @@ export default function Footer() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleWordMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!wordRef.current) return;
+    const rect = wordRef.current.getBoundingClientRect();
+    setWordSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true
+    });
+  };
+
   return (
-    <footer className="relative mt-24 overflow-hidden bg-[#010313] text-[#FCEBE5] border-t border-white/10 transition-colors duration-200">
-      <div className="relative mx-auto w-full max-w-[1520px] px-6 pb-12 pt-16 sm:px-8 lg:px-12">
-        {/* Main 4-Column Grid */}
+    <footer className="relative mt-24 overflow-hidden bg-[#0B0B0C] text-[#F4EEE1] border-t border-white/12 transition-colors duration-200">
+      <div className="relative mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 pb-10 pt-16 sm:pt-20">
+        {/* Main 4-Column Editorial Grid */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-          
           {/* Brand & Studio Mission Column (4 cols) */}
           <div className="lg:col-span-4 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <Link href="/" className="inline-flex rounded-xl bg-white/95 px-3 py-2 shadow-xs transition hover:bg-white" aria-label="BITnWIT Home">
+              <Link
+                href="/"
+                className="inline-flex rounded-xl bg-white/95 px-3 py-2 transition hover:bg-white"
+                aria-label="BITnWIT Home"
+              >
                 <Image
                   src="/bitnwit-logo-transparent.png"
                   alt="BITnWIT"
@@ -82,40 +100,39 @@ export default function Footer() {
                 />
               </Link>
 
-              <p className="text-xs font-bold uppercase tracking-widest text-white">
-                Innovate <span className="text-white/60">• Build</span>{' '}
-                <span className="text-red">• Solve</span>
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+                Innovate <span className="text-white/50">/</span> Build{' '}
+                <span className="text-[#D7263D]">/ Solve</span>
               </p>
 
-              <p className="max-w-sm text-xs sm:text-sm leading-relaxed text-slate-400">
-                A modern digital engineering and technology studio. We design, code, and scale high-performance web applications, cross-platform mobile products, and practical AI systems.
+              <p className="max-w-sm text-xs sm:text-sm leading-relaxed text-[#F4EEE1]/70">
+                A modern software engineering and digital technology studio. Websites, mobile apps, and practical AI built directly by senior engineers.
               </p>
 
-              {/* Direct Studio Connect Buttons */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="https://wa.me/918949728810?text=Hi%20BITnWIT!%20I%20would%20like%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-400"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-[#F4EEE1] transition-colors hover:border-[#D7263D] hover:bg-[#D7263D] hover:text-white"
                 >
-                  <AiOutlineWhatsApp size={16} className="text-emerald-400" />
+                  <AiOutlineWhatsApp size={15} />
                   <span>WhatsApp Studio</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-[#F4EEE1] transition-colors hover:border-white/35"
                 >
                   {copied ? (
                     <>
-                      <LuCheck size={14} className="text-emerald-400" />
-                      <span className="text-emerald-300">Copied!</span>
+                      <LuCheck size={14} className="text-[#D7263D]" />
+                      <span>Copied Email!</span>
                     </>
                   ) : (
                     <>
-                      <LuCopy size={14} className="text-slate-400" />
+                      <LuCopy size={14} className="text-white/60" />
                       <span>Copy Email</span>
                     </>
                   )}
@@ -123,8 +140,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               {socials.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -132,7 +148,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#F4EEE1]/70 transition-colors hover:border-[#D7263D] hover:text-[#D7263D]"
                 >
                   <Icon size={16} />
                 </a>
@@ -142,18 +158,18 @@ export default function Footer() {
 
           {/* Column 2: Engineering & AI (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white/50">
               Engineering &amp; AI
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {engineeringServices.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <LineHoverLink
                     href={link.href}
-                    className="inline-flex items-center gap-1 text-xs text-slate-300 transition-colors hover:text-white hover:underline"
+                    className="text-sm font-medium text-[#F4EEE1]/85 dark:text-[#F4EEE1]/85"
                   >
-                    <span>{link.label}</span>
-                  </Link>
+                    {link.label}
+                  </LineHoverLink>
                 </li>
               ))}
             </ul>
@@ -161,18 +177,18 @@ export default function Footer() {
 
           {/* Column 3: Design & Growth (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white/50">
               Design &amp; Growth
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {growthServices.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <LineHoverLink
                     href={link.href}
-                    className="inline-flex items-center gap-1 text-xs text-slate-300 transition-colors hover:text-white hover:underline"
+                    className="text-sm font-medium text-[#F4EEE1]/85 dark:text-[#F4EEE1]/85"
                   >
-                    <span>{link.label}</span>
-                  </Link>
+                    {link.label}
+                  </LineHoverLink>
                 </li>
               ))}
             </ul>
@@ -181,52 +197,68 @@ export default function Footer() {
           {/* Column 4: Company & Assistant (2 cols) */}
           <div className="lg:col-span-2 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white/50">
                 Company
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {companyLinks.map((link) => (
                   <li key={link.href}>
-                    <Link
+                    <LineHoverLink
                       href={link.href}
-                      className="inline-flex items-center gap-1 text-xs text-slate-300 transition-colors hover:text-white hover:underline"
+                      className="text-sm font-medium text-[#F4EEE1]/85 dark:text-[#F4EEE1]/85"
                     >
-                      <span>{link.label}</span>
-                    </Link>
+                      {link.label}
+                    </LineHoverLink>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* AI Assistant Quick Trigger */}
             <div className="pt-4 border-t border-white/10">
-              <TalkToRabbitButton className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 transition-colors hover:text-white">
-                <LuSparkles size={13} className="text-red" />
+              <TalkToRabbitButton className="inline-flex items-center gap-2 text-xs font-semibold text-[#F4EEE1] transition-colors hover:text-[#D7263D]">
+                <LuSparkles size={14} className="text-[#D7263D]" />
                 <span>Talk to White Rabbit</span>
               </TalkToRabbitButton>
             </div>
           </div>
         </div>
 
-        {/* Bottom Meta Bar with clearance for White Rabbit floating trigger */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 pb-16 lg:pb-4 text-xs text-slate-400 sm:flex-row">
+        {/* Vengeance UI Animated Cursor-Lit Oversized Wordmark */}
+        <div
+          ref={wordRef}
+          onMouseMove={handleWordMove}
+          onMouseLeave={() => setWordSpot((s) => ({ ...s, active: false }))}
+          className="relative mt-14 select-none overflow-hidden border-t border-white/10 pt-8"
+          aria-hidden="true"
+        >
+          <p
+            className="font-display text-[15vw] sm:text-[13vw] lg:text-[11vw] font-extrabold leading-[0.86] tracking-[-0.04em] text-transparent bg-clip-text transition-opacity duration-300 text-center"
+            style={{
+              backgroundImage: wordSpot.active
+                ? `radial-gradient(280px circle at ${wordSpot.x}% ${wordSpot.y}%, #D7263D 0%, rgba(244,238,225,0.22) 45%, rgba(255,255,255,0.06) 80%)`
+                : 'linear-gradient(180deg, rgba(244,238,225,0.14) 0%, rgba(244,238,225,0.03) 100%)'
+            }}
+          >
+            BITnWIT
+          </p>
+        </div>
+
+        {/* Bottom Meta Bar */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-16 lg:pb-2 text-xs text-white/55 sm:flex-row">
           <div className="flex flex-col sm:flex-row items-center gap-2.5 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} BITnWIT Technologies Pvt. Ltd. All rights reserved.</p>
-            <span className="hidden sm:inline text-white/20">•</span>
-            <p className="text-slate-500 font-medium">INNOVATE • BUILD • SOLVE</p>
+            <p className="text-white/60">© {new Date().getFullYear()} BITnWIT Technologies Pvt. Ltd. All rights reserved.</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5 sm:mr-44">
-            <span className="inline-flex items-center gap-1.5 text-slate-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-2 text-white/70">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D7263D]" />
               Pan-India &amp; Global Remote
             </span>
 
-            {/* Back to Top */}
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1 text-xs font-medium text-[#F4EEE1] transition-colors hover:border-[#D7263D] hover:text-[#D7263D]"
             >
               <span>Back to top</span>
               <LuArrowUp size={12} />

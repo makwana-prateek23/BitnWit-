@@ -1,15 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { LuChevronDown } from 'react-icons/lu';
+import { FaqAccordion, type FaqEntry } from './vengeance/FaqAccordion';
 
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-const faqs: FaqItem[] = [
+const faqs: FaqEntry[] = [
   {
     id: 'faq-timeline',
     question: 'How quickly can we kick off and what is the typical sprint timeline?',
@@ -43,73 +36,5 @@ const faqs: FaqItem[] = [
 ];
 
 export default function ServicesFaqAccordion() {
-  const [openId, setOpenId] = useState<string | null>(faqs[0].id);
-
-  const toggleFaq = (id: string) => {
-    setOpenId((current) => (current === id ? null : id));
-  };
-
-  return (
-    <div className="mx-auto w-full max-w-4xl space-y-3.5">
-      {faqs.map((faq, index) => {
-        const isOpen = openId === faq.id;
-
-        return (
-          <div
-            key={faq.id}
-            className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
-              isOpen
-                ? 'border-navy/30 dark:border-white/30 bg-[#FCEBE5]/25 dark:bg-white/[0.04] shadow-xs'
-                : 'border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] hover:border-navy/30 dark:hover:border-white/20'
-            }`}
-          >
-            <button
-              type="button"
-              id={`faq-btn-${faq.id}`}
-              aria-expanded={isOpen}
-              aria-controls={`faq-panel-${faq.id}`}
-              onClick={() => toggleFaq(faq.id)}
-              className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
-            >
-              <span className="flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-red">
-                  0{index + 1}
-                </span>
-                <span className="text-base sm:text-lg font-bold text-navy dark:text-white">
-                  {faq.question}
-                </span>
-              </span>
-
-              <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-all duration-200 ${
-                  isOpen
-                    ? 'rotate-180 bg-navy dark:bg-white text-white dark:text-navy shadow-2xs'
-                    : 'bg-navy/5 dark:bg-white/10 text-navy dark:text-cream'
-                }`}
-              >
-                <LuChevronDown size={16} />
-              </span>
-            </button>
-
-            <div
-              id={`faq-panel-${faq.id}`}
-              role="region"
-              aria-labelledby={`faq-btn-${faq.id}`}
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="border-t border-navy/10 dark:border-white/10 px-5 sm:px-6 pb-6 pt-4">
-                  <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80">
-                    {faq.answer}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
+  return <FaqAccordion items={faqs} />;
 }

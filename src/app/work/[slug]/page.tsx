@@ -6,7 +6,16 @@ import { findProject, projects } from '../../../data/content';
 import { LuCheck, LuExternalLink, LuArrowLeft } from 'react-icons/lu';
 import { FiAlertCircle } from 'react-icons/fi';
 import { AiOutlineWhatsApp, AiOutlineArrowRight } from 'react-icons/ai';
-import RabbitMark from '../../../components/RabbitMark';
+import {
+  AnimatedRays,
+  PerspectiveGrid,
+  AnimatedButton,
+  LiquidButton,
+  StaggerText,
+  FlipText,
+  HighlightGrid,
+  type HighlightCell
+} from '../../../components/vengeance';
 
 export const dynamicParams = false;
 
@@ -38,168 +47,132 @@ export default function WorkDetailPage({ params }: { params: { slug: string } })
     `Hi BITnWIT! I was reviewing your case study on "${project.title}" and would like to build something similar.`
   )}`;
 
-  return (
-    <main className="min-h-screen px-4 py-8 sm:px-6 lg:px-8 2xl:px-12 lg:py-12 pb-28 sm:pb-20 transition-colors duration-200">
-      <article className="mx-auto w-full max-w-7xl space-y-12 lg:space-y-16">
+  const challengeSolutionCells: HighlightCell[] = [
+    {
+      id: 'challenge',
+      index: '01',
+      eyebrow: 'Problem Statement',
+      title: 'The Challenge',
+      description: project.challenge
+    },
+    {
+      id: 'solution',
+      index: '02',
+      eyebrow: 'Engineering Strategy',
+      title: 'The Solution Built',
+      description: project.solution
+    }
+  ];
 
-        {/* HEADER SECTION */}
-        <section className="relative overflow-hidden rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 space-y-6 shadow-sm transition-colors duration-200">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+  const outcomeCells: HighlightCell[] = project.results.map((res, idx) => ({
+    id: `res-${idx}`,
+    index: `0${idx + 1}`,
+    eyebrow: 'Measurable Outcome',
+    title: res,
+    description: 'Verified in production delivery and stakeholder testing.'
+  }));
+
+  return (
+    <main className="min-h-screen overflow-x-clip transition-colors duration-200">
+      <AnimatedRays className="border-b border-[#14213D]/14 dark:border-white/12">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-16">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#14213D]/12 dark:border-white/12 pb-5">
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-cream/70 hover:text-red transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70 hover:text-[#D7263D] transition-colors"
             >
               <LuArrowLeft size={14} />
-              <span>Back to All Case Studies</span>
+              <span>All Case Studies</span>
             </Link>
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
-              <span className="w-1.5 h-1.5 rounded-full bg-red" />
-              <span className="font-mono text-[11px] uppercase tracking-wider">{project.category} · {project.year}</span>
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D7263D]">
+              {project.category} · {project.year}
             </span>
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl text-navy dark:text-white leading-[1.1] max-w-5xl">
-            {project.title}
-          </h1>
+          <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center">
+            <div className="space-y-6">
+              <h1 className="font-display hero-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-[#14213D] dark:text-white leading-[1.06]">
+                <StaggerText text={project.title} />
+              </h1>
 
-          <p className="max-w-4xl text-base sm:text-lg text-slate-700 dark:text-cream/80 leading-relaxed">
-            {project.summary}
-          </p>
+              <p className="text-base sm:text-xl text-slate-700 dark:text-[#F4EEE1]/80 leading-relaxed max-w-2xl">
+                {project.summary}
+              </p>
 
-          <div className="flex flex-wrap gap-2 pt-2">
-            {project.services.map((item) => (
-              <span
-                key={item}
-                className="px-3 py-1 rounded-lg text-xs font-semibold bg-navy/5 dark:bg-white/5 text-navy dark:text-cream border border-navy/10 dark:border-white/10"
-              >
-                {item}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                {project.liveUrl && (
+                  <AnimatedButton href={project.liveUrl} external>
+                    <span>Launch Live App</span>
+                    <LuExternalLink size={15} />
+                  </AnimatedButton>
+                )}
+
+                <LiquidButton href={whatsappHref} external>
+                  <AiOutlineWhatsApp size={17} />
+                  <span>Build Something Similar</span>
+                </LiquidButton>
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-2xl aspect-[16/10] bg-[#14213D]/5 dark:bg-white/5">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+            </div>
+          </div>
+        </div>
+      </AnimatedRays>
+
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 space-y-20 py-16 lg:py-24">
+        <section className="space-y-6">
+          <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-[#D7263D] uppercase">
+            <FiAlertCircle size={14} />
+            <span>Context &amp; Execution</span>
+          </div>
+          <HighlightGrid cells={challengeSolutionCells} columns={2} />
+        </section>
+
+        <section className="space-y-6">
+          <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-[#D7263D] uppercase">
+            <LuCheck size={14} />
+            <span>Key Outcomes</span>
+          </div>
+          <HighlightGrid cells={outcomeCells} columns={3} />
+        </section>
+
+        <section className="border-y border-[#14213D]/15 dark:border-white/15 py-8 flex flex-wrap items-center justify-between gap-4">
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D7263D]">
+            Services Applied
+          </span>
+          <div className="flex flex-wrap gap-6">
+            {project.services.map((svc) => (
+              <span key={svc} className="font-mono text-xs sm:text-sm font-bold text-[#14213D] dark:text-[#F4EEE1]">
+                # {svc}
               </span>
             ))}
           </div>
-
-          {'liveUrl' in project && project.liveUrl && (
-            <div className="pt-2">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-6 py-3 text-sm font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
-              >
-                <span>Launch Live Application</span>
-                <LuExternalLink size={15} />
-              </a>
-            </div>
-          )}
         </section>
+      </div>
 
-        {/* VISUAL SHOWCASE */}
-        <div className="overflow-hidden rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-3 sm:p-4 shadow-sm">
-          <div className="relative aspect-[16/8] sm:aspect-[16/7] w-full overflow-hidden rounded-2xl bg-navy/5 dark:bg-white/5">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              priority
-              className="object-cover"
-              sizes="100vw"
-            />
+      <PerspectiveGrid className="bg-[#0B0B0C] dark:bg-[#14213D]/35 text-white border-y border-white/12 py-20 text-center">
+        <div className="mx-auto max-w-3xl px-4 space-y-6">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            <FlipText>Ready to ship your own case study?</FlipText>
+          </h2>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <AnimatedButton href="/contact">
+              <span>Start Your Project</span>
+              <AiOutlineArrowRight size={15} />
+            </AnimatedButton>
           </div>
         </div>
-
-        {/* THE CHALLENGE & THE SOLUTION */}
-        <section className="grid gap-8 md:grid-cols-2">
-          {/* Challenge */}
-          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-4 shadow-sm border-l-4 border-l-red">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-red/10 text-red flex items-center justify-center">
-                <FiAlertCircle size={20} />
-              </div>
-              <div>
-                <span className="text-xs uppercase font-mono font-bold text-red tracking-wider">The Operational Bottleneck</span>
-                <h2 className="text-2xl font-bold text-navy dark:text-white">The Challenge</h2>
-              </div>
-            </div>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80 pt-1">
-              {project.challenge}
-            </p>
-          </div>
-
-          {/* Solution */}
-          <div className="rounded-2xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-8 space-y-4 shadow-sm border-l-4 border-l-emerald-500">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                <LuCheck size={20} />
-              </div>
-              <div>
-                <span className="text-xs uppercase font-mono font-bold text-emerald-600 dark:text-emerald-400 tracking-wider">The Architecture Deployed</span>
-                <h2 className="text-2xl font-bold text-navy dark:text-white">The Solution</h2>
-              </div>
-            </div>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-cream/80 pt-1">
-              {project.solution}
-            </p>
-          </div>
-        </section>
-
-        {/* RESULTS & OUTCOMES */}
-        <section className="rounded-3xl border border-navy/15 dark:border-white/10 bg-white dark:bg-[#070b19] p-6 sm:p-10 lg:p-14 space-y-8 shadow-sm transition-colors duration-200">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 dark:border-white/10 bg-[#FCEBE5]/60 dark:bg-white/[0.04] px-3.5 py-1 text-xs font-semibold text-navy dark:text-cream">
-              <span className="w-1.5 h-1.5 rounded-full bg-red" />
-              <span className="font-mono text-xs uppercase tracking-wider">Impact &amp; Metrics</span>
-            </div>
-            <h2 className="mt-2 text-3xl font-extrabold text-navy dark:text-white tracking-tight">
-              What Changed Post-Deployment
-            </h2>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {project.results.map((result) => (
-              <div
-                key={result}
-                className="rounded-2xl border border-navy/10 dark:border-white/10 bg-[#FCEBE5]/30 dark:bg-white/[0.03] p-6 space-y-3"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
-                  <LuCheck size={16} />
-                </span>
-                <p className="text-sm sm:text-base font-semibold leading-relaxed text-navy dark:text-white">
-                  {result}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-6 border-t border-navy/10 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 max-w-[280px] xs:max-w-xs sm:max-w-none">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] text-white px-7 py-3.5 text-sm sm:text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red"
-            >
-              <span>Build Something Similar</span>
-              <AiOutlineArrowRight size={14} />
-            </Link>
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 dark:border-white/20 bg-white dark:bg-white/[0.04] hover:bg-navy/5 dark:hover:bg-white/10 hover:border-navy dark:hover:border-cream text-navy dark:text-cream px-7 py-3.5 text-sm sm:text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
-            >
-              <AiOutlineWhatsApp size={18} className="text-emerald-500" />
-              <span>Discuss on WhatsApp</span>
-            </a>
-
-            <Link
-              href="/work"
-              className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-cream/70 hover:text-red transition-colors sm:ml-auto"
-            >
-              <span>Browse All Systems</span>
-              <AiOutlineArrowRight size={13} />
-            </Link>
-          </div>
-        </section>
-
-      </article>
+      </PerspectiveGrid>
     </main>
   );
 }
