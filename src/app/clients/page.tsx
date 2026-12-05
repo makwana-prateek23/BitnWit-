@@ -19,7 +19,7 @@ import {
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
 
 export const metadata: Metadata = {
-  title: 'Who We Work With: SMEs, Manufacturers & Startups | BITnWit',
+  title: 'Who We Work With: SMEs, Manufacturers & Startups',
   description:
     'BITnWit helps manufacturing companies, small and medium businesses (SMEs), startups, service companies, growing brands, and international clients build websites, apps, and software.',
   keywords: [

@@ -30,7 +30,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const project = findProject(params.slug);
   return project
     ? {
-        title: `${project.title} | BITnWit Case Study`,
+        title: `${project.title} — Case Study`,
         description: `${project.projectType}: ${project.summary}`,
         alternates: { canonical: `/work/${project.slug}` },
         openGraph: {

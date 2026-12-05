@@ -43,7 +43,7 @@ interface ServiceSeoAndDetail {
 
 const serviceDetails: Record<string, ServiceSeoAndDetail> = {
   'web-development': {
-    seoTitle: 'Business Website Development Company in India | BITnWit',
+    seoTitle: 'Business Website Development Company in India',
     seoDescription:
       'Custom business websites, manufacturing catalogues, e-commerce websites, landing pages, and web applications built in India for growing companies.',
     keywords: [
@@ -82,7 +82,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'app-development': {
-    seoTitle: 'Mobile App Development Company (Android, iOS & Flutter) | BITnWit',
+    seoTitle: 'Mobile App Development Company (Android, iOS & Flutter)',
     seoDescription:
       'Turn your app idea into a working Android and iOS mobile application with Flutter development, clean UI design, and backend APIs.',
     keywords: [
@@ -121,7 +121,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'digital-marketing': {
-    seoTitle: 'Digital Marketing Services for Small Businesses in India | BITnWit',
+    seoTitle: 'Digital Marketing Services for Small Businesses in India',
     seoDescription:
       'Practical digital marketing services including Meta Ads, Google Ads, social media management, and clear reporting for small businesses and SMEs.',
     keywords: [
@@ -160,7 +160,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'ui-ux-design': {
-    seoTitle: 'Website & Mobile App UI/UX Design Services | BITnWit',
+    seoTitle: 'Website & Mobile App UI/UX Design Services',
     seoDescription:
       'Clean UI/UX design services for websites, mobile apps, wireframes, interactive prototypes, and website redesigns built for real users.',
     keywords: [
@@ -198,7 +198,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'seo-analytics': {
-    seoTitle: 'SEO & Analytics Services for Small Businesses | BITnWit',
+    seoTitle: 'SEO & Analytics Services for Small Businesses',
     seoDescription:
       'Practical SEO audits, keyword mapping, technical SEO, local search setup, and Google Analytics tracking to help the right buyers find your business.',
     keywords: [
@@ -237,7 +237,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'ai-integration': {
-    seoTitle: 'AI Chatbot & Business Workflow Automation Services | BITnWit',
+    seoTitle: 'AI Chatbot & Business Workflow Automation Services',
     seoDescription:
       'Spend less time on repetitive manual tasks with custom website AI chatbots, workflow automation, and practical AI integrations for your business.',
     keywords: [
@@ -275,7 +275,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'custom-code': {
-    seoTitle: 'Custom Software, Admin Panel & CRM Development | BITnWit',
+    seoTitle: 'Custom Software, Admin Panel & CRM Development',
     seoDescription:
       'Custom software development for growing businesses in India: bespoke admin panels, dashboards, CRMs, internal tools, and API integrations.',
     keywords: [
@@ -313,7 +313,7 @@ const serviceDetails: Record<string, ServiceSeoAndDetail> = {
     ]
   },
   'branding-strategy': {
-    seoTitle: 'Logo Design & Business Branding Services in India | BITnWit',
+    seoTitle: 'Logo Design & Business Branding Services in India',
     seoDescription:
       'Give your business a clear identity with custom logo design, brand colours, typography systems, messaging, and practical brand guidelines.',
     keywords: [

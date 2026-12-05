@@ -18,7 +18,7 @@ import {
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
 
 export const metadata: Metadata = {
-  title: 'Portfolio: Websites, Apps & Internal Products | BITnWit',
+  title: 'Portfolio: Websites, Apps & Internal Products',
   description:
     'Explore BITnWit’s live internal products (like ResumeIQ) and solution concepts across web development, mobile apps, AI assistants, custom dashboards, and branding.',
   keywords: [

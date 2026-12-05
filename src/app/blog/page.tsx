@@ -17,7 +17,7 @@ import {
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
 
 export const metadata: Metadata = {
-  title: 'Blog & Practical Guides for Businesses | BITnWit',
+  title: 'Blog & Practical Guides for Businesses',
   description:
     'Ideas, tips, and practical guides from BITnWit on websites, AI tools, branding, and digital presence for small businesses.',
   keywords: [

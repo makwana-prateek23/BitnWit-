@@ -27,7 +27,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = findPost(params.slug);
   return post
     ? {
-        title: `${post.title} | BITnWit Blog`,
+        title: `${post.title} — Blog`,
         description: post.excerpt,
         alternates: { canonical: `/blog/${post.slug}` },
         openGraph: {
