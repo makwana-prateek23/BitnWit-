@@ -7,6 +7,7 @@ import TalkToRabbitButton from '../components/TalkToRabbitButton';
 import StudioCapabilityConsole from '../components/StudioCapabilityConsole';
 import ServicesFaqAccordion from '../components/ServicesFaqAccordion';
 import JsonLd from '../components/JsonLd';
+import { SITE_URL } from '../lib/site';
 import { services, collaborationProfiles } from '../data/content';
 import {
   AnimatedRays,
@@ -30,7 +31,7 @@ import {
   type AvatarPerson
 } from '../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'BITnWit | Digital Solutions for Growing Businesses',

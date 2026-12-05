@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import WhiteRabbitChat from '../components/WhiteRabbitChat';
 import RunningRabbitLoader from '../components/RunningRabbitLoader';
 import { ThemeProvider } from '../components/ThemeProvider';
+import { SITE_URL } from '../lib/site';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,7 +29,7 @@ const inter = Inter({
   variable: '--font-admin',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -3,6 +3,7 @@ import { projects } from '../../data/content';
 import { AiOutlineArrowRight, AiOutlineWhatsApp } from 'react-icons/ai';
 import Reveal from '../../components/Reveal';
 import JsonLd from '../../components/JsonLd';
+import { SITE_URL } from '../../lib/site';
 import {
   AnimatedRays,
   PerspectiveGrid,
@@ -15,7 +16,7 @@ import {
   type RevealListItem
 } from '../../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Portfolio: Websites, Apps & Internal Products',

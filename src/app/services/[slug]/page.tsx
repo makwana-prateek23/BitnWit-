@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { findService, services } from '../../../data/content';
 import TalkToRabbitButton from '../../../components/TalkToRabbitButton';
 import JsonLd from '../../../components/JsonLd';
+import { SITE_URL } from '../../../lib/site';
 import { LuCheck, LuX, LuArrowLeft, LuSparkles } from 'react-icons/lu';
 import { AiOutlineWhatsApp, AiOutlineArrowRight } from 'react-icons/ai';
 import {
@@ -21,7 +22,7 @@ import {
   type HighlightCell
 } from '../../../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const dynamicParams = false;
 

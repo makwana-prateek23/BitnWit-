@@ -8,6 +8,7 @@ import ServicesHeroMockup from '../../components/ServicesHeroMockup';
 import ServicesFaqAccordion from '../../components/ServicesFaqAccordion';
 import Reveal from '../../components/Reveal';
 import JsonLd from '../../components/JsonLd';
+import { SITE_URL } from '../../lib/site';
 import {
   AnimatedRays,
   PerspectiveGrid,
@@ -23,7 +24,7 @@ import {
   type HighlightCell
 } from '../../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Services: Websites, Mobile Apps & Digital Marketing',

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findProject, projects, services } from '../../../data/content';
 import JsonLd from '../../../components/JsonLd';
+import { SITE_URL } from '../../../lib/site';
 import { LuCheck, LuExternalLink, LuArrowLeft } from 'react-icons/lu';
 import { AiOutlineWhatsApp, AiOutlineArrowRight } from 'react-icons/ai';
 import {
@@ -18,7 +19,7 @@ import {
   type HighlightCell
 } from '../../../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const dynamicParams = false;
 

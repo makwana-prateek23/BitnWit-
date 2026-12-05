@@ -4,6 +4,7 @@ import { AiFillGithub, AiFillInstagram, AiFillLinkedin, AiOutlineMail, AiOutline
 import WhatsAppContactForm from '../../components/WhatsAppContactForm';
 import TalkToRabbitButton from '../../components/TalkToRabbitButton';
 import JsonLd from '../../components/JsonLd';
+import { SITE_URL } from '../../lib/site';
 import { contactTeam as team } from '../../data/content';
 import { LuSparkles, LuGlobe } from 'react-icons/lu';
 import {
@@ -14,7 +15,7 @@ import {
   AsciiGlitchRipple
 } from '../../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Contact BITnWit | Discuss Your Website, App or Marketing Project',

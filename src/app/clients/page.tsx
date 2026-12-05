@@ -3,6 +3,7 @@ import { collaborationProfiles, services } from '../../data/content';
 import { AiOutlineWhatsApp, AiOutlineArrowRight } from 'react-icons/ai';
 import Reveal from '../../components/Reveal';
 import JsonLd from '../../components/JsonLd';
+import { SITE_URL } from '../../lib/site';
 import {
   AnimatedRays,
   PerspectiveGrid,
@@ -16,7 +17,7 @@ import {
   type HighlightCell
 } from '../../components/vengeance';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Who We Work With: SMEs, Manufacturers & Startups',
