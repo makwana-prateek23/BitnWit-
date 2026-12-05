@@ -27,10 +27,10 @@ interface Message {
 }
 
 const INITIAL_SUGGESTIONS = [
-  'What does an MVP cost?',
+  'How do you price projects?',
   'What services do you offer?',
-  'What are your project timelines?',
-  'Connect directly with the team'
+  'How long does a project take?',
+  'Talk directly with the team'
 ];
 
 const KNOWLEDGE_RESPONSES: {
@@ -41,89 +41,77 @@ const KNOWLEDGE_RESPONSES: {
 }[] = [
   {
     keywords: ['cost', 'pricing', 'price', 'rate', 'quote', 'budget', 'expensive', 'fee'],
-    reply: `At BITnWIT, we don't believe in hidden fees or bloated agency overhead. We tailor our pricing to your exact scope:
-• **Starter / MVP Sprint:** Typically starts for rapid product validation (2–4 weeks).
-• **Web & Landing Platforms:** Custom modern Next.js/Tailwind sites built for speed and conversion.
-• **Full-Stack / Mobile Apps:** Modular milestone-based sprints for iOS, Android, and web.
-• **Dedicated Retainer:** Ongoing engineering, AI integration, and growth sprints.
+    reply: `We keep pricing simple and based on what your business actually needs:
+• **Business Websites & Landing Pages:** Quoted after reviewing the pages and features you want.
+• **Mobile Apps & Custom Software:** Split into clear project milestones so you know what each stage covers.
+• **Digital Marketing & SEO:** Offered as straightforward monthly support plans.
 
-Every quote includes fixed deliverables, milestones, and direct access to our technical leadership.`,
-    suggestions: ['What are your project timelines?', 'Get an exact quote on WhatsApp'],
+Once we hear your goals, Sandeep or Prateek share a written scope and estimate with no hidden costs.`,
+    suggestions: ['How long does a project take?', 'Get a quote on WhatsApp'],
     action: {
       type: 'whatsapp',
-      label: 'Get a custom quote on WhatsApp',
-      url: 'https://wa.me/918949728810?text=Hi%20BITnWIT!%20I%20would%20like%20to%20discuss%20pricing%20and%20a%20quote%20for%20my%20project.'
+      label: 'Ask for a quote on WhatsApp',
+      url: 'https://wa.me/918949728810?text=Hi%20BITnWit!%20I%20would%20like%20to%20discuss%20pricing%20for%20my%20project.'
     }
   },
   {
     keywords: ['timeline', 'how long', 'duration', 'time', 'delivery', 'deadline', 'turnaround', 'fast'],
-    reply: `We work in lean, focused sprints with weekly deliverables you can test and review:
-• **Design & Prototypes:** 3–7 days for clickable wireframes and user journeys.
-• **MVP / Product Launch:** 2–4 weeks from kick-off to a functional product.
-• **Full Website / Marketing Platform:** 2–3 weeks including SEO and CMS setup.
-• **Custom Software & AI Systems:** 4–8 weeks depending on integration complexity.
-
-You get direct async updates and a live staging preview to track progress in real time.`,
-    suggestions: ['What does an MVP cost?', 'What services do you offer?']
+    reply: `Project timelines depend on scope and complexity:
+• We start by agreeing on a clear feature list and milestone schedule.
+• During the build, we share regular preview links so you can test progress on your phone and computer.
+• Before launch, we test forms, mobile layout, and basic SEO setup carefully.`,
+    suggestions: ['How do you price projects?', 'What services do you offer?']
   },
   {
     keywords: ['service', 'services', 'what do you do', 'offer', 'skills', 'capabilities'],
-    reply: `BITnWIT provides end-to-end digital engineering and growth across 8 core disciplines:
-1. **Web Development:** Next.js, React, high-performance web applications.
-2. **App Development:** Cross-platform mobile (Flutter / React Native) & progressive web apps.
-3. **AI Integration:** Custom LLM workflows, conversational assistants, and automation.
-4. **UI/UX Design:** User flows, interactive prototypes, and scalable design systems.
-5. **SEO & Analytics:** Technical audits, organic search strategy, and conversion tracking.
-6. **Custom Code:** Internal tooling, API integrations, and robust backend services.
-7. **Branding & Strategy:** Visual identity, messaging, and market positioning.
-8. **Digital Marketing:** Lead-generation campaigns and growth funnels.`,
-    suggestions: ['How do you use AI?', 'What does an MVP cost?', 'Talk to White Rabbit on WhatsApp']
+    reply: `BITnWit Technologies Pvt. Ltd. helps growing businesses across 8 practical areas:
+1. **Web Development:** Business websites, online stores, landing pages, and custom web apps.
+2. **Mobile App Development:** Android and iOS apps built with Flutter and native tools.
+3. **Digital Marketing:** Social media management, Meta Ads, Google Ads, and reporting.
+4. **UI/UX Design:** Website and app screen design, wireframes, and redesigns.
+5. **SEO & Analytics:** Website audits, keyword structure, and Google Analytics setup.
+6. **AI & Automation:** Helpful chatbots and repetitive workflow automation.
+7. **Custom Software:** Admin panels, CRMs, dashboards, and internal tools.
+8. **Branding & Strategy:** Logos, visual systems, and practical brand guidelines.`,
+    suggestions: ['How do you use AI?', 'How do you price projects?', 'Talk on WhatsApp']
   },
   {
     keywords: ['ai', 'artificial intelligence', 'assistant', 'chatbot', 'llm', 'automation', 'claude', 'openai', 'gpt'],
-    reply: `AI is baked into everything we build at BITnWIT! We help businesses implement practical AI that solves real problems:
-• **Customer Support Assistants:** Like me! Intelligent, 24/7 guides trained on your business data.
-• **Workflow Automation:** Replacing repetitive manual tasks with smart automations.
-• **Intelligent Search & RAG:** Searching company knowledge bases, PDFs, and internal documents.
-• **AI-Enhanced Products:** Building features with OpenAI, Anthropic Claude, and open-source models.`,
-    suggestions: ['What services do you offer?', 'Build an AI solution for my team'],
+    reply: `We build practical AI tools designed to save your team time without overcomplicating things:
+• **Website Chatbots:** Assistants like me that answer common customer questions from approved info.
+• **Workflow Automation:** Reducing repetitive manual work between enquiry forms, sheets, and tools.
+• **Internal Search Helpers:** Helping teams look up answers inside company documents.`,
+    suggestions: ['What services do you offer?', 'Discuss an AI tool'],
     action: {
       type: 'whatsapp',
-      label: 'Discuss an AI Project',
-      url: 'https://wa.me/918949728810?text=Hi%20BITnWIT!%20I%20am%20interested%20in%20building%20an%20AI%20solution%20for%20my%20business.'
+      label: 'Discuss AI & Automation',
+      url: 'https://wa.me/918949728810?text=Hi%20BITnWit!%20I%20am%20interested%20in%20AI%20or%20workflow%20automation%20for%20my%20business.'
     }
   },
   {
     keywords: ['team', 'founder', 'sandeep', 'prateek', 'who are you', 'about', 'leadership', 'contact'],
-    reply: `BITnWIT is led by technical practitioners, not account managers:
-• **Sandeep Kumar** (Founder): Frontend engineering, mobile applications & product delivery (+91 89497 28810).
-• **Prateek Makwana** (Technical Head): Software architecture, backend systems & technical strategy (+91 96804 37434).
-
-When you work with BITnWIT, you collaborate directly with the senior engineers building your project.`,
-    suggestions: ['Call Sandeep directly', 'Chat on WhatsApp', 'What services do you offer?'],
+    reply: `You work directly with our founders—not layers of sales reps:
+• **Sandeep Kumar** (Founder): Frontend & application development (+91 89497 28810).
+• **Prateek Makwana** (Technical Head): Software development & system architecture (+91 9680437434).`,
+    suggestions: ['Talk directly with the team', 'What services do you offer?'],
     action: {
       type: 'whatsapp',
-      label: 'Connect with Leadership',
-      url: 'https://wa.me/918949728810?text=Hi%20Sandeep%20and%20Prateek!%20I%20would%20like%20to%20connect%20regarding%20a%20project.'
+      label: 'Message on WhatsApp',
+      url: 'https://wa.me/918949728810?text=Hi%20Sandeep%20and%20Prateek!%20I%20would%20like%20to%20discuss%20a%20project.'
     }
   },
   {
     keywords: ['remote', 'location', 'where', 'india', 'office', 'worldwide', 'timezone', 'jaipur', 'delhi'],
-    reply: `We are a remote-first technology studio based in India, operating Pan-India and internationally!
-• **Pan-India Coverage:** Serving startups, businesses, and agencies across all states.
-• **Worldwide Delivery:** Async-friendly documentation, daily updates, and dedicated overlap hours for international clients across Europe, the US, and Asia.`,
-    suggestions: ['What does an MVP cost?', 'Start a conversation']
+    reply: `BITnWit Technologies Pvt. Ltd. is based in India and works remotely with small businesses, manufacturers, and startups across India as well as international clients.`,
+    suggestions: ['How do you price projects?', 'Talk directly with the team']
   },
   {
     keywords: ['portfolio', 'work', 'projects', 'case study', 'examples', 'resumeiq'],
-    reply: `Our recent work includes:
-• **ResumeIQ (Live Product):** An intelligent AI resume workspace with ATS scoring, job description analysis, and live export (deployed at resume-iq-nine-ruby.vercel.app).
-• **Enterprise Service Platforms:** Fast Next.js lead-generation portals.
-• **Mobile MVP Prototypes:** Cross-platform mobile solutions built for rapid user validation.
-• **AI Support Automations:** Self-hosted knowledge assistants and workflow pipelines.
-
-You can inspect all case studies in our /work section!`,
-    suggestions: ['What services do you offer?', 'Discuss my project']
+    reply: `You can explore our work on the /work page:
+• **ResumeIQ (Live Internal Product):** Our live resume analysis and editing web app at resume-iq-nine-ruby.vercel.app.
+• **BITnWit Admin Console (Live Internal Product):** Our custom operations and content dashboard.
+• **Reference Concepts:** Sample builds showing how we design SME websites, mobile MVPs, and AI support workflows.`,
+    suggestions: ['What services do you offer?', 'How do you price projects?']
   }
 ];
 
@@ -136,16 +124,15 @@ function matchResponse(query: string) {
     }
   }
 
-  // Friendly fallback with lead capture
   return {
-    reply: `That sounds like an exciting opportunity! While I'm sharing the essentials here, Sandeep and Prateek can give you exact technical recommendations and an actionable delivery plan.
+    reply: `Thanks for sharing that. Sandeep and Prateek can look at your exact requirements and suggest the simplest way to build it.
 
-Would you like to send your project brief directly to WhatsApp or have a quick 15-minute discovery call?`,
-    suggestions: ['Chat on WhatsApp', 'What does an MVP cost?', 'What services do you offer?'],
+Would you like to send your idea directly on WhatsApp?`,
+    suggestions: ['What services do you offer?', 'How do you price projects?', 'Talk directly with the team'],
     action: {
       type: 'whatsapp' as const,
-      label: 'Continue on WhatsApp with Sandeep',
-      url: `https://wa.me/918949728810?text=${encodeURIComponent(`Hi BITnWIT! I was asking White Rabbit about: "${query}". Can we discuss this?`)}`
+      label: 'Continue on WhatsApp',
+      url: `https://wa.me/918949728810?text=${encodeURIComponent(`Hi BITnWit! I was asking Bitty about: "${query}". Can we discuss this?`)}`
     }
   };
 }
@@ -160,7 +147,7 @@ export default function WhiteRabbitChat() {
     {
       id: 'init-1',
       sender: 'rabbit',
-      text: "Hi! I'm White Rabbit, your AI guide at BITnWIT Technologies.\n\nAsk me anything about our services, pricing models, project timelines, or share your idea and I'll help you plan the next steps!",
+      text: "Hi! I'm Bitty at BITnWit Technologies.\n\nAsk me about our websites, mobile apps, custom software, digital marketing, or how to get started with your idea.",
       timestamp: 'Just now',
       suggestions: INITIAL_SUGGESTIONS
     }

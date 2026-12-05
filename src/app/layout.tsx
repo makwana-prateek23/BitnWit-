@@ -32,12 +32,25 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'BITnWIT | Web, App, AI & Digital Growth', template: '%s | BITnWIT' },
-  description: 'BITnWIT builds websites, applications, AI workflows, brands, and digital growth systems for clients across India and worldwide.',
-  keywords: ['web development India', 'app development company', 'AI integration services', 'UI UX design', 'digital marketing agency India', 'custom software development', 'BITnWIT'],
-  authors: [{ name: 'BITnWIT' }],
-  creator: 'BITnWIT',
-  publisher: 'BITnWIT',
+  title: {
+    default: 'BITnWit | Digital Solutions for Growing Businesses',
+    template: '%s | BITnWit'
+  },
+  description:
+    'BITnWit Technologies Pvt. Ltd. builds business websites, mobile apps, custom software, UI/UX design, SEO, and digital marketing for growing businesses in India and worldwide.',
+  keywords: [
+    'digital solutions for growing businesses',
+    'website development company in India',
+    'mobile app development company',
+    'digital marketing services for small businesses',
+    'custom software development India',
+    'UI UX design services',
+    'SEO services for small businesses',
+    'BITnWit'
+  ],
+  authors: [{ name: 'BITnWit Technologies Pvt. Ltd.' }],
+  creator: 'BITnWit Technologies Pvt. Ltd.',
+  publisher: 'BITnWit Technologies Pvt. Ltd.',
   alternates: { canonical: '/' },
   icons: {
     icon: [
@@ -50,15 +63,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    siteName: 'BITnWIT',
-    title: 'BITnWIT | Innovate, Build, Solve',
-    description: 'Web, app, AI, design, and digital growth services across India and worldwide.',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'BITnWIT: Innovate • Build • Solve' }]
+    siteName: 'BITnWit',
+    title: 'BITnWit | Good Ideas Deserve Good Execution',
+    description:
+      'Websites, mobile apps, custom software, and digital marketing built clearly for growing businesses in India and worldwide.',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'BITnWit: Good ideas deserve good execution' }]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BITnWIT | Web, App, AI & Digital Growth',
-    description: 'Digital products and growth systems for clients across India and worldwide.',
+    title: 'BITnWit | Digital Solutions for Growing Businesses',
+    description: 'Websites, mobile apps, custom software, and digital marketing for startups, SMEs, and manufacturers.',
     images: ['/og-image.jpg']
   },
   robots: {
@@ -71,21 +85,45 @@ export const metadata: Metadata = {
 
 const businessJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'BITnWIT',
-  url: siteUrl,
-  logo: `${siteUrl}/bitnwit-logo.png`,
-  description: 'Web development, app development, AI integration, UI/UX, digital marketing, SEO, branding, and custom software services.',
-  telephone: '+91 89497 28810',
-  sameAs: [
-    'https://www.instagram.com/bitnwit.in',
-    'https://www.linkedin.com/in/sandeep-kumar-0766b7249',
-    'https://github.com/Sandeep1-dev'
-  ],
-  areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
-  founder: { '@type': 'Person', name: 'Sandeep Kumar' },
-  employee: { '@type': 'Person', name: 'Prateek Makwana', jobTitle: 'Technical Head' },
-  knowsAbout: ['Web Development', 'Application Development', 'AI Integration', 'UI/UX Design', 'Digital Marketing', 'SEO', 'Brand Strategy']
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'BITnWit Technologies Pvt. Ltd.',
+      alternateName: 'BITnWit',
+      url: siteUrl,
+      logo: `${siteUrl}/bitnwit-logo.png`,
+      description:
+        'BITnWit builds websites, mobile apps, custom software, UI/UX design, SEO, AI automation, and digital marketing for growing businesses.',
+      telephone: '+91-89497-28810',
+      email: 'Sanbook1.0.0.0@gmail.com',
+      sameAs: [
+        'https://www.instagram.com/bitnwit.in',
+        'https://www.linkedin.com/in/sandeep-kumar-0766b7249',
+        'https://github.com/Sandeep1-dev'
+      ],
+      areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
+      founder: { '@type': 'Person', name: 'Sandeep Kumar' },
+      employee: { '@type': 'Person', name: 'Prateek Makwana', jobTitle: 'Technical Head' },
+      knowsAbout: [
+        'Web Development',
+        'Mobile App Development',
+        'Digital Marketing',
+        'UI/UX Design',
+        'SEO & Analytics',
+        'AI & Automation',
+        'Custom Software Development',
+        'Branding & Strategy'
+      ]
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'BITnWit',
+      publisher: { '@id': `${siteUrl}/#organization` }
+    }
+  ]
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

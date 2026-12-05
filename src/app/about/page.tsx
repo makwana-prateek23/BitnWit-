@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { team } from '../../data/content';
 import { AiOutlinePhone, AiOutlineArrowRight } from 'react-icons/ai';
 import Reveal from '../../components/Reveal';
+import JsonLd from '../../components/JsonLd';
 import {
   AnimatedRays,
   PerspectiveGrid,
@@ -17,10 +18,19 @@ import {
   type AvatarPerson
 } from '../../components/vengeance';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+
 export const metadata: Metadata = {
-  title: 'About Us | BITnWIT',
+  title: 'About BITnWit Technologies Pvt. Ltd. | Our Team & Approach',
   description:
-    'Meet BITnWIT, our leadership, approach, and remote-first process for delivering digital projects across India and worldwide.',
+    'A small team with a practical approach. Meet Sandeep Kumar and Prateek Makwana at BITnWit Technologies Pvt. Ltd. and see how we build websites, apps, and software.',
+  keywords: [
+    'BITnWit Technologies Pvt. Ltd.',
+    'about BITnWit',
+    'software development team India',
+    'Sandeep Kumar BITnWit',
+    'Prateek Makwana BITnWit'
+  ],
   alternates: { canonical: '/about' }
 };
 
@@ -29,41 +39,65 @@ const principles: HighlightCell[] = [
     id: 'p1',
     index: '01',
     eyebrow: 'Clarity',
-    title: 'Clarity over complexity',
+    title: 'Plain English over jargon',
     description:
-      'We turn broad business goals into clear sprint priorities, practical scopes, and architectural decisions everyone can understand.'
+      'We explain technical options in simple terms so you always know what is being built, why it matters, and what it costs.'
   },
   {
     id: 'p2',
     index: '02',
-    eyebrow: 'Leadership',
-    title: 'Senior attention',
+    eyebrow: 'Direct Team',
+    title: 'Talk straight to the builders',
     description:
-      'Strategy, design, and engineering stay close together, with direct access to the technical founders doing the work.'
+      'You collaborate directly with Sandeep and Prateek—not layers of sales reps or account managers passing messages along.'
   },
   {
     id: 'p3',
     index: '03',
-    eyebrow: 'Momentum',
-    title: 'Visible weekly progress',
+    eyebrow: 'Visibility',
+    title: 'Progress you can actually see',
     description:
-      'Work moves in focused iterations with deployable staging builds, so you review real progress instead of slide decks.'
+      'Instead of waiting months for a big reveal, we share working links and design previews regularly so adjustments happen early.'
   },
   {
     id: 'p4',
     index: '04',
-    eyebrow: 'Foundations',
-    title: 'Built to scale cleanly',
+    eyebrow: 'Ownership',
+    title: 'Clean handover after launch',
     description:
-      'Modular TypeScript, tested APIs, and tokenized UI foundations that help your team launch today and grow tomorrow.'
+      'We write clean, maintainable code and hand over your repository, domains, and design files cleanly with no vendor lock-in.'
   }
 ];
 
 const processSteps: HighlightCell[] = [
-  { id: 'm1', index: '01', eyebrow: 'Phase 1', title: 'Discover', description: 'Goals, audience research, constraints, and measurable metrics.' },
-  { id: 'm2', index: '02', eyebrow: 'Phase 2', title: 'Define', description: 'Architecture blueprints, priorities, milestone scope, and sprint plan.' },
-  { id: 'm3', index: '03', eyebrow: 'Phase 3', title: 'Design & Build', description: 'Collaborative two-week sprints with live staging deployments.' },
-  { id: 'm4', index: '04', eyebrow: 'Phase 4', title: 'Launch & Scale', description: 'Production deployment, Core Web Vitals tuning, and analytics.' }
+  {
+    id: 'm1',
+    index: '01',
+    eyebrow: 'Step 1',
+    title: 'Listen & Scope',
+    description: 'We learn about your customers, daily workflow, and goals, then agree on a written plan.'
+  },
+  {
+    id: 'm2',
+    index: '02',
+    eyebrow: 'Step 2',
+    title: 'Design & Flow',
+    description: 'We outline pages or mobile screens so you can review the experience before coding begins.'
+  },
+  {
+    id: 'm3',
+    index: '03',
+    eyebrow: 'Step 3',
+    title: 'Build & Test',
+    description: 'We write the website, app, or software in steady steps and share test links with you.'
+  },
+  {
+    id: 'm4',
+    index: '04',
+    eyebrow: 'Step 4',
+    title: 'Launch & Support',
+    description: 'We publish on your domain, verify mobile usability and SEO tags, and support future updates.'
+  }
 ];
 
 const leadershipAvatars: AvatarPerson[] = team.map((person) => ({
@@ -75,9 +109,28 @@ const leadershipAvatars: AvatarPerson[] = team.map((person) => ({
 }));
 
 export default function AboutPage() {
+  const aboutSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'About Us', item: `${siteUrl}/about` }
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About BITnWit Technologies Pvt. Ltd.',
+      url: `${siteUrl}/about`,
+      mainEntity: { '@id': `${siteUrl}/#organization` }
+    }
+  ];
+
   return (
     <main className="min-h-screen overflow-x-clip transition-colors duration-200">
-      {/* BORDERLESS HERO */}
+      <JsonLd data={aboutSchema} />
+
       <AnimatedRays className="border-b border-[#14213D]/14 dark:border-white/12">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-20 pb-16 lg:pb-24">
           <div className="grid lg:grid-cols-[1.15fr_.85fr] gap-12 items-center">
@@ -92,22 +145,22 @@ export default function AboutPage() {
 
               <h1 className="font-display hero-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-[#14213D] dark:text-white leading-[1.06]">
                 <StaggerText
-                  text="A digital engineering partner built for forward motion."
-                  highlightWords={['forward', 'motion.']}
+                  text="A small team with a practical approach."
+                  highlightWords={['practical', 'approach.']}
                 />
               </h1>
 
               <p className="text-base sm:text-xl text-slate-700 dark:text-[#F4EEE1]/80 leading-relaxed max-w-2xl">
-                BITnWIT combines product strategy, design systems, software engineering, and practical AI automation—headquartered in India and partnering with teams globally.
+                BITnWit Technologies Pvt. Ltd. helps growing businesses build dependable websites, mobile apps, custom software, and marketing systems. Good ideas deserve good execution—without unnecessary hype.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <AnimatedButton href="/contact">
-                  <span>Work With Us</span>
+                  <span>Let&apos;s Talk</span>
                   <AiOutlineArrowRight size={15} />
                 </AnimatedButton>
                 <LiquidButton href="/work">
-                  <span>Explore Selected Work</span>
+                  <span>Explore Our Work</span>
                 </LiquidButton>
               </div>
             </div>
@@ -116,14 +169,14 @@ export default function AboutPage() {
               <div className="relative overflow-hidden rounded-2xl border border-[#14213D]/15 dark:border-white/15 p-3 bg-white/70 dark:bg-white/[0.04]">
                 <Image
                   src="/mascot-about.jpg"
-                  alt="Bitty ideating with tablet and lightbulb"
+                  alt="Bitty the BITnWit mascot working on digital ideas"
                   width={340}
                   height={340}
                   className="mx-auto rounded-xl object-contain max-h-[300px]"
                 />
               </div>
               <p className="font-mono text-xs text-slate-600 dark:text-[#F4EEE1]/70">
-                &ldquo;We innovate with purpose, build with precision, and solve with empathy.&rdquo;
+                Good ideas deserve good execution.
               </p>
             </Reveal>
           </div>
@@ -131,50 +184,50 @@ export default function AboutPage() {
       </AnimatedRays>
 
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 space-y-24 lg:space-y-28 py-20 lg:py-24">
-        {/* OPERATING PRINCIPLES — HIGHLIGHT GRID */}
+        {/* WHAT CLIENTS CAN EXPECT / VALUES */}
         <Reveal as="section" className="space-y-8">
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-[#D7263D] uppercase">
               <span className="h-[2px] w-6 bg-[#D7263D]" />
-              <span>01 / Principles</span>
+              <span>01 / Our Working Principles</span>
             </div>
             <h2 className="text-3xl font-extrabold sm:text-5xl text-[#14213D] dark:text-white tracking-tight">
-              Small enough to care. Experienced enough to deliver.
+              What you can expect when working with us
             </h2>
           </div>
 
           <HighlightGrid cells={principles} columns={2} />
         </Reveal>
 
-        {/* METHODOLOGY — HIGHLIGHT GRID */}
+        {/* HOW WE APPROACH PROJECTS */}
         <Reveal as="section" className="space-y-8">
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-[#D7263D] uppercase">
               <span className="h-[2px] w-6 bg-[#D7263D]" />
-              <span>02 / Methodology</span>
+              <span>02 / How We Approach Projects</span>
             </div>
             <h2 className="text-3xl font-extrabold sm:text-5xl text-[#14213D] dark:text-white tracking-tight">
-              One transparent process from discovery to outcome.
+              Simple steps from idea to launch
             </h2>
           </div>
 
           <HighlightGrid cells={processSteps} columns={4} />
         </Reveal>
 
-        {/* LEADERSHIP — HAIRLINE EDITORIAL ROWS (NO BOXED CARDS) */}
+        {/* OUR TEAM */}
         <Reveal as="section" className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-[#D7263D] uppercase">
                 <span className="h-[2px] w-6 bg-[#D7263D]" />
-                <span>03 / Leadership</span>
+                <span>03 / Our Team</span>
               </div>
               <h2 className="text-3xl font-extrabold sm:text-5xl text-[#14213D] dark:text-white tracking-tight">
-                The practitioners behind the work.
+                The people behind BITnWit
               </h2>
             </div>
             <p className="text-sm text-slate-600 dark:text-[#F4EEE1]/70 max-w-md">
-              Direct technical collaboration without non-technical middlemen.
+              Direct technical communication from your first call through launch and maintenance.
             </p>
           </div>
 
@@ -212,21 +265,21 @@ export default function AboutPage() {
         </Reveal>
       </div>
 
-      {/* GLOBAL REACH DARK BAND */}
+      {/* GLOBAL REACH */}
       <PerspectiveGrid className="bg-[#0B0B0C] dark:bg-[#14213D]/35 text-white border-y border-white/12 py-20 text-center">
         <div className="mx-auto max-w-3xl px-4 space-y-6">
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#D7263D]">
-            Pan-India · Global Remote
+            Based in India · Working Worldwide
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
-            <FlipText>Great engineering has no pin code.</FlipText>
+            <FlipText>Built for businesses everywhere.</FlipText>
           </h2>
           <p className="text-base text-[#F4EEE1]/80 max-w-2xl mx-auto leading-relaxed">
-            Clear async pull requests, scheduled timezone overlap hours, and weekly live Vercel staging reviews keep teams in India and worldwide aligned.
+            We partner remotely with businesses across India and international time zones through regular check-ins, shared preview links, and clear written updates.
           </p>
           <div className="pt-2">
             <AnimatedButton href="/contact">
-              <span>Start a Conversation</span>
+              <span>Let&apos;s Talk</span>
               <AiOutlineArrowRight size={15} />
             </AnimatedButton>
           </div>

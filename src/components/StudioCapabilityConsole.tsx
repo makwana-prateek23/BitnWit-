@@ -34,108 +34,105 @@ const capabilities: Capability[] = [
   {
     id: 'web',
     icon: LuGlobe,
-    name: 'Web Platforms',
-    shortTag: '01 · Web',
-    headline: 'High-speed websites built to turn visitors into paying customers.',
+    name: 'Web Development',
+    shortTag: '01 · Websites',
+    headline: 'A better website for your business.',
     summary:
-      'We design and code clean, ultra-fast web platforms using Next.js and TypeScript. No bloated page builders, no slow plugins. Your pages load in under a second and look sharp on every phone and screen.',
-    audience: 'Growing businesses, ecommerce stores, and service companies that need a website that actually sells.',
-    timeline: '2 to 4 weeks',
-    stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Vercel Edge'],
+      'We build clear, fast websites, online stores, landing pages, and web applications. Everything works smoothly on mobile phones and helps visitors understand your business quickly.',
+    audience: 'Small businesses, manufacturing companies, and service teams that want a website customers trust.',
+    timeline: 'Depends on scope',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
     deliverables: [
-      'Mobile-first responsive design tested on real devices',
-      'Clean SEO structure and Google Search Console indexation',
-      'Sub-second page loading speed (95+ Lighthouse score)',
-      'Easy content management so you can update text and images yourself'
+      'Business websites and product catalogues',
+      'E-commerce storefronts and landing pages',
+      'Clean SEO page structure and mobile responsiveness',
+      'Easy content updates and ongoing maintenance'
     ],
     href: '/services/web-development',
-    whatsappMessage: 'Hi BITnWit! I am interested in building a high-speed website for my business.'
+    whatsappMessage: 'Hi BITnWit! I would like to discuss building a website for my business.'
   },
   {
     id: 'app',
     icon: LuSmartphone,
     name: 'Mobile Apps',
     shortTag: '02 · Apps',
-    headline: 'Fluid mobile applications people enjoy using every day.',
+    headline: 'Turn your idea into an app.',
     summary:
-      'Launch on both the Apple App Store and Google Play from a single, reliable codebase. We build with Flutter and React Native so you get native performance, offline sync, and push notifications without paying double the cost.',
-    audience: 'Founders building a new digital product or businesses bringing their services to mobile.',
-    timeline: '4 to 8 weeks',
-    stack: ['Flutter', 'React Native', 'Firebase', 'SQLite Offline', 'Store Deployment'],
+      'We design and build Android and iOS apps using Flutter and modern native frameworks—so your users get a smooth experience on both phones without maintaining two completely separate codebases.',
+    audience: 'Founders launching a new product or businesses bringing their services to mobile customers.',
+    timeline: 'Milestone-based',
+    stack: ['Flutter', 'React Native', 'Firebase', 'SQLite', 'App Store & Play Store'],
     deliverables: [
-      'Apple App Store & Google Play Store compliance and launch',
-      'Smooth animations and intuitive navigation for iOS and Android',
-      'Offline data caching and instant push notifications',
-      'Secure login via phone OTP, Google, and Apple ID'
+      'Android and iOS mobile app development',
+      'Clickable screen designs before coding starts',
+      'Secure user login, push notifications, and backend APIs',
+      'Guidance for Google Play Store and Apple App Store release'
     ],
     href: '/services/app-development',
-    whatsappMessage: 'Hi BITnWit! I want to discuss building a mobile app for iOS and Android.'
+    whatsappMessage: 'Hi BITnWit! I want to talk about building a mobile app.'
   },
   {
     id: 'ai',
     icon: LuCpu,
-    name: 'Applied AI',
-    shortTag: '03 · AI',
-    headline: 'Practical AI tools that save hours of manual work every week.',
+    name: 'AI & Automation',
+    shortTag: '03 · AI Tools',
+    headline: 'Spend less time on repetitive tasks.',
     summary:
-      'We build custom AI assistants that know your business inside and out. From answering repetitive customer questions 24/7 to searching internal company documents and automating repetitive back-office tasks.',
-    audience: 'Companies spending too much staff time answering the same questions or processing repetitive requests.',
-    timeline: '2 to 4 weeks',
-    stack: ['OpenAI API', 'Claude 3.5', 'Custom RAG', 'Vector Search', 'LangChain'],
+      'We build practical website chatbots, internal document search helpers, and workflow automations using approved company information—helping small teams respond faster without extra manual work.',
+    audience: 'Growing teams spending hours replying to the same questions or copying details between tools.',
+    timeline: 'Scoped by workflow',
+    stack: ['OpenAI', 'Claude', 'Custom Chatbots', 'Workflow Automation'],
     deliverables: [
-      '24/7 automated customer support assistant trained on your FAQs and data',
-      'Internal knowledge search across PDFs, spreadsheets, and documents',
-      'Human-in-the-loop controls so you always stay in total command',
-      'Real-time analytics showing conversations and hours saved'
+      'Website chat assistants using your approved FAQs',
+      'Workflow automation between forms, sheets, and CRMs',
+      'Document and knowledge-base search helpers',
+      'Clear handoff to WhatsApp or your team when needed'
     ],
     href: '/services/ai-integration',
-    whatsappMessage: 'Hi BITnWit! I want to explore how practical AI can automate work in my business.'
+    whatsappMessage: 'Hi BITnWit! I want to explore practical AI and automation for my business.'
   },
   {
     id: 'design',
     icon: LuLayers,
-    name: 'UI/UX & Growth',
-    shortTag: '04 · Design',
-    headline: 'Intuitive product designs that make complex software simple to use.',
+    name: 'UI/UX & Marketing',
+    shortTag: '04 · Design & Growth',
+    headline: 'Make every interaction easier—and reach the right people.',
     summary:
-      'We map user journeys, craft clickable prototypes in Figma, and build scalable design systems. Every layout, button, and interaction is engineered to maximize usability and customer retention.',
-    audience: 'Startups preparing for launch or existing platforms needing a professional, modern redesign.',
-    timeline: '1 to 3 weeks',
-    stack: ['Figma', 'Interactive Prototypes', 'Design Systems', 'User Testing', 'WCAG 2.2 AA'],
+      'From redesigning confusing websites and app screens to running focused Meta Ads, Google Ads, and SEO audits, we help your business look clear and attract real customer enquiries.',
+    audience: 'Businesses updating an old online presence or launching campaigns to bring in steady leads.',
+    timeline: 'Design & monthly plans',
+    stack: ['Figma', 'Google Analytics 4', 'Technical SEO', 'Meta & Google Ads'],
     deliverables: [
-      'Clickable mobile & desktop prototypes you can test on your phone',
-      'Complete component design system with reusable UI tokens',
-      'User flow mapping and conversion funnel optimization',
-      'Developer handoff with precise spacing, typography, and states'
+      'Website and mobile app UI/UX design & redesigns',
+      'Wireframes, clickable prototypes, and brand guidelines',
+      'Technical SEO audits and keyword organization',
+      'Paid advertising setup and plain-English reporting'
     ],
     href: '/services/ui-ux-design',
-    whatsappMessage: 'Hi BITnWit! I want to discuss UI/UX product design and design systems.'
+    whatsappMessage: 'Hi BITnWit! I want to discuss UI/UX design, SEO, or digital marketing.'
   },
   {
     id: 'backend',
     icon: LuServer,
-    name: 'Custom APIs',
-    shortTag: '05 · Systems',
-    headline: 'Reliable backend software tailored to your exact business rules.',
+    name: 'Custom Software',
+    shortTag: '05 · Custom Tools',
+    headline: 'Software that works the way you do.',
     summary:
-      'When off-the-shelf software cannot fit your operations, we build custom databases, internal dashboards, and automated integrations between your CRM, billing, and inventory systems.',
-    audience: 'Teams that have outgrown spreadsheets and need a unified system that never crashes.',
-    timeline: '3 to 6 weeks',
-    stack: ['Node.js', 'Python', 'PostgreSQL', 'Docker', 'REST / GraphQL'],
+      'When spreadsheets or standard apps cannot keep up with how your business operates, we build tailored admin panels, CRMs, inventory dashboards, and backend APIs built around your exact workflow.',
+    audience: 'Manufacturers, distributors, and service companies replacing scattered spreadsheets with one system.',
+    timeline: 'Phased delivery',
+    stack: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'REST APIs'],
     deliverables: [
-      'Tailored internal portals and dashboards for your employees',
-      'Secure database design with automated daily backups',
-      'Seamless API integrations with payment gateways, CRMs, and ERPs',
-      'Complete documentation and 100% transfer of all source code'
+      'Custom admin panels and business management dashboards',
+      'Bespoke CRM and order-tracking tools',
+      'API integrations with billing, payments, and existing software',
+      'Full source code handover and clear documentation'
     ],
     href: '/services/custom-code',
-    whatsappMessage: 'Hi BITnWit! I need custom backend software and system integrations.'
+    whatsappMessage: 'Hi BITnWit! I need custom software or an internal dashboard for my business.'
   }
 ];
 
-/**
- * Borderless Editorial Capability Switcher (No Boxed Cards)
- */
 export default function StudioCapabilityConsole() {
   const [activeId, setActiveId] = useState<string>('web');
   const prefersReducedMotion = useReducedMotion();
@@ -154,10 +151,9 @@ export default function StudioCapabilityConsole() {
 
   return (
     <div className="w-full border-t border-[#14213D]/15 dark:border-white/15">
-      {/* Hairline-separated Discipline Tab Bar (Zero outer card box) */}
       <div
         role="tablist"
-        aria-label="Engineering capabilities"
+        aria-label="What BITnWit builds"
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-b border-[#14213D]/15 dark:border-white/15"
       >
         {capabilities.map((cap, index) => {
@@ -201,7 +197,6 @@ export default function StudioCapabilityConsole() {
         })}
       </div>
 
-      {/* Borderless Two-Column Editorial Presentation */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeCap.id}
@@ -214,7 +209,6 @@ export default function StudioCapabilityConsole() {
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           className="grid gap-10 lg:grid-cols-12 lg:divide-x lg:divide-[#14213D]/15 dark:lg:divide-white/15 py-8 sm:py-12"
         >
-          {/* Left Column: Headline, Description, Best For & Stack */}
           <div className="lg:col-span-7 lg:pr-10 space-y-6">
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#14213D] dark:text-white leading-[1.15]">
               {activeCap.headline}
@@ -226,7 +220,7 @@ export default function StudioCapabilityConsole() {
 
             <div className="border-l-2 border-[#D7263D] pl-4 py-1">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#D7263D]">
-                Ideal for
+                Helpful for
               </span>
               <p className="mt-1 text-sm text-[#14213D] dark:text-[#F4EEE1]/90 font-medium">
                 {activeCap.audience}
@@ -235,7 +229,7 @@ export default function StudioCapabilityConsole() {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
               <span className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#F4EEE1]/55">
-                Stack:
+                Tools we use:
               </span>
               {activeCap.stack.map((tech) => (
                 <span
@@ -248,12 +242,11 @@ export default function StudioCapabilityConsole() {
             </div>
           </div>
 
-          {/* Right Column: Hairline Deliverables List + Vengeance UI Buttons */}
           <div className="lg:col-span-5 lg:pl-10 flex flex-col justify-between space-y-8">
             <div>
               <div className="flex items-center justify-between border-b border-[#14213D]/15 dark:border-white/15 pb-3">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#14213D] dark:text-[#F4EEE1]">
-                  What you receive
+                  What is included
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#D7263D]">
                   <LuClock size={13} />
@@ -277,11 +270,11 @@ export default function StudioCapabilityConsole() {
                 external
               >
                 <AiOutlineWhatsApp size={17} />
-                <span>Discuss on WhatsApp</span>
+                <span>Let&apos;s Talk on WhatsApp</span>
               </AnimatedButton>
 
               <LiquidButton href={activeCap.href}>
-                <span>Full details</span>
+                <span>Explore {activeCap.name}</span>
                 <LuArrowRight size={14} />
               </LiquidButton>
             </div>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { findPost, posts } from '../../../data/content';
+import JsonLd from '../../../components/JsonLd';
 import { LuClock, LuArrowLeft } from 'react-icons/lu';
 import { AiOutlineWhatsApp, AiOutlineArrowRight } from 'react-icons/ai';
 import {
@@ -14,6 +15,8 @@ import {
   FlipText
 } from '../../../components/vengeance';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -24,7 +27,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = findPost(params.slug);
   return post
     ? {
-        title: `${post.title} | BITnWIT Insights`,
+        title: `${post.title} | BITnWit Blog`,
         description: post.excerpt,
         alternates: { canonical: `/blog/${post.slug}` },
         openGraph: {
@@ -38,14 +41,38 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 const WHATSAPP_URL =
-  'https://wa.me/918949728810?text=Hi%20BITnWIT!%20I%20would%20like%20to%20discuss%20your%20insights.';
+  'https://wa.me/918949728810?text=Hi%20BITnWit!%20I%20was%20reading%20your%20article%20and%20would%20like%20to%20talk.';
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = findPost(params.slug);
   if (!post) notFound();
 
+  const articleSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: `${siteUrl}/blog/${post.slug}` }
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      image: `${siteUrl}${post.image}`,
+      publisher: { '@id': `${siteUrl}/#organization` },
+      author: { '@type': 'Organization', name: 'BITnWit Technologies Pvt. Ltd.' },
+      url: `${siteUrl}/blog/${post.slug}`
+    }
+  ];
+
   return (
     <main className="min-h-screen overflow-x-clip transition-colors duration-200">
+      <JsonLd data={articleSchema} />
+
       <AnimatedRays className="border-b border-[#14213D]/14 dark:border-white/12">
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-8 pt-10 sm:pt-14 pb-16 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#14213D]/12 dark:border-white/12 pb-5">
@@ -71,7 +98,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           </h1>
 
           <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#F4EEE1]/60">
-            Published {post.date} by BITnWIT Engineering
+            {post.date} · BITnWit Team
           </p>
 
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#14213D]/5 dark:bg-white/5 mt-6">
@@ -104,11 +131,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <PerspectiveGrid className="bg-[#0B0B0C] dark:bg-[#14213D]/35 text-white border-y border-white/12 py-20 text-center">
         <div className="mx-auto max-w-3xl px-4 space-y-6">
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white">
-            <FlipText>Discuss this topic with us.</FlipText>
+            <FlipText>Want to talk about your project?</FlipText>
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <AnimatedButton href="/contact">
-              <span>Start a Project</span>
+              <span>Contact Us</span>
               <AiOutlineArrowRight size={15} />
             </AnimatedButton>
             <LiquidButton href={WHATSAPP_URL} external className="border-white/30 text-white hover:bg-white hover:text-[#0B0B0C]">

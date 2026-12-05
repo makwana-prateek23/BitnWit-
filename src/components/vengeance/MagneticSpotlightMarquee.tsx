@@ -21,12 +21,12 @@ interface MarqueeItem {
 }
 
 const defaultItems: MarqueeItem[] = [
-  { label: 'Web Platforms', category: 'Next.js 14', href: '/services/web-development', icon: LuGlobe },
-  { label: 'Mobile Apps', category: 'iOS & Android', href: '/services/app-development', icon: LuSmartphone },
-  { label: 'Applied AI', category: 'RAG & Agents', href: '/services/ai-integration', icon: LuCpu },
-  { label: 'UI/UX Systems', category: 'Design Tokens', href: '/services/ui-ux-design', icon: LuLayers },
-  { label: 'Custom APIs', category: 'Node & SQL', href: '/services/custom-code', icon: LuServer },
-  { label: 'Growth & SEO', category: 'Core Web Vitals', href: '/services/seo-analytics', icon: LuSparkles }
+  { label: 'Web Development', category: 'Websites', href: '/services/web-development', icon: LuGlobe },
+  { label: 'Mobile App Development', category: 'Android & iOS', href: '/services/app-development', icon: LuSmartphone },
+  { label: 'AI & Automation', category: 'Chatbots & Tools', href: '/services/ai-integration', icon: LuCpu },
+  { label: 'UI/UX Design', category: 'Web & Mobile UI', href: '/services/ui-ux-design', icon: LuLayers },
+  { label: 'Custom Software', category: 'Dashboards & CRM', href: '/services/custom-code', icon: LuServer },
+  { label: 'SEO & Digital Marketing', category: 'Search & Ads', href: '/services/seo-analytics', icon: LuSparkles }
 ];
 
 /**

@@ -17,23 +17,23 @@ import { LineHoverLink } from './vengeance/LineHoverLink';
 const engineeringServices = [
   { label: 'Web Development', href: '/services/web-development' },
   { label: 'Mobile App Development', href: '/services/app-development' },
-  { label: 'AI Integration & Automation', href: '/services/ai-integration' },
-  { label: 'Custom Engineering & APIs', href: '/services/custom-code' }
+  { label: 'AI & Automation', href: '/services/ai-integration' },
+  { label: 'Custom Software', href: '/services/custom-code' }
 ];
 
 const growthServices = [
-  { label: 'Digital Marketing & Growth', href: '/services/digital-marketing' },
-  { label: 'UI/UX & Product Design', href: '/services/ui-ux-design' },
-  { label: 'SEO & Growth Analytics', href: '/services/seo-analytics' },
+  { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'UI/UX Design', href: '/services/ui-ux-design' },
+  { label: 'SEO & Analytics', href: '/services/seo-analytics' },
   { label: 'Branding & Strategy', href: '/services/branding-strategy' }
 ];
 
 const companyLinks = [
   { label: 'About Us', href: '/about' },
-  { label: 'Selected Work & Case Studies', href: '/work' },
-  { label: 'Clients & Collaborations', href: '/clients' },
+  { label: 'Our Work', href: '/work' },
+  { label: 'Who We Work With', href: '/clients' },
   { label: 'Insights & Blog', href: '/blog' },
-  { label: 'Contact & Sprints', href: '/contact' }
+  { label: 'Contact Us', href: '/contact' }
 ];
 
 const socials = [
@@ -101,12 +101,11 @@ export default function Footer() {
               </Link>
 
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-white">
-                Innovate <span className="text-white/50">/</span> Build{' '}
-                <span className="text-[#D7263D]">/ Solve</span>
+                Good ideas deserve <span className="text-[#D7263D]">good execution.</span>
               </p>
 
               <p className="max-w-sm text-xs sm:text-sm leading-relaxed text-[#F4EEE1]/70">
-                A modern software engineering and digital technology studio. Websites, mobile apps, and practical AI built directly by senior engineers.
+                BITnWit Technologies Pvt. Ltd. builds practical websites, mobile apps, custom software, and digital marketing for growing businesses in India and worldwide.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">

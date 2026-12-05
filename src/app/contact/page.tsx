@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { AiFillGithub, AiFillInstagram, AiFillLinkedin, AiOutlinePhone, AiOutlineWhatsApp } from 'react-icons/ai';
+import { AiFillGithub, AiFillInstagram, AiFillLinkedin, AiOutlineMail, AiOutlinePhone, AiOutlineWhatsApp } from 'react-icons/ai';
 import WhatsAppContactForm from '../../components/WhatsAppContactForm';
 import TalkToRabbitButton from '../../components/TalkToRabbitButton';
+import JsonLd from '../../components/JsonLd';
 import { contactTeam as team } from '../../data/content';
-import { LuSparkles, LuClock } from 'react-icons/lu';
+import { LuSparkles, LuGlobe } from 'react-icons/lu';
 import {
   AnimatedRays,
   AnimatedButton,
@@ -13,10 +14,18 @@ import {
   AsciiGlitchRipple
 } from '../../components/vengeance';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bitnwit.com';
+
 export const metadata: Metadata = {
-  title: 'Contact BITnWIT | Start a Project',
+  title: 'Contact BITnWit | Discuss Your Website, App or Marketing Project',
   description:
-    'Start a web, app, AI, design, or digital growth project with BITnWIT. Available across India and internationally.',
+    'Let’s talk about your next project. Contact BITnWit Technologies Pvt. Ltd. via WhatsApp, email, phone, or our project enquiry form.',
+  keywords: [
+    'contact BITnWit',
+    'hire website developer India',
+    'app development enquiry India',
+    'BITnWit contact number'
+  ],
   alternates: { canonical: '/contact' }
 };
 
@@ -27,12 +36,31 @@ const socials = [
 ];
 
 const WHATSAPP_URL =
-  'https://wa.me/918949728810?text=Hi%20BITnWIT!%20I%20would%20like%20to%20discuss%20a%20project.';
+  'https://wa.me/918949728810?text=Hi%20BITnWit!%20I%20would%20like%20to%20talk%20about%20a%20project.';
 
 export default function ContactPage() {
+  const contactSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Contact Us', item: `${siteUrl}/contact` }
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: 'Contact BITnWit Technologies Pvt. Ltd.',
+      url: `${siteUrl}/contact`,
+      mainEntity: { '@id': `${siteUrl}/#organization` }
+    }
+  ];
+
   return (
     <main className="min-h-screen overflow-x-clip transition-colors duration-200">
-      {/* BORDERLESS HERO */}
+      <JsonLd data={contactSchema} />
+
       <AnimatedRays className="border-b border-[#14213D]/14 dark:border-white/12">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-20 pb-16">
           <div className="grid lg:grid-cols-[1.15fr_.85fr] gap-12 items-center">
@@ -44,13 +72,13 @@ export default function ContactPage() {
 
               <h1 className="font-display hero-heading text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-[#14213D] dark:text-white leading-[1.06]">
                 <StaggerText
-                  text="Let’s start with an honest conversation."
-                  highlightWords={['honest', 'conversation.']}
+                  text="Let’s talk about your next project."
+                  highlightWords={['next', 'project.']}
                 />
               </h1>
 
               <p className="max-w-xl text-base sm:text-xl text-slate-700 dark:text-[#F4EEE1]/80 leading-relaxed">
-                Based in India and operating Pan-India and globally. Call our technical founders directly or submit your brief below for a 24-hour architectural estimate.
+                Tell us what your business wants to build or improve. Reach out on WhatsApp, send an email, call our team directly, or use the project form below.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -62,7 +90,7 @@ export default function ContactPage() {
                 <TalkToRabbitButton>
                   <CornerButton>
                     <LuSparkles size={14} className="text-[#D7263D]" />
-                    <span>Ask Bitty AI</span>
+                    <span>Ask Bitty First</span>
                   </CornerButton>
                 </TalkToRabbitButton>
               </div>
@@ -72,14 +100,14 @@ export default function ContactPage() {
               <div className="relative h-40 w-40 overflow-hidden rounded-full border border-[#14213D]/15 dark:border-white/15 bg-white/80 dark:bg-white/[0.04] p-2">
                 <Image
                   src="/mascot-contact.jpg"
-                  alt="Bitty AI Assistant ready to help"
+                  alt="Bitty the BITnWit mascot ready to help with project enquiries"
                   width={240}
                   height={240}
                   className="h-full w-full rounded-full object-contain"
                 />
               </div>
               <p className="font-mono text-xs uppercase tracking-widest text-[#D7263D] font-bold">
-                Instant AI Scoping Available
+                Simple &amp; Direct Support
               </p>
             </div>
           </div>
@@ -87,11 +115,11 @@ export default function ContactPage() {
       </AnimatedRays>
 
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 py-16 lg:py-24 space-y-20">
-        {/* DIRECT LEADERSHIP — HAIRLINE ROWS (NO BOXES) */}
+        {/* DIRECT CONTACTS */}
         <section className="space-y-6">
           <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-widest text-[#D7263D] uppercase">
             <span className="h-[2px] w-6 bg-[#D7263D]" />
-            <span>01 / Direct Leadership</span>
+            <span>01 / Direct Contacts</span>
           </div>
 
           <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#14213D]/15 dark:divide-white/15 border-y border-[#14213D]/15 dark:border-white/15">
@@ -107,7 +135,7 @@ export default function ContactPage() {
                     {person.initials}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-bold text-lg text-[#14213D] dark:text-white">{person.name}</h3>
+                    <h2 className="font-bold text-lg text-[#14213D] dark:text-white">{person.name}</h2>
                     <p className="font-mono text-xs text-[#D7263D] uppercase">{person.role}</p>
                     <p className="text-xs text-slate-600 dark:text-[#F4EEE1]/65 truncate">
                       {person.specialties.join(' · ')}
@@ -127,25 +155,32 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* FORM & STUDIO RHYTHM — OPEN TWO-COLUMN SPLIT */}
+        {/* FORM & INFO */}
         <section className="grid gap-12 lg:grid-cols-[.7fr_1.3fr] lg:divide-x divide-[#14213D]/15 dark:divide-white/15">
           <aside className="space-y-8 lg:pr-10">
             <div className="space-y-3 border-b border-[#14213D]/12 dark:border-white/12 pb-6">
               <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#D7263D]">
-                <LuClock size={13} />
-                <span>Operating Rhythm</span>
+                <LuGlobe size={13} />
+                <span>How We Work</span>
               </div>
               <h2 className="text-2xl font-extrabold text-[#14213D] dark:text-white">
-                India · Remote-First Studio
+                India &amp; Remote Worldwide
               </h2>
               <p className="text-sm text-slate-700 dark:text-[#F4EEE1]/75 leading-relaxed">
-                Monday to Saturday · 9:00 AM to 7:00 PM IST (Global timezone overlap by appointment).
+                BITnWit Technologies Pvt. Ltd. works with businesses across India as well as international teams.
               </p>
+              <a
+                href="mailto:Sanbook1.0.0.0@gmail.com"
+                className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-[#14213D] dark:text-[#F4EEE1] hover:text-[#D7263D] transition-colors"
+              >
+                <AiOutlineMail size={16} className="text-[#D7263D]" />
+                <span>Sanbook1.0.0.0@gmail.com</span>
+              </a>
             </div>
 
             <div className="space-y-4">
               <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#F4EEE1]/60">
-                Connect Socially
+                Follow BITnWit
               </h3>
               <div className="flex gap-3">
                 {socials.map(({ name, href, icon: Icon }) => (
@@ -168,15 +203,12 @@ export default function ContactPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#14213D]/15 dark:border-white/15 pb-4">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14213D] dark:text-white">
-                  Submit Project Brief
+                  Send a Project Enquiry
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-[#F4EEE1]/70 mt-1">
-                  Guaranteed response and written sprint estimate within 24 hours.
+                  Fill in the details below and we will follow up to discuss your idea.
                 </p>
               </div>
-              <span className="font-mono text-xs font-bold text-[#D7263D] uppercase">
-                Free Discovery Call Included
-              </span>
             </div>
 
             <WhatsAppContactForm />

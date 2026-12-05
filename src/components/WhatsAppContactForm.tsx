@@ -23,120 +23,114 @@ export default function WhatsAppContactForm() {
       });
 
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to prepare your message.');
+      if (!response.ok) throw new Error(result.error || 'Could not send your message. Please try WhatsApp directly.');
 
       if (result.whatsappUrl) {
         window.location.href = result.whatsappUrl;
       }
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Something went wrong. Please connect with us directly.');
+      setError(cause instanceof Error ? cause.message : 'Something went wrong. Please contact us directly on WhatsApp or phone.');
       setLoading(false);
     }
   }
 
   return (
     <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
-      {/* Full Name */}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
-          Your Full Name *
+        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70">
+          Your Name *
         </label>
         <input
           id="contact-name"
           name="name"
           required
           maxLength={80}
-          placeholder="e.g. Vikramaditya Singhania"
-          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+          placeholder="Enter your full name"
+          className="w-full min-h-[44px] rounded-xl border border-[#14213D]/20 dark:border-white/15 bg-white dark:bg-[#0B0B0C] px-4 py-3 text-sm text-[#14213D] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D7263D] transition-colors"
         />
       </div>
 
-      {/* Email or Phone */}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="contact-info" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
-          Email or Phone Number *
+        <label htmlFor="contact-info" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70">
+          Phone Number or Email *
         </label>
         <input
           id="contact-info"
           name="contact"
           required
           maxLength={120}
-          placeholder="e.g. vikram@company.com or +91 98..."
-          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+          placeholder="you@company.com or +91 98..."
+          className="w-full min-h-[44px] rounded-xl border border-[#14213D]/20 dark:border-white/15 bg-white dark:bg-[#0B0B0C] px-4 py-3 text-sm text-[#14213D] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D7263D] transition-colors"
         />
       </div>
 
-      {/* Honey pot */}
+      {/* Honeypot field */}
       <label className="hidden" aria-hidden="true">
         Website <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
 
-      {/* Service Discipline */}
       <div className="flex flex-col gap-1.5 sm:col-span-2">
-        <label htmlFor="contact-service" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
-          Service Discipline *
+        <label htmlFor="contact-service" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70">
+          What would you like help with? *
         </label>
         <select
           id="contact-service"
           name="service"
           required
           defaultValue=""
-          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+          className="w-full min-h-[44px] rounded-xl border border-[#14213D]/20 dark:border-white/15 bg-white dark:bg-[#0B0B0C] px-4 py-3 text-sm text-[#14213D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D7263D] transition-colors"
         >
-          <option value="" disabled>Select a discipline</option>
-          <option value="Web Development">Web Development (Next.js / Full-Stack)</option>
-          <option value="Mobile App Development">Mobile App Development (iOS &amp; Android)</option>
-          <option value="AI Integration">AI Integration &amp; Workflow Automation</option>
-          <option value="Custom Engineering">Custom Engineering, APIs &amp; Dashboards</option>
-          <option value="UI/UX Design">UI/UX Design &amp; Figma Design Systems</option>
-          <option value="Digital Marketing">Digital Marketing &amp; Performance Acquisition</option>
-          <option value="SEO & Analytics">SEO &amp; Growth Analytics</option>
-          <option value="Branding & Strategy">Branding &amp; Market Positioning</option>
-          <option value="General Consultation">Not sure yet / Strategic Discovery</option>
+          <option value="" disabled>Choose a service</option>
+          <option value="Web Development">Website Development (Business, Store, or Web App)</option>
+          <option value="Mobile App Development">Mobile App Development (Android &amp; iOS)</option>
+          <option value="Digital Marketing">Digital Marketing (Social Media, Meta &amp; Google Ads)</option>
+          <option value="UI/UX Design">UI/UX Design &amp; Website Redesign</option>
+          <option value="SEO & Analytics">SEO &amp; Analytics Setup</option>
+          <option value="AI & Automation">AI Chatbot &amp; Workflow Automation</option>
+          <option value="Custom Software">Custom Software, Admin Panel, or CRM</option>
+          <option value="Branding & Strategy">Branding, Logo &amp; Visual Identity</option>
+          <option value="General Consultation">Not sure yet / Want to discuss</option>
         </select>
       </div>
 
-      {/* Project Budget */}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="contact-budget" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
-          Project Budget
+        <label htmlFor="contact-budget" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70">
+          Estimated Budget
         </label>
         <select
           id="contact-budget"
           name="budget"
-          defaultValue="Flexible / Discussion"
-          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+          defaultValue="Let's discuss"
+          className="w-full min-h-[44px] rounded-xl border border-[#14213D]/20 dark:border-white/15 bg-white dark:bg-[#0B0B0C] px-4 py-3 text-sm text-[#14213D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D7263D] transition-colors"
         >
-          <option value="Flexible / Discussion">Flexible / To be estimated</option>
-          <option value="₹50,000 - ₹1,50,000">₹50,000 - ₹1,50,000 (Sprint Starter)</option>
-          <option value="₹1,50,000 - ₹3,00,000">₹1,50,000 - ₹3,00,000 (MVP Launch)</option>
-          <option value="₹3,00,000 - ₹6,00,000">₹3,00,000 - ₹6,00,000 (Full Production)</option>
-          <option value="₹6,00,000+ / Retainer">₹6,00,000+ or Monthly Retainer</option>
+          <option value="Let's discuss">Not sure yet / Let&apos;s discuss</option>
+          <option value="Under ₹1,00,000">Under ₹1,00,000</option>
+          <option value="₹1,00,000 - ₹3,00,000">₹1,00,000 - ₹3,00,000</option>
+          <option value="₹3,00,000+">₹3,00,000+</option>
+          <option value="Monthly Retainer">Monthly support plan</option>
         </select>
       </div>
 
-      {/* Target Timeline */}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="contact-timeline" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
-          Target Timeline
+        <label htmlFor="contact-timeline" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70">
+          When do you want to start?
         </label>
         <select
           id="contact-timeline"
           name="timeline"
           defaultValue="As soon as possible"
-          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors"
+          className="w-full min-h-[44px] rounded-xl border border-[#14213D]/20 dark:border-white/15 bg-white dark:bg-[#0B0B0C] px-4 py-3 text-sm text-[#14213D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#D7263D] transition-colors"
         >
-          <option value="As soon as possible">Immediate sprint (ASAP)</option>
-          <option value="1–2 months">Within 1–2 months</option>
-          <option value="3–6 months">Within 3–6 months</option>
-          <option value="Exploring for later">Exploring / Budget planning</option>
+          <option value="As soon as possible">Right away</option>
+          <option value="Within 1 month">Within a month</option>
+          <option value="2–3 months">In 2–3 months</option>
+          <option value="Just exploring">Just planning ahead</option>
         </select>
       </div>
 
-      {/* Project Message */}
       <div className="flex flex-col gap-1.5 sm:col-span-2">
-        <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-cream/70">
-          Tell Us About The Project *
+        <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-[#F4EEE1]/70">
+          Tell us about your project *
         </label>
         <textarea
           id="contact-message"
@@ -145,13 +139,13 @@ export default function WhatsAppContactForm() {
           required
           minLength={10}
           maxLength={1500}
-          placeholder="Briefly describe what you are building, the problem you are solving, and any relevant links..."
-          className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-[#070b19] px-4 py-3 text-sm text-navy dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-cream focus:border-navy dark:focus:border-cream transition-colors resize-y"
+          placeholder="Tell us a little about your business, what you want to build, or any link to your current website..."
+          className="w-full rounded-xl border border-[#14213D]/20 dark:border-white/15 bg-white dark:bg-[#0B0B0C] px-4 py-3 text-sm text-[#14213D] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D7263D] transition-colors resize-y"
         />
       </div>
 
       {error && (
-        <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red dark:text-red-400 text-xs font-bold sm:col-span-2">
+        <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-[#D7263D] text-xs font-bold sm:col-span-2">
           {error}
         </div>
       )}
@@ -160,15 +154,11 @@ export default function WhatsAppContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-red hover:bg-[#c80018] disabled:opacity-60 text-white px-7 py-3.5 text-base font-semibold shadow-sm hover:shadow transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red cursor-pointer"
+          className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#D7263D] hover:bg-[#b81d32] text-white px-8 py-3.5 text-sm sm:text-base font-semibold transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D7263D] focus-visible:ring-offset-2"
         >
           <AiOutlineWhatsApp size={18} />
-          <span>{loading ? 'Preparing WhatsApp...' : 'Continue on WhatsApp →'}</span>
+          <span>{loading ? 'Sending your enquiry...' : 'Send Project Brief'}</span>
         </button>
-
-        <p className="text-center text-xs text-slate-500 dark:text-cream/60 mt-3 max-w-[280px] xs:max-w-xs sm:max-w-none mx-auto pb-4 sm:pb-0 leading-relaxed">
-          Your inquiry is securely recorded in our CRM and opened as a prefilled chat with our technical leadership.
-        </p>
       </div>
     </form>
   );

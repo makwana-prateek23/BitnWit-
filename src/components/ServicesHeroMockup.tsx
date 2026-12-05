@@ -3,201 +3,167 @@
 import { useState } from 'react';
 import { LuCode, LuActivity, LuLayers, LuCheck, LuArrowUpRight } from 'react-icons/lu';
 
-type Tab = 'architecture' | 'metrics' | 'deliverables';
+type Tab = 'scope' | 'quality' | 'deliverables';
 
 export default function ServicesHeroMockup() {
-  const [activeTab, setActiveTab] = useState<Tab>('architecture');
+  const [activeTab, setActiveTab] = useState<Tab>('scope');
 
   return (
     <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
-      {/* Editorial Frame Background */}
-      <div
-        className="pointer-events-none absolute -inset-1 rounded-[2rem] bg-navy/5"
-        aria-hidden="true"
-      />
-
-      <div className="relative overflow-hidden rounded-[2rem] border border-navy/15 bg-cream shadow-2xl shadow-slate-900/10">
-        {/* Mockup Window Header */}
-        <div className="flex items-center justify-between border-b border-navy/15 bg-cream/70 px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-red/80" />
-            <span className="h-3 w-3 rounded-full bg-navy/30" />
-            <span className="h-3 w-3 rounded-full bg-navy/70" />
-            <span className="ml-2 font-mono text-xs text-slate-500">bitnwit.studio/sprint-board</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/20 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Sprint Active
+      <div className="relative overflow-hidden rounded-2xl border border-[#14213D]/15 dark:border-white/15 bg-white dark:bg-[#0B0B0C] shadow-sm">
+        {/* Header Bar */}
+        <div className="flex items-center justify-between border-b border-[#14213D]/12 dark:border-white/12 bg-[#F4EEE1]/60 dark:bg-white/[0.03] px-5 py-3.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#D7263D] shrink-0" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#14213D]/30 dark:bg-white/25 shrink-0" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#14213D]/60 dark:bg-white/45 shrink-0" />
+            <span className="ml-2 font-mono text-xs text-slate-600 dark:text-[#F4EEE1]/65 truncate">
+              bitnwit.com / project-plan
             </span>
           </div>
+
+          <span className="font-mono text-[11px] font-semibold text-[#D7263D] shrink-0 ml-2">
+            Clear Scope
+          </span>
         </div>
 
-        {/* Tab Controls */}
-        <div className="flex border-b border-navy/15 bg-white dark:bg-[#070b19] px-2 sm:px-3 text-xs font-semibold overflow-x-auto no-scrollbar">
+        {/* Tabs */}
+        <div className="flex border-b border-[#14213D]/12 dark:border-white/12 bg-white dark:bg-[#0B0B0C] px-2 sm:px-3 text-xs font-semibold overflow-x-auto no-scrollbar">
           <button
             type="button"
-            onClick={() => setActiveTab('architecture')}
-            className={`flex items-center gap-1.5 sm:gap-2 border-b-2 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors shrink-0 ${
-              activeTab === 'architecture'
-                ? 'border-navy dark:border-cream text-navy dark:text-cream'
-                : 'border-transparent text-slate-600 dark:text-cream/60 hover:text-slate-900 dark:hover:text-white'
+            onClick={() => setActiveTab('scope')}
+            className={`flex items-center gap-1.5 border-b-2 px-3 sm:px-4 py-3 transition-colors shrink-0 ${
+              activeTab === 'scope'
+                ? 'border-[#D7263D] text-[#14213D] dark:text-white'
+                : 'border-transparent text-slate-600 dark:text-[#F4EEE1]/60 hover:text-[#14213D] dark:hover:text-white'
             }`}
           >
-            <LuCode size={14} className={activeTab === 'architecture' ? 'text-navy dark:text-cream' : 'text-slate-400'} />
-            <span className="hidden sm:inline">Architecture Spec</span>
-            <span className="sm:hidden">Architecture</span>
+            <LuCode size={14} className={activeTab === 'scope' ? 'text-[#D7263D]' : 'opacity-60'} />
+            <span>How Projects Start</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setActiveTab('metrics')}
-            className={`flex items-center gap-1.5 sm:gap-2 border-b-2 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors shrink-0 ${
-              activeTab === 'metrics'
-                ? 'border-navy dark:border-cream text-navy dark:text-cream'
-                : 'border-transparent text-slate-600 dark:text-cream/60 hover:text-slate-900 dark:hover:text-white'
+            onClick={() => setActiveTab('quality')}
+            className={`flex items-center gap-1.5 border-b-2 px-3 sm:px-4 py-3 transition-colors shrink-0 ${
+              activeTab === 'quality'
+                ? 'border-[#D7263D] text-[#14213D] dark:text-white'
+                : 'border-transparent text-slate-600 dark:text-[#F4EEE1]/60 hover:text-[#14213D] dark:hover:text-white'
             }`}
           >
-            <LuActivity size={14} className={activeTab === 'metrics' ? 'text-navy dark:text-cream' : 'text-slate-400'} />
-            <span className="hidden sm:inline">Performance Audit</span>
-            <span className="sm:hidden">Audit</span>
+            <LuActivity size={14} className={activeTab === 'quality' ? 'text-[#D7263D]' : 'opacity-60'} />
+            <span>Quality Checklist</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('deliverables')}
-            className={`flex items-center gap-1.5 sm:gap-2 border-b-2 px-3 sm:px-4 py-2.5 sm:py-3 transition-colors shrink-0 ${
+            className={`flex items-center gap-1.5 border-b-2 px-3 sm:px-4 py-3 transition-colors shrink-0 ${
               activeTab === 'deliverables'
-                ? 'border-navy dark:border-cream text-navy dark:text-cream'
-                : 'border-transparent text-slate-600 dark:text-cream/60 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-[#D7263D] text-[#14213D] dark:text-white'
+                : 'border-transparent text-slate-600 dark:text-[#F4EEE1]/60 hover:text-[#14213D] dark:hover:text-white'
             }`}
           >
-            <LuLayers size={14} className={activeTab === 'deliverables' ? 'text-navy dark:text-cream' : 'text-slate-400'} />
-            <span className="hidden sm:inline">Delivery Pipeline</span>
-            <span className="sm:hidden">Pipeline</span>
+            <LuLayers size={14} className={activeTab === 'deliverables' ? 'text-[#D7263D]' : 'opacity-60'} />
+            <span>What We Cover</span>
           </button>
         </div>
 
-        {/* Dynamic Preview Content */}
-        <div className="p-5 sm:p-7 min-h-[310px] flex flex-col justify-between">
-          {activeTab === 'architecture' && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
-                  TypeScript • Next.js 14 • PostgreSQL
+        {/* Dynamic Content */}
+        <div className="p-5 sm:p-7 min-h-[290px] flex flex-col justify-between">
+          {activeTab === 'scope' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#F4EEE1]/60">
+                  Simple 4-Step Delivery
                 </span>
-                <span className="text-[11px] font-semibold text-navy">Production-grade</span>
+                <span className="text-xs font-semibold text-[#14213D] dark:text-[#F4EEE1]">
+                  Plain English
+                </span>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[#010313] p-4 text-xs font-mono text-slate-200 shadow-inner overflow-x-auto">
-                <p className="text-slate-400">{`// BITnWIT Modern Product Service Architecture`}</p>
-                <p className="mt-1">
-                  <span className="text-cream">interface</span> <span className="text-white">ClientSprint</span> {'{'}
-                </p>
-                <p className="pl-4">
-                  <span className="text-cream/80">discipline</span>: <span className="text-white">&apos;Web&apos; | &apos;App&apos; | &apos;AI&apos; | &apos;Growth&apos;</span>;
-                </p>
-                <p className="pl-4">
-                  <span className="text-cream/80">milestones</span>: <span className="text-white">Milestone</span>[];
-                </p>
-                <p className="pl-4">
-                  <span className="text-cream/80">codeOwnership</span>: <span className="text-white">100% Client Owned</span>;
-                </p>
-                <p className="pl-4">
-                  <span className="text-cream/80">targetSLA</span>: <span className="text-white">&apos;&lt;200ms TTFB&apos;</span>;
-                </p>
-                <p>{'}'}</p>
+              <div className="rounded-xl border border-white/10 bg-[#0B0B0C] p-4 text-xs font-mono text-[#F4EEE1] space-y-1.5 overflow-x-auto">
+                <p className="text-white/50">{'// Typical BITnWit Project Plan'}</p>
+                <p><span className="text-[#D7263D]">01.</span> Understand your business &amp; goals</p>
+                <p><span className="text-[#D7263D]">02.</span> Share clear scope, cost &amp; timeline</p>
+                <p><span className="text-[#D7263D]">03.</span> Build &amp; share preview links regularly</p>
+                <p><span className="text-[#D7263D]">04.</span> Launch &amp; hand over full ownership</p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-600">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-700 dark:text-[#F4EEE1]/75">
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <LuCheck size={13} className="text-emerald-600" />
-                  Type-safe API routes
+                  <LuCheck size={13} className="text-[#D7263D]" />
+                  Direct access to builders
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <LuCheck size={13} className="text-emerald-600" />
-                  CI/CD automated deployment
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <LuCheck size={13} className="text-emerald-600" />
-                  Git repo full handover
+                  <LuCheck size={13} className="text-[#D7263D]" />
+                  Full code &amp; file handover
                 </span>
               </div>
             </div>
           )}
 
-          {activeTab === 'metrics' && (
-            <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Core Web Vitals & Audit Benchmarks
+          {activeTab === 'quality' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#F4EEE1]/60">
+                  Pre-Launch Standards
                 </span>
-                <span className="text-[11px] font-semibold text-emerald-700">Sub-second load times</span>
+                <span className="text-xs font-semibold text-[#D7263D]">Checked before launch</span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-2xl border border-navy/15 bg-white p-3.5 text-center shadow-xs">
-                  <p className="text-2xl font-extrabold text-emerald-600">99</p>
-                  <p className="mt-1 text-[11px] font-bold text-slate-700">Performance</p>
-                  <p className="text-[10px] text-slate-400">Mobile + Desktop</p>
-                </div>
-                <div className="rounded-2xl border border-navy/15 bg-white p-3.5 text-center shadow-xs">
-                  <p className="text-2xl font-extrabold text-emerald-600">100</p>
-                  <p className="mt-1 text-[11px] font-bold text-slate-700">Accessibility</p>
-                  <p className="text-[10px] text-slate-400">WCAG 2.1 AA</p>
-                </div>
-                <div className="rounded-2xl border border-navy/15 bg-white p-3.5 text-center shadow-xs">
-                  <p className="text-2xl font-extrabold text-emerald-600">100</p>
-                  <p className="mt-1 text-[11px] font-bold text-slate-700">SEO Structure</p>
-                  <p className="text-[10px] text-slate-400">Structured Data</p>
-                </div>
-                <div className="rounded-2xl border border-navy/15 bg-white p-3.5 text-center shadow-xs">
-                  <p className="text-2xl font-extrabold text-emerald-600">0.4s</p>
-                  <p className="mt-1 text-[11px] font-bold text-slate-700">LCP Speed</p>
-                  <p className="text-[10px] text-slate-400">Edge Caching</p>
-                </div>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { label: 'Mobile Friendly', note: 'Tested on phone & tablet' },
+                  { label: 'Clean SEO Setup', note: 'Titles, tags & sitemap' },
+                  { label: 'Accessible UI', note: 'Readable contrast & keyboard' },
+                  { label: 'Fast Loading', note: 'Clean code & images' }
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-[#14213D]/12 dark:border-white/12 p-3.5 bg-[#F4EEE1]/35 dark:bg-white/[0.03]"
+                  >
+                    <p className="text-sm font-bold text-[#14213D] dark:text-white">{item.label}</p>
+                    <p className="mt-1 text-[11px] text-slate-600 dark:text-[#F4EEE1]/65">{item.note}</p>
+                  </div>
+                ))}
               </div>
 
-              <div className="rounded-xl border border-navy/20 bg-cream/60 p-3 text-xs text-navy flex items-center justify-between">
-                <span>All engineering sprints are benchmarked against live Lighthouse scoring.</span>
-                <LuArrowUpRight size={14} className="text-navy" />
+              <div className="pt-1 text-xs text-[#14213D] dark:text-[#F4EEE1]/80 flex items-center justify-between">
+                <span>Every project is checked on real devices before launch.</span>
+                <LuArrowUpRight size={14} className="text-[#D7263D]" />
               </div>
             </div>
           )}
 
           {activeTab === 'deliverables' && (
-            <div className="space-y-3.5 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Active Deliverable Streams
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#F4EEE1]/60">
+                  Core Service Areas
                 </span>
-                <span className="text-[11px] font-semibold text-navy">8 Disciplines Available</span>
+                <span className="text-xs font-semibold text-[#14213D] dark:text-[#F4EEE1]">8 Services</span>
               </div>
 
-              <div className="space-y-2 text-xs">
+              <div className="divide-y divide-[#14213D]/10 dark:divide-white/10 text-xs">
                 {[
-                  { name: 'Web & App Engineering', progress: '100%', status: 'Production Deployed', color: 'bg-emerald-500' },
-                  { name: 'Practical AI & Assistants', progress: '94%', status: 'Final Testing', color: 'bg-navy' },
-                  { name: 'UI/UX Design Systems', progress: '100%', status: 'Figma Tokens Ready', color: 'bg-navy' },
-                  { name: 'Growth Marketing & SEO', progress: '88%', status: 'Campaigns Active', color: 'bg-navy' }
+                  { name: 'Websites & Online Stores', status: 'Web Development' },
+                  { name: 'Android & iOS Apps', status: 'Mobile Development' },
+                  { name: 'Ads, SEO & Social Growth', status: 'Marketing & Analytics' },
+                  { name: 'Custom Dashboards & AI', status: 'Software & Automation' }
                 ].map((item) => (
-                  <div key={item.name} className="flex items-center justify-between rounded-xl border border-navy/15 bg-white px-3.5 py-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className={`h-2 w-2 rounded-full ${item.color}`} />
-                      <span className="font-semibold text-slate-800">{item.name}</span>
-                    </div>
-                    <span className="font-mono font-medium text-slate-500 text-[11px]">{item.status}</span>
+                  <div key={item.name} className="flex items-center justify-between py-2.5">
+                    <span className="font-semibold text-[#14213D] dark:text-white">{item.name}</span>
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-[#F4EEE1]/60">{item.status}</span>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Footer note */}
-          <div className="mt-4 pt-3 border-t border-navy/15 flex items-center justify-between text-[11px] text-slate-500">
-            <span>Built by BITnWIT digital studio engineers</span>
-            <span className="font-mono text-slate-400">v2.4 • Remote-first</span>
+          <div className="mt-4 pt-3 border-t border-[#14213D]/12 dark:border-white/12 flex items-center justify-between text-[11px] text-slate-500 dark:text-[#F4EEE1]/60">
+            <span>BITnWit Technologies Pvt. Ltd.</span>
+            <span className="font-mono">India · Remote Worldwide</span>
           </div>
         </div>
       </div>
